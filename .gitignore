@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Testes e cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Controle local de execucao
+.petquest.pid
+*.log
+
+# Ambiente e editores
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
