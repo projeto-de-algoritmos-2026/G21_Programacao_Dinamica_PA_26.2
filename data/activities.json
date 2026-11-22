@@ -1,0 +1,48 @@
+{
+  "presets": [
+    {
+      "id": "agenda-completa",
+      "name": "Rotina Completa de Treinamento (10 atividades)",
+      "description": "Conjunto realista de atividades diarias com conflitos de horario onde a escolha gulosa perde para a Programacao Dinamica.",
+      "activities": [
+        {"id": "act-1", "name": "Caminhada Matinal Leve", "start": 480, "end": 540, "weight": 18, "category": "Passeio"},
+        {"id": "act-2", "name": "Treino Intensivo de Obediencia", "start": 510, "end": 630, "weight": 48, "category": "Obediencia"},
+        {"id": "act-3", "name": "Socializacao no Parque", "start": 540, "end": 600, "weight": 22, "category": "Socializacao"},
+        {"id": "act-4", "name": "Circuito de Agilidade", "start": 630, "end": 720, "weight": 42, "category": "Agilidade"},
+        {"id": "act-5", "name": "Treino de Faro em Gramado", "start": 600, "end": 690, "weight": 30, "category": "Cognitivo"},
+        {"id": "act-6", "name": "Pausa Hidratacao e Escovacao", "start": 720, "end": 765, "weight": 15, "category": "Cuidado"},
+        {"id": "act-7", "name": "Sessao de Clicker e Truques", "start": 750, "end": 840, "weight": 36, "category": "Obediencia"},
+        {"id": "act-8", "name": "Controle de Impulso com Guia", "start": 765, "end": 825, "weight": 26, "category": "Obediencia"},
+        {"id": "act-9", "name": "Busca de Objetos com Obstaculos", "start": 840, "end": 930, "weight": 44, "category": "Agilidade"},
+        {"id": "act-10", "name": "Relaxamento e Alongamento", "start": 900, "end": 960, "weight": 20, "category": "Cuidado"}
+      ]
+    },
+    {
+      "id": "contraexemplo-guloso",
+      "name": "Contraexemplo Classico (PD vs Guloso)",
+      "description": "Intervalo curto com peso menor termina primeiro e bloqueia uma atividade de prioridade muito maior.",
+      "activities": [
+        {"id": "ce-1", "name": "Aquecimento Rapido", "start": 540, "end": 600, "weight": 10, "category": "Passeio"},
+        {"id": "ce-2", "name": "Avaliacao Completa de Obediencia", "start": 570, "end": 750, "weight": 85, "category": "Obediencia"},
+        {"id": "ce-3", "name": "Treino Curto de Guia", "start": 600, "end": 660, "weight": 15, "category": "Passeio"},
+        {"id": "ce-4", "name": "Desafio de Faro", "start": 660, "end": 720, "weight": 20, "category": "Cognitivo"},
+        {"id": "ce-5", "name": "Circuito Final de Agilidade", "start": 750, "end": 840, "weight": 45, "category": "Agilidade"}
+      ]
+    },
+    {
+      "id": "fim-de-semana",
+      "name": "Sabado no Parque (8 atividades)",
+      "description": "Programacao especial de fim de semana com foco em socializacao e trilha.",
+      "activities": [
+        {"id": "wk-1", "name": "Trilha do Lago", "start": 450, "end": 555, "weight": 35, "category": "Passeio"},
+        {"id": "wk-2", "name": "Encontro de Caes", "start": 510, "end": 600, "weight": 28, "category": "Socializacao"},
+        {"id": "wk-3", "name": "Treino de Chamado a Distancia", "start": 555, "end": 630, "weight": 40, "category": "Obediencia"},
+        {"id": "wk-4", "name": "Pista de Slalom", "start": 630, "end": 705, "weight": 38, "category": "Agilidade"},
+        {"id": "wk-5", "name": "Enriquecimento Ambiental", "start": 615, "end": 720, "weight": 50, "category": "Cognitivo"},
+        {"id": "wk-6", "name": "Banho e Secagem", "start": 735, "end": 825, "weight": 25, "category": "Cuidado"},
+        {"id": "wk-7", "name": "Revisao de Comandos Basicos", "start": 780, "end": 840, "weight": 22, "category": "Obediencia"},
+        {"id": "wk-8", "name": "Caminhada de Desaceleracao", "start": 840, "end": 900, "weight": 30, "category": "Passeio"}
+      ]
+    }
+  ]
+}

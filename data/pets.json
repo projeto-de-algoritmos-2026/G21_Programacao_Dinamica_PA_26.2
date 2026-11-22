@@ -1,0 +1,97 @@
+[
+  {
+    "id": "pet-rex",
+    "name": "Rex",
+    "breed": "Border Collie",
+    "age_years": 3,
+    "weight_kg": 19.5,
+    "energy_level": "Alto",
+    "bag_capacity_g": 1200,
+    "daily_treat_goal_g": 60,
+    "avatar": "🐕",
+    "favorite_park": "park-cidade",
+    "progress": {
+      "sessions_completed": 28,
+      "obedience_score": 89,
+      "streak_days": 11,
+      "mastered_commands": ["sentar", "ficar", "deitar", "vir", "dar_pata", "girar"]
+    },
+    "notes": "Excelente foco em agilidade; responde muito bem a reforco com petiscos padronizados."
+  },
+  {
+    "id": "pet-luna",
+    "name": "Luna",
+    "breed": "Golden Retriever",
+    "age_years": 2,
+    "weight_kg": 26.0,
+    "energy_level": "Moderado",
+    "bag_capacity_g": 1500,
+    "daily_treat_goal_g": 95,
+    "avatar": "🦮",
+    "favorite_park": "park-bosque",
+    "progress": {
+      "sessions_completed": 21,
+      "obedience_score": 84,
+      "streak_days": 7,
+      "mastered_commands": ["sentar", "ficar", "deitar", "dar_pata", "junto"]
+    },
+    "notes": "Muito sociavel em parques; trabalhando permanencia no comando ficar com distracoes."
+  },
+  {
+    "id": "pet-thor",
+    "name": "Thor",
+    "breed": "Pastor Alemao",
+    "age_years": 4,
+    "weight_kg": 34.0,
+    "energy_level": "Alto",
+    "bag_capacity_g": 1800,
+    "daily_treat_goal_g": 110,
+    "avatar": "🐕‍🦺",
+    "favorite_park": "park-olhos",
+    "progress": {
+      "sessions_completed": 36,
+      "obedience_score": 93,
+      "streak_days": 15,
+      "mastered_commands": ["sentar", "ficar", "deitar", "junto", "vir", "buscar", "pular"]
+    },
+    "notes": "Avancado em obediencia e percursos longos; precisa de paradas de hidratacao em aclives."
+  },
+  {
+    "id": "pet-mel",
+    "name": "Mel",
+    "breed": "Beagle",
+    "age_years": 1,
+    "weight_kg": 10.5,
+    "energy_level": "Alto",
+    "bag_capacity_g": 900,
+    "daily_treat_goal_g": 45,
+    "avatar": "🐶",
+    "favorite_park": "park-cidade",
+    "progress": {
+      "sessions_completed": 14,
+      "obedience_score": 76,
+      "streak_days": 5,
+      "mastered_commands": ["sentar", "dar_pata", "vir"]
+    },
+    "notes": "Filhote curiosa orientada por faro; sessoes curtas com intervalos bem planejados."
+  },
+  {
+    "id": "pet-bob",
+    "name": "Bob",
+    "breed": "SRD (Vira-lata Caramelo)",
+    "age_years": 5,
+    "weight_kg": 15.2,
+    "energy_level": "Moderado",
+    "bag_capacity_g": 1100,
+    "daily_treat_goal_g": 70,
+    "avatar": "🐾",
+    "favorite_park": "park-bosque",
+    "progress": {
+      "sessions_completed": 24,
+      "obedience_score": 88,
+      "streak_days": 9,
+      "mastered_commands": ["sentar", "ficar", "deitar", "vir", "rolar"]
+    },
+    "notes": "Equilibrado e companheiro; excelente evolucao em comandos sequenciais."
+  }
+]
