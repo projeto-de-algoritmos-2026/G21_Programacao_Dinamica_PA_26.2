@@ -1,0 +1,56 @@
+{
+  "presets": [
+    {
+      "id": "trilha-obediencia",
+      "name": "Sequencia de Obediencia e Agilidade (12 exercicios)",
+      "description": "Sequencia proposta pelo treinador misturando revisoes faceis e desafios crescentes.",
+      "exercises": [
+        {"id": "ex-1", "name": "Sentar no Lugar", "difficulty": 15, "category": "Base"},
+        {"id": "ex-2", "name": "Olhar nos Olhos (Foco)", "difficulty": 28, "category": "Foco"},
+        {"id": "ex-3", "name": "Dar a Pata", "difficulty": 18, "category": "Truque"},
+        {"id": "ex-4", "name": "Deitar sob Comando", "difficulty": 24, "category": "Base"},
+        {"id": "ex-5", "name": "Ficar por 30s", "difficulty": 35, "category": "Controle"},
+        {"id": "ex-6", "name": "Andar Junto sem Puxar", "difficulty": 42, "category": "Guia"},
+        {"id": "ex-7", "name": "Revisao Sentar Rapido", "difficulty": 20, "category": "Base"},
+        {"id": "ex-8", "name": "Tunel de Agilidade", "difficulty": 50, "category": "Agilidade"},
+        {"id": "ex-9", "name": "Ficar com Distracao", "difficulty": 46, "category": "Controle"},
+        {"id": "ex-10", "name": "Slalom 6 Bastoes", "difficulty": 64, "category": "Agilidade"},
+        {"id": "ex-11", "name": "Salto Duplo Controlado", "difficulty": 75, "category": "Agilidade"},
+        {"id": "ex-12", "name": "Circuito Completo sem Guia", "difficulty": 92, "category": "Avancado"}
+      ]
+    },
+    {
+      "id": "progressao-filhote",
+      "name": "Adaptacao para Filhotes (9 exercicios)",
+      "description": "Exercicios curtos de socializacao e comandos basicos com niveis oscilantes.",
+      "exercises": [
+        {"id": "fl-1", "name": "Reconhecer o Nome", "difficulty": 10, "category": "Base"},
+        {"id": "fl-2", "name": "Aceitar Coleira", "difficulty": 16, "category": "Guia"},
+        {"id": "fl-3", "name": "Sentar com Petisco", "difficulty": 14, "category": "Base"},
+        {"id": "fl-4", "name": "Tocar a Mao (Target)", "difficulty": 22, "category": "Foco"},
+        {"id": "fl-5", "name": "Caminhar 5m na Guia", "difficulty": 29, "category": "Guia"},
+        {"id": "fl-6", "name": "Pausa Calma no Tapete", "difficulty": 25, "category": "Controle"},
+        {"id": "fl-7", "name": "Deitar com Gestual", "difficulty": 33, "category": "Base"},
+        {"id": "fl-8", "name": "Vir ao Chamado em Sala", "difficulty": 41, "category": "Chamado"},
+        {"id": "fl-9", "name": "Ficar por 15s", "difficulty": 48, "category": "Controle"}
+      ]
+    },
+    {
+      "id": "competicao-agilidade",
+      "name": "Preparatorio de Agilidade (10 exercicios)",
+      "description": "Sequencia intensa com exercicios tecnicos intercalados por recuperacao.",
+      "exercises": [
+        {"id": "ag-1", "name": "Aquecimento em Zig-Zag", "difficulty": 30, "category": "Agilidade"},
+        {"id": "ag-2", "name": "Rampa de Contato", "difficulty": 55, "category": "Agilidade"},
+        {"id": "ag-3", "name": "Passarela Baixa", "difficulty": 40, "category": "Equilibrio"},
+        {"id": "ag-4", "name": "Gangorra Assistida", "difficulty": 52, "category": "Equilibrio"},
+        {"id": "ag-5", "name": "Salto em Distancia", "difficulty": 61, "category": "Agilidade"},
+        {"id": "ag-6", "name": "Pneu Suspenso", "difficulty": 58, "category": "Agilidade"},
+        {"id": "ag-7", "name": "Slalom 12 Bastoes", "difficulty": 74, "category": "Agilidade"},
+        {"id": "ag-8", "name": "Troca Cega de Direcao", "difficulty": 83, "category": "Avancado"},
+        {"id": "ag-9", "name": "Recuperacao de Foco", "difficulty": 35, "category": "Foco"},
+        {"id": "ag-10", "name": "Percurso Cronometrado", "difficulty": 95, "category": "Avancado"}
+      ]
+    }
+  ]
+}

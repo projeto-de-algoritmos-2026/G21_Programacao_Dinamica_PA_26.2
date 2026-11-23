@@ -1,0 +1,55 @@
+{
+  "presets": [
+    {
+      "id": "porcoes-contraexemplo",
+      "name": "Petiscos Funcionais (Contraexemplo Guloso)",
+      "unit": "g",
+      "target": 60,
+      "description": "Com porcoes de 10g, 30g e 40g para 60g exatos: o guloso usa 3 porcoes (40+10+10), enquanto a PD encontra o otimo com 2 porcoes (30+30).",
+      "portions": [
+        {"name": "Biscoito Mini", "size": 10},
+        {"name": "Tira de Frango", "size": 30},
+        {"name": "Barra Dental", "size": 40}
+      ]
+    },
+    {
+      "id": "porcoes-racao-diaria",
+      "name": "Dosadores de Racao Padronizados",
+      "unit": "g",
+      "target": 95,
+      "description": "Composicao exata da meta de racao usando copos e sachets padronizados.",
+      "portions": [
+        {"name": "Medida Micro (5g)", "size": 5},
+        {"name": "Petisco Treino (15g)", "size": 15},
+        {"name": "Copo Pequeno (25g)", "size": 25},
+        {"name": "Sache Medio (35g)", "size": 35},
+        {"name": "Copo Padrao (50g)", "size": 50}
+      ]
+    },
+    {
+      "id": "porcoes-kcal",
+      "name": "Meta Calorica de Recompensa (kcal)",
+      "unit": "kcal",
+      "target": 72,
+      "description": "Sistema nao canonico de calorias onde a PD economiza o numero de recompensas entregues.",
+      "portions": [
+        {"name": "Cubo de Cenoura", "size": 6},
+        {"name": "Petisco Natural", "size": 18},
+        {"name": "Biscoito Integral", "size": 24},
+        {"name": "Stick Proteico", "size": 30}
+      ]
+    },
+    {
+      "id": "porcoes-impossivel",
+      "name": "Meta Inatingivel (Teste de Viabilidade)",
+      "unit": "g",
+      "target": 35,
+      "description": "Demonstra o tratamento quando nao existe combinacao exata de porcoes padronizadas.",
+      "portions": [
+        {"name": "Biscoito 10g", "size": 10},
+        {"name": "Tira 20g", "size": 20},
+        {"name": "Barra 40g", "size": 40}
+      ]
+    }
+  ]
+}

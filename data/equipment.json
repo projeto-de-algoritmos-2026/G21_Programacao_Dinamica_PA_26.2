@@ -1,0 +1,50 @@
+{
+  "presets": [
+    {
+      "id": "bolsa-passeio-padrao",
+      "name": "Bolsa de Passeio Completa (10 itens)",
+      "capacity_g": 1200,
+      "description": "Equipamentos e brinquedos essenciais para uma sessao de parque e adestramento.",
+      "items": [
+        {"id": "eq-1", "name": "Garrafa de Agua Dobravel", "weight": 420, "value": 48, "category": "Hidratacao"},
+        {"id": "eq-2", "name": "Clicker de Adestramento", "weight": 60, "value": 24, "category": "Treino"},
+        {"id": "eq-3", "name": "Pote Portatil de Petiscos", "weight": 260, "value": 40, "category": "Nutricao"},
+        {"id": "eq-4", "name": "Bola de Borracha Resistente", "weight": 220, "value": 30, "category": "Brinquedo"},
+        {"id": "eq-5", "name": "Guia Longa 5 metros", "weight": 340, "value": 44, "category": "Seguranca"},
+        {"id": "eq-6", "name": "Kit Saquinhos Higienicos", "weight": 90, "value": 26, "category": "Higiene"},
+        {"id": "eq-7", "name": "Mordedor de Corda", "weight": 310, "value": 33, "category": "Brinquedo"},
+        {"id": "eq-8", "name": "Frisbee Flexivel", "weight": 180, "value": 27, "category": "Brinquedo"},
+        {"id": "eq-9", "name": "Toalha Microfibra Compacta", "weight": 150, "value": 20, "category": "Cuidado"},
+        {"id": "eq-10", "name": "Kit Primeiros Socorros Pet", "weight": 280, "value": 38, "category": "Seguranca"}
+      ]
+    },
+    {
+      "id": "contraexemplo-mochila",
+      "name": "Contraexemplo Mochila 0/1 (PD vs Guloso)",
+      "capacity_g": 500,
+      "description": "Caso onde ordenar por valor/peso escolhe um item de alta densidade que desperdiça capacidade restante.",
+      "items": [
+        {"id": "cm-1", "name": "Apito Ultrassonico Premium", "weight": 100, "value": 60, "category": "Treino"},
+        {"id": "cm-2", "name": "Kit Cones de Agilidade", "weight": 200, "value": 100, "category": "Agilidade"},
+        {"id": "cm-3", "name": "Colete de Peso Equilibrado", "weight": 300, "value": 120, "category": "Treino"},
+        {"id": "cm-4", "name": "Brinquedo Interativo Recheavel", "weight": 250, "value": 110, "category": "Brinquedo"}
+      ]
+    },
+    {
+      "id": "trilha-longa",
+      "name": "Mochila de Trilha Longa (8 itens)",
+      "capacity_g": 1500,
+      "description": "Equipamentos para passeios extensos com hidratacao, protecao e brinquedos.",
+      "items": [
+        {"id": "tr-1", "name": "Cantil Termico Pet", "weight": 520, "value": 62, "category": "Hidratacao"},
+        {"id": "tr-2", "name": "Peitoral Reforcado Reserva", "weight": 380, "value": 45, "category": "Seguranca"},
+        {"id": "tr-3", "name": "Botinhas Protetoras", "weight": 240, "value": 34, "category": "Protecao"},
+        {"id": "tr-4", "name": "Racao Liofilizada Energetica", "weight": 210, "value": 39, "category": "Nutricao"},
+        {"id": "tr-5", "name": "Lanterna LED para Coleira", "weight": 85, "value": 25, "category": "Seguranca"},
+        {"id": "tr-6", "name": "Tapete Dobravel de Descanso", "weight": 410, "value": 46, "category": "Conforto"},
+        {"id": "tr-7", "name": "Spray Repelente Natural", "weight": 140, "value": 28, "category": "Protecao"},
+        {"id": "tr-8", "name": "Bola com Corda", "weight": 270, "value": 31, "category": "Brinquedo"}
+      ]
+    }
+  ]
+}
