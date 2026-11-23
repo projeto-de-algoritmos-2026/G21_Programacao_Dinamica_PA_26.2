@@ -1,0 +1,897 @@
+{
+  "seed": 42,
+  "activities_25": [
+    {
+      "id": "gen-act-1",
+      "name": "Caminhada Matinal #1",
+      "start": 525,
+      "end": 555,
+      "weight": 57,
+      "category": "Agilidade"
+    },
+    {
+      "id": "gen-act-2",
+      "name": "Treino de Obediencia #2",
+      "start": 645,
+      "end": 690,
+      "weight": 18,
+      "category": "Cuidado"
+    },
+    {
+      "id": "gen-act-3",
+      "name": "Circuito de Agilidade #3",
+      "start": 510,
+      "end": 630,
+      "weight": 57,
+      "category": "Socializacao"
+    },
+    {
+      "id": "gen-act-4",
+      "name": "Sessao de Faro #4",
+      "start": 495,
+      "end": 585,
+      "weight": 37,
+      "category": "Passeio"
+    },
+    {
+      "id": "gen-act-5",
+      "name": "Socializacao Guiada #5",
+      "start": 435,
+      "end": 465,
+      "weight": 23,
+      "category": "Obediencia"
+    },
+    {
+      "id": "gen-act-6",
+      "name": "Treino de Clicker #6",
+      "start": 900,
+      "end": 990,
+      "weight": 11,
+      "category": "Socializacao"
+    },
+    {
+      "id": "gen-act-7",
+      "name": "Controle de Impulso #7",
+      "start": 600,
+      "end": 720,
+      "weight": 51,
+      "category": "Cuidado"
+    },
+    {
+      "id": "gen-act-8",
+      "name": "Busca com Obstaculos #8",
+      "start": 930,
+      "end": 1005,
+      "weight": 24,
+      "category": "Cognitivo"
+    },
+    {
+      "id": "gen-act-9",
+      "name": "Pausa de Hidratacao #9",
+      "start": 675,
+      "end": 705,
+      "weight": 58,
+      "category": "Obediencia"
+    },
+    {
+      "id": "gen-act-10",
+      "name": "Enriquecimento Cognitivo #10",
+      "start": 825,
+      "end": 885,
+      "weight": 27,
+      "category": "Obediencia"
+    },
+    {
+      "id": "gen-act-11",
+      "name": "Revisao de Chamado #11",
+      "start": 615,
+      "end": 675,
+      "weight": 16,
+      "category": "Passeio"
+    },
+    {
+      "id": "gen-act-12",
+      "name": "Alongamento e Calma #12",
+      "start": 780,
+      "end": 810,
+      "weight": 32,
+      "category": "Agilidade"
+    },
+    {
+      "id": "gen-act-13",
+      "name": "Caminhada Matinal #13",
+      "start": 660,
+      "end": 690,
+      "weight": 56,
+      "category": "Cognitivo"
+    },
+    {
+      "id": "gen-act-14",
+      "name": "Treino de Obediencia #14",
+      "start": 930,
+      "end": 960,
+      "weight": 34,
+      "category": "Passeio"
+    },
+    {
+      "id": "gen-act-15",
+      "name": "Circuito de Agilidade #15",
+      "start": 945,
+      "end": 1005,
+      "weight": 63,
+      "category": "Cuidado"
+    },
+    {
+      "id": "gen-act-16",
+      "name": "Sessao de Faro #16",
+      "start": 765,
+      "end": 855,
+      "weight": 22,
+      "category": "Cuidado"
+    },
+    {
+      "id": "gen-act-17",
+      "name": "Socializacao Guiada #17",
+      "start": 480,
+      "end": 510,
+      "weight": 52,
+      "category": "Obediencia"
+    },
+    {
+      "id": "gen-act-18",
+      "name": "Treino de Clicker #18",
+      "start": 690,
+      "end": 720,
+      "weight": 64,
+      "category": "Obediencia"
+    },
+    {
+      "id": "gen-act-19",
+      "name": "Controle de Impulso #19",
+      "start": 510,
+      "end": 585,
+      "weight": 27,
+      "category": "Cognitivo"
+    },
+    {
+      "id": "gen-act-20",
+      "name": "Busca com Obstaculos #20",
+      "start": 765,
+      "end": 810,
+      "weight": 33,
+      "category": "Agilidade"
+    },
+    {
+      "id": "gen-act-21",
+      "name": "Pausa de Hidratacao #21",
+      "start": 615,
+      "end": 735,
+      "weight": 27,
+      "category": "Cuidado"
+    },
+    {
+      "id": "gen-act-22",
+      "name": "Enriquecimento Cognitivo #22",
+      "start": 480,
+      "end": 570,
+      "weight": 50,
+      "category": "Obediencia"
+    },
+    {
+      "id": "gen-act-23",
+      "name": "Revisao de Chamado #23",
+      "start": 930,
+      "end": 1050,
+      "weight": 25,
+      "category": "Obediencia"
+    },
+    {
+      "id": "gen-act-24",
+      "name": "Alongamento e Calma #24",
+      "start": 855,
+      "end": 930,
+      "weight": 27,
+      "category": "Cuidado"
+    },
+    {
+      "id": "gen-act-25",
+      "name": "Caminhada Matinal #25",
+      "start": 945,
+      "end": 990,
+      "weight": 53,
+      "category": "Agilidade"
+    }
+  ],
+  "exercises_30": [
+    {
+      "id": "gen-ex-1",
+      "name": "Sentar 1",
+      "difficulty": 45,
+      "category": "Base"
+    },
+    {
+      "id": "gen-ex-2",
+      "name": "Foco Visual 2",
+      "difficulty": 7,
+      "category": "Controle"
+    },
+    {
+      "id": "gen-ex-3",
+      "name": "Dar a Pata 3",
+      "difficulty": 23,
+      "category": "Foco"
+    },
+    {
+      "id": "gen-ex-4",
+      "name": "Deitar 4",
+      "difficulty": 17,
+      "category": "Base"
+    },
+    {
+      "id": "gen-ex-5",
+      "name": "Ficar 30s 5",
+      "difficulty": 54,
+      "category": "Avancado"
+    },
+    {
+      "id": "gen-ex-6",
+      "name": "Andar Junto 6",
+      "difficulty": 17,
+      "category": "Avancado"
+    },
+    {
+      "id": "gen-ex-7",
+      "name": "Tunel 7",
+      "difficulty": 41,
+      "category": "Base"
+    },
+    {
+      "id": "gen-ex-8",
+      "name": "Slalom 8",
+      "difficulty": 16,
+      "category": "Base"
+    },
+    {
+      "id": "gen-ex-9",
+      "name": "Rampa 9",
+      "difficulty": 30,
+      "category": "Foco"
+    },
+    {
+      "id": "gen-ex-10",
+      "name": "Salto Controlado 10",
+      "difficulty": 50,
+      "category": "Avancado"
+    },
+    {
+      "id": "gen-ex-11",
+      "name": "Faro em Caixa 11",
+      "difficulty": 21,
+      "category": "Avancado"
+    },
+    {
+      "id": "gen-ex-12",
+      "name": "Chamado a Distancia 12",
+      "difficulty": 34,
+      "category": "Avancado"
+    },
+    {
+      "id": "gen-ex-13",
+      "name": "Permanencia com Distracao 13",
+      "difficulty": 49,
+      "category": "Foco"
+    },
+    {
+      "id": "gen-ex-14",
+      "name": "Circuito Livre 14",
+      "difficulty": 53,
+      "category": "Avancado"
+    },
+    {
+      "id": "gen-ex-15",
+      "name": "Sentar 15",
+      "difficulty": 43,
+      "category": "Base"
+    },
+    {
+      "id": "gen-ex-16",
+      "name": "Foco Visual 16",
+      "difficulty": 76,
+      "category": "Foco"
+    },
+    {
+      "id": "gen-ex-17",
+      "name": "Dar a Pata 17",
+      "difficulty": 73,
+      "category": "Agilidade"
+    },
+    {
+      "id": "gen-ex-18",
+      "name": "Deitar 18",
+      "difficulty": 52,
+      "category": "Controle"
+    },
+    {
+      "id": "gen-ex-19",
+      "name": "Ficar 30s 19",
+      "difficulty": 41,
+      "category": "Foco"
+    },
+    {
+      "id": "gen-ex-20",
+      "name": "Andar Junto 20",
+      "difficulty": 82,
+      "category": "Controle"
+    },
+    {
+      "id": "gen-ex-21",
+      "name": "Tunel 21",
+      "difficulty": 42,
+      "category": "Base"
+    },
+    {
+      "id": "gen-ex-22",
+      "name": "Slalom 22",
+      "difficulty": 61,
+      "category": "Base"
+    },
+    {
+      "id": "gen-ex-23",
+      "name": "Rampa 23",
+      "difficulty": 61,
+      "category": "Controle"
+    },
+    {
+      "id": "gen-ex-24",
+      "name": "Salto Controlado 24",
+      "difficulty": 78,
+      "category": "Controle"
+    },
+    {
+      "id": "gen-ex-25",
+      "name": "Faro em Caixa 25",
+      "difficulty": 44,
+      "category": "Agilidade"
+    },
+    {
+      "id": "gen-ex-26",
+      "name": "Chamado a Distancia 26",
+      "difficulty": 77,
+      "category": "Base"
+    },
+    {
+      "id": "gen-ex-27",
+      "name": "Permanencia com Distracao 27",
+      "difficulty": 69,
+      "category": "Base"
+    },
+    {
+      "id": "gen-ex-28",
+      "name": "Circuito Livre 28",
+      "difficulty": 81,
+      "category": "Controle"
+    },
+    {
+      "id": "gen-ex-29",
+      "name": "Sentar 29",
+      "difficulty": 88,
+      "category": "Avancado"
+    },
+    {
+      "id": "gen-ex-30",
+      "name": "Foco Visual 30",
+      "difficulty": 73,
+      "category": "Avancado"
+    }
+  ],
+  "equipment_20": {
+    "capacity_g": 2160,
+    "items": [
+      {
+        "id": "gen-eq-1",
+        "name": "Garrafa de Agua",
+        "weight": 120,
+        "value": 16,
+        "category": "Hidratacao"
+      },
+      {
+        "id": "gen-eq-2",
+        "name": "Clicker",
+        "weight": 220,
+        "value": 30,
+        "category": "Treino"
+      },
+      {
+        "id": "gen-eq-3",
+        "name": "Pote de Petiscos",
+        "weight": 190,
+        "value": 23,
+        "category": "Nutricao"
+      },
+      {
+        "id": "gen-eq-4",
+        "name": "Bola Resistente",
+        "weight": 110,
+        "value": 58,
+        "category": "Brinquedo"
+      },
+      {
+        "id": "gen-eq-5",
+        "name": "Guia Longa",
+        "weight": 390,
+        "value": 20,
+        "category": "Seguranca"
+      },
+      {
+        "id": "gen-eq-6",
+        "name": "Saquinhos Higienicos",
+        "weight": 420,
+        "value": 42,
+        "category": "Higiene"
+      },
+      {
+        "id": "gen-eq-7",
+        "name": "Mordedor de Corda",
+        "weight": 70,
+        "value": 16,
+        "category": "Brinquedo"
+      },
+      {
+        "id": "gen-eq-8",
+        "name": "Frisbee Flexivel",
+        "weight": 100,
+        "value": 28,
+        "category": "Brinquedo"
+      },
+      {
+        "id": "gen-eq-9",
+        "name": "Toalha Compacta",
+        "weight": 190,
+        "value": 47,
+        "category": "Cuidado"
+      },
+      {
+        "id": "gen-eq-10",
+        "name": "Kit Primeiros Socorros",
+        "weight": 430,
+        "value": 16,
+        "category": "Seguranca"
+      },
+      {
+        "id": "gen-eq-11",
+        "name": "Apito Treino",
+        "weight": 400,
+        "value": 27,
+        "category": "Treino"
+      },
+      {
+        "id": "gen-eq-12",
+        "name": "Tapete Portatil",
+        "weight": 390,
+        "value": 41,
+        "category": "Conforto"
+      },
+      {
+        "id": "gen-eq-13",
+        "name": "Botinhas Protetoras",
+        "weight": 190,
+        "value": 43,
+        "category": "Protecao"
+      },
+      {
+        "id": "gen-eq-14",
+        "name": "Lanterna Coleira",
+        "weight": 420,
+        "value": 32,
+        "category": "Seguranca"
+      },
+      {
+        "id": "gen-eq-15",
+        "name": "Garrafa de Agua 15",
+        "weight": 50,
+        "value": 63,
+        "category": "Hidratacao"
+      },
+      {
+        "id": "gen-eq-16",
+        "name": "Clicker 16",
+        "weight": 150,
+        "value": 59,
+        "category": "Treino"
+      },
+      {
+        "id": "gen-eq-17",
+        "name": "Pote de Petiscos 17",
+        "weight": 320,
+        "value": 36,
+        "category": "Nutricao"
+      },
+      {
+        "id": "gen-eq-18",
+        "name": "Bola Resistente 18",
+        "weight": 220,
+        "value": 24,
+        "category": "Brinquedo"
+      },
+      {
+        "id": "gen-eq-19",
+        "name": "Guia Longa 19",
+        "weight": 180,
+        "value": 63,
+        "category": "Seguranca"
+      },
+      {
+        "id": "gen-eq-20",
+        "name": "Saquinhos Higienicos 20",
+        "weight": 260,
+        "value": 21,
+        "category": "Higiene"
+      }
+    ]
+  },
+  "stamps_120": {
+    "target": 120,
+    "unit": "g",
+    "portions": [
+      {
+        "name": "Porcao 5g",
+        "size": 5
+      },
+      {
+        "name": "Porcao 10g",
+        "size": 10
+      },
+      {
+        "name": "Porcao 15g",
+        "size": 15
+      },
+      {
+        "name": "Porcao 20g",
+        "size": 20
+      },
+      {
+        "name": "Porcao 30g",
+        "size": 30
+      },
+      {
+        "name": "Porcao 35g",
+        "size": 35
+      }
+    ]
+  },
+  "commands_20": {
+    "expected": [
+      "ficar",
+      "sentar",
+      "dar_pata",
+      "vir",
+      "vir",
+      "deitar",
+      "ficar",
+      "pular",
+      "ficar",
+      "rolar",
+      "junto",
+      "sentar",
+      "sentar",
+      "ficar",
+      "vir",
+      "vir",
+      "pular",
+      "rolar",
+      "sentar",
+      "pular"
+    ],
+    "executed": [
+      "sentar",
+      "ficar",
+      "dar_pata",
+      "vir",
+      "deitar",
+      "vir",
+      "ficar",
+      "pular",
+      "rolar",
+      "junto",
+      "vir",
+      "ficar",
+      "sentar",
+      "vir",
+      "pular",
+      "girar",
+      "sentar",
+      "pular"
+    ]
+  },
+  "park_12": {
+    "id": "park-gen-42",
+    "name": "Parque Gerado (12 pontos, seed=42)",
+    "description": "Rede de trilhas gerada de forma deterministica para experimentos.",
+    "default_source": "n0",
+    "default_target": "n11",
+    "nodes": [
+      {
+        "id": "n0",
+        "label": "Portao",
+        "kind": "entrada",
+        "x": 85,
+        "y": 230
+      },
+      {
+        "id": "n1",
+        "label": "Gramado",
+        "kind": "passeio",
+        "x": 190,
+        "y": 135
+      },
+      {
+        "id": "n2",
+        "label": "Bebedouro",
+        "kind": "recuperacao",
+        "x": 190,
+        "y": 326
+      },
+      {
+        "id": "n3",
+        "label": "Agilidade",
+        "kind": "treino",
+        "x": 292,
+        "y": 110
+      },
+      {
+        "id": "n4",
+        "label": "Bosque",
+        "kind": "passeio",
+        "x": 292,
+        "y": 333
+      },
+      {
+        "id": "n5",
+        "label": "Lago",
+        "kind": "passeio",
+        "x": 395,
+        "y": 129
+      },
+      {
+        "id": "n6",
+        "label": "Ponte",
+        "kind": "agilidade",
+        "x": 395,
+        "y": 362
+      },
+      {
+        "id": "n7",
+        "label": "Mirante",
+        "kind": "passeio",
+        "x": 497,
+        "y": 97
+      },
+      {
+        "id": "n8",
+        "label": "Clareira",
+        "kind": "treino",
+        "x": 497,
+        "y": 330
+      },
+      {
+        "id": "n9",
+        "label": "Trilha Sul",
+        "kind": "passeio",
+        "x": 600,
+        "y": 109
+      },
+      {
+        "id": "n10",
+        "label": "Deck",
+        "kind": "treino",
+        "x": 600,
+        "y": 360
+      },
+      {
+        "id": "n11",
+        "label": "Quiosque",
+        "kind": "destino",
+        "x": 715,
+        "y": 230
+      }
+    ],
+    "edges": [
+      {
+        "from": "n0",
+        "to": "n1",
+        "weight": 8,
+        "distance_m": 190,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n0",
+        "to": "n2",
+        "weight": 9,
+        "distance_m": 300,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n1",
+        "to": "n2",
+        "weight": 4,
+        "distance_m": 340,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n1",
+        "to": "n3",
+        "weight": 6,
+        "distance_m": 160,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n1",
+        "to": "n4",
+        "weight": -2,
+        "distance_m": 150,
+        "note": "Trecho sombreado com hidratacao (recuperacao)"
+      },
+      {
+        "from": "n2",
+        "to": "n3",
+        "weight": -2,
+        "distance_m": 310,
+        "note": "Trecho sombreado com hidratacao (recuperacao)"
+      },
+      {
+        "from": "n2",
+        "to": "n4",
+        "weight": 2,
+        "distance_m": 350,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n2",
+        "to": "n5",
+        "weight": 3,
+        "distance_m": 240,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n3",
+        "to": "n4",
+        "weight": 7,
+        "distance_m": 300,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n3",
+        "to": "n5",
+        "weight": -3,
+        "distance_m": 130,
+        "note": "Trecho sombreado com hidratacao (recuperacao)"
+      },
+      {
+        "from": "n3",
+        "to": "n6",
+        "weight": 6,
+        "distance_m": 140,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n4",
+        "to": "n5",
+        "weight": 8,
+        "distance_m": 200,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n4",
+        "to": "n6",
+        "weight": 7,
+        "distance_m": 170,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n5",
+        "to": "n6",
+        "weight": -2,
+        "distance_m": 340,
+        "note": "Trecho sombreado com hidratacao (recuperacao)"
+      },
+      {
+        "from": "n5",
+        "to": "n7",
+        "weight": 3,
+        "distance_m": 310,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n5",
+        "to": "n8",
+        "weight": 5,
+        "distance_m": 170,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n6",
+        "to": "n7",
+        "weight": 5,
+        "distance_m": 330,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n6",
+        "to": "n8",
+        "weight": 2,
+        "distance_m": 190,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n6",
+        "to": "n9",
+        "weight": 7,
+        "distance_m": 240,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n7",
+        "to": "n8",
+        "weight": -1,
+        "distance_m": 340,
+        "note": "Trecho sombreado com hidratacao (recuperacao)"
+      },
+      {
+        "from": "n7",
+        "to": "n9",
+        "weight": 9,
+        "distance_m": 240,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n7",
+        "to": "n10",
+        "weight": 9,
+        "distance_m": 160,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n8",
+        "to": "n9",
+        "weight": -1,
+        "distance_m": 290,
+        "note": "Trecho sombreado com hidratacao (recuperacao)"
+      },
+      {
+        "from": "n8",
+        "to": "n10",
+        "weight": 8,
+        "distance_m": 300,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n8",
+        "to": "n11",
+        "weight": 8,
+        "distance_m": 230,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n9",
+        "to": "n10",
+        "weight": -3,
+        "distance_m": 280,
+        "note": "Trecho sombreado com hidratacao (recuperacao)"
+      },
+      {
+        "from": "n9",
+        "to": "n11",
+        "weight": 9,
+        "distance_m": 140,
+        "note": "Trilha de parque"
+      },
+      {
+        "from": "n10",
+        "to": "n11",
+        "weight": 2,
+        "distance_m": 150,
+        "note": "Trilha de parque"
+      }
+    ]
+  }
+}
