@@ -1,0 +1,107 @@
+{
+  "parks": [
+    {
+      "id": "park-cidade",
+      "name": "Parque da Cidade — Rede de Trilhas",
+      "description": "Rede de caminhos combinando aclives de esforco positivo e trechos sombreados com bebedouro que recuperam energia (pesos negativos, sem ciclo negativo).",
+      "default_source": "entrada",
+      "default_target": "mirante",
+      "nodes": [
+        {"id": "entrada", "label": "Portao Principal", "kind": "entrada", "x": 85, "y": 230},
+        {"id": "gramado", "label": "Gramado Central", "kind": "treino", "x": 235, "y": 110},
+        {"id": "bebedouro", "label": "Bebedouro Norte", "kind": "recuperacao", "x": 250, "y": 345},
+        {"id": "agilidade", "label": "Arena Agilidade", "kind": "agilidade", "x": 430, "y": 95},
+        {"id": "bosque", "label": "Alameda Sombreada", "kind": "recuperacao", "x": 425, "y": 245},
+        {"id": "lago", "label": "Orla do Lago", "kind": "passeio", "x": 465, "y": 380},
+        {"id": "ponte", "label": "Ponte de Madeira", "kind": "passeio", "x": 610, "y": 180},
+        {"id": "mirante", "label": "Mirante dos Caes", "kind": "destino", "x": 725, "y": 270}
+      ],
+      "edges": [
+        {"from": "entrada", "to": "gramado", "weight": 6, "distance_m": 220, "note": "Subida leve ao sol"},
+        {"from": "entrada", "to": "bebedouro", "weight": 4, "distance_m": 180, "note": "Caminho plano asfaltado"},
+        {"from": "gramado", "to": "agilidade", "weight": 7, "distance_m": 250, "note": "Aclive com obstaculos"},
+        {"from": "gramado", "to": "bosque", "weight": 3, "distance_m": 160, "note": "Trilha de terra batida"},
+        {"from": "bebedouro", "to": "bosque", "weight": -2, "distance_m": 190, "note": "Hidratacao + descida na sombra (recuperacao)"},
+        {"from": "bebedouro", "to": "lago", "weight": 5, "distance_m": 240, "note": "Calcada exposta"},
+        {"from": "agilidade", "to": "ponte", "weight": 4, "distance_m": 210, "note": "Trecho rapido"},
+        {"from": "agilidade", "to": "bosque", "weight": -3, "distance_m": 150, "note": "Descida fresca sob arvores (recuperacao)"},
+        {"from": "bosque", "to": "ponte", "weight": 3, "distance_m": 185, "note": "Trilha plana arborizada"},
+        {"from": "bosque", "to": "lago", "weight": 2, "distance_m": 140, "note": "Acesso suave ao lago"},
+        {"from": "lago", "to": "mirante", "weight": 6, "distance_m": 280, "note": "Rampa ate o mirante"},
+        {"from": "ponte", "to": "mirante", "weight": 2, "distance_m": 170, "note": "Trecho final ventilado"},
+        {"from": "lago", "to": "ponte", "weight": -1, "distance_m": 195, "note": "Brisa do lago + fonte (recuperacao)"}
+      ]
+    },
+    {
+      "id": "park-bosque",
+      "name": "Bosque dos Ipes — Circuito de Recuperacao",
+      "description": "Trilhas sinuosas com varias opcoes de atalho onde o algoritmo precisa de multiplas iteracoes de relaxamento.",
+      "default_source": "portaria",
+      "default_target": "clareira",
+      "nodes": [
+        {"id": "portaria", "label": "Portaria Sul", "kind": "entrada", "x": 85, "y": 225},
+        {"id": "ipes", "label": "Corredor dos Ipes", "kind": "passeio", "x": 245, "y": 115},
+        {"id": "fonte", "label": "Fonte Natural", "kind": "recuperacao", "x": 255, "y": 340},
+        {"id": "pista", "label": "Pista de Faro", "kind": "treino", "x": 455, "y": 115},
+        {"id": "deck", "label": "Deck de Descanso", "kind": "recuperacao", "x": 455, "y": 335},
+        {"id": "clareira", "label": "Clareira Central", "kind": "destino", "x": 700, "y": 225}
+      ],
+      "edges": [
+        {"from": "portaria", "to": "ipes", "weight": 8, "distance_m": 300, "note": "Trilha ingreme"},
+        {"from": "portaria", "to": "fonte", "weight": 3, "distance_m": 150, "note": "Acesso curto"},
+        {"from": "ipes", "to": "pista", "weight": 4, "distance_m": 210, "note": "Plano"},
+        {"from": "fonte", "to": "ipes", "weight": -2, "distance_m": 180, "note": "Recuperacao na sombra"},
+        {"from": "fonte", "to": "deck", "weight": 6, "distance_m": 260, "note": "Subida de cascalho"},
+        {"from": "pista", "to": "deck", "weight": -3, "distance_m": 190, "note": "Descida com sombra intensa"},
+        {"from": "pista", "to": "clareira", "weight": 7, "distance_m": 290, "note": "Reta longa ao sol"},
+        {"from": "deck", "to": "clareira", "weight": 3, "distance_m": 180, "note": "Acesso arborizado"}
+      ]
+    },
+    {
+      "id": "park-olhos",
+      "name": "Parque Olhos d'Agua — Percurso de Distancia",
+      "description": "Rede de trilhas com custos positivos representando distancia em centenas de metros.",
+      "default_source": "inicio",
+      "default_target": "cachorrodromo",
+      "nodes": [
+        {"id": "inicio", "label": "Entrada Leste", "kind": "entrada", "x": 90, "y": 230},
+        {"id": "lagoa", "label": "Lagoa dos Patos", "kind": "passeio", "x": 270, "y": 115},
+        {"id": "parquinho", "label": "Area de Socializacao", "kind": "treino", "x": 275, "y": 345},
+        {"id": "trilha_norte", "label": "Trilha das Aves", "kind": "passeio", "x": 490, "y": 120},
+        {"id": "quiosque", "label": "Quiosque Hidratacao", "kind": "recuperacao", "x": 495, "y": 335},
+        {"id": "cachorrodromo", "label": "Cachorrodromo", "kind": "destino", "x": 705, "y": 230}
+      ],
+      "edges": [
+        {"from": "inicio", "to": "lagoa", "weight": 5, "distance_m": 500, "note": "Pista asfaltada"},
+        {"from": "inicio", "to": "parquinho", "weight": 3, "distance_m": 300, "note": "Atalho gramado"},
+        {"from": "parquinho", "to": "lagoa", "weight": 1, "distance_m": 100, "note": "Passarela"},
+        {"from": "lagoa", "to": "trilha_norte", "weight": 4, "distance_m": 400, "note": "Trilha de madeira"},
+        {"from": "parquinho", "to": "quiosque", "weight": 5, "distance_m": 500, "note": "Caminho lateral"},
+        {"from": "trilha_norte", "to": "quiosque", "weight": 2, "distance_m": 200, "note": "Descida curta"},
+        {"from": "trilha_norte", "to": "cachorrodromo", "weight": 6, "distance_m": 600, "note": "Volta completa"},
+        {"from": "quiosque", "to": "cachorrodromo", "weight": 2, "distance_m": 200, "note": "Acesso direto"}
+      ]
+    },
+    {
+      "id": "park-ciclo-negativo",
+      "name": "Trilha Experimental (Deteccao de Ciclo Negativo)",
+      "description": "Cenario didatico com ciclo de peso total negativo para demonstrar a deteccao na iteracao V do Bellman-Ford.",
+      "default_source": "base",
+      "default_target": "topo",
+      "nodes": [
+        {"id": "base", "label": "Base de Partida", "kind": "entrada", "x": 95, "y": 230},
+        {"id": "ponto_a", "label": "Trecho A (Sombra)", "kind": "recuperacao", "x": 295, "y": 115},
+        {"id": "ponto_b", "label": "Trecho B (Fonte)", "kind": "recuperacao", "x": 505, "y": 115},
+        {"id": "ponto_c", "label": "Trecho C (Descida)", "kind": "passeio", "x": 400, "y": 345},
+        {"id": "topo", "label": "Mirante Final", "kind": "destino", "x": 700, "y": 230}
+      ],
+      "edges": [
+        {"from": "base", "to": "ponto_a", "weight": 4, "distance_m": 200, "note": "Inicio da trilha"},
+        {"from": "ponto_a", "to": "ponto_b", "weight": 2, "distance_m": 150, "note": "Trecho plano"},
+        {"from": "ponto_b", "to": "ponto_c", "weight": -6, "distance_m": 180, "note": "Recuperacao excessiva (gera ciclo)"},
+        {"from": "ponto_c", "to": "ponto_a", "weight": 1, "distance_m": 140, "note": "Retorno ao trecho A"},
+        {"from": "ponto_b", "to": "topo", "weight": 5, "distance_m": 250, "note": "Saida ao mirante"}
+      ]
+    }
+  ]
+}

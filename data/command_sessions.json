@@ -1,0 +1,48 @@
+{
+  "command_catalog": [
+    {"code": "sentar", "label": "Sentar", "group": "postura", "icon": "🐕"},
+    {"code": "ficar", "label": "Ficar", "group": "controle", "icon": "✋"},
+    {"code": "deitar", "label": "Deitar", "group": "postura", "icon": "🛌"},
+    {"code": "vir", "label": "Vir", "group": "chamado", "icon": "📣"},
+    {"code": "dar_pata", "label": "Dar a Pata", "group": "truque", "icon": "🐾"},
+    {"code": "girar", "label": "Girar", "group": "truque", "icon": "🔄"},
+    {"code": "junto", "label": "Junto", "group": "guia", "icon": "🦮"},
+    {"code": "buscar", "label": "Buscar", "group": "acao", "icon": "🎾"},
+    {"code": "pular", "label": "Pular", "group": "acao", "icon": "⬆️"},
+    {"code": "rolar", "label": "Rolar", "group": "truque", "icon": "🌀"}
+  ],
+  "presets": [
+    {
+      "id": "sessao-rex-obediencia",
+      "name": "Sessao de Obediencia — Rex (Omissao e Troca de Ordem)",
+      "pet_id": "pet-rex",
+      "description": "O cao executou quase toda a sequencia, mas omitiu 'ficar' e inverteu 'dar_pata' com 'girar'.",
+      "expected": ["sentar", "ficar", "deitar", "vir", "dar_pata", "girar", "sentar"],
+      "executed": ["sentar", "deitar", "vir", "girar", "dar_pata", "sentar"]
+    },
+    {
+      "id": "sessao-luna-parque",
+      "name": "Treino com Distracoes — Luna (Substituicao e Comando Extra)",
+      "pet_id": "pet-luna",
+      "description": "Com distracoes no parque, Luna substituiu 'deitar' por 'sentar' e adicionou um 'dar_pata' espontaneo.",
+      "expected": ["junto", "sentar", "ficar", "deitar", "vir", "sentar"],
+      "executed": ["junto", "sentar", "dar_pata", "ficar", "sentar", "vir", "sentar"]
+    },
+    {
+      "id": "sessao-thor-agilidade",
+      "name": "Circuito Avancado — Thor (Alta Precisao)",
+      "pet_id": "pet-thor",
+      "description": "Sequencia longa de comandos combinando postura, chamado e acao.",
+      "expected": ["sentar", "ficar", "pular", "vir", "deitar", "buscar", "junto", "sentar"],
+      "executed": ["sentar", "ficar", "pular", "vir", "deitar", "buscar", "junto", "sentar"]
+    },
+    {
+      "id": "sessao-mel-filhote",
+      "name": "Primeira Avaliacao — Mel (Multiplas Omissoes)",
+      "pet_id": "pet-mel",
+      "description": "Filhote em fase inicial omitindo comandos de permanencia e trocando truques.",
+      "expected": ["sentar", "ficar", "deitar", "dar_pata", "vir", "sentar"],
+      "executed": ["sentar", "dar_pata", "rolar", "vir"]
+    }
+  ]
+}
