@@ -7,6 +7,7 @@ de passeio respeitando a capacidade maxima em gramas e maximizando a utilidade.
 from __future__ import annotations
 
 import math
+import sys
 import time
 from functools import reduce
 from typing import Any, Dict, List, Tuple
@@ -176,3 +177,173 @@ def solve_knapsack_iterative(
         "backtrack_path": backtrack_path,
         "metrics": metrics.to_dict(),
     }
+
+
+def solve_knapsack_recursive(
+    items: List[Dict[str, Any]],
+    capacity: int,
+) -> Dict[str, Any]:
+    """Resolve Mochila 0/1 via PD recursiva (top-down com memoizacao)."""
+    t0 = time.perf_counter()
+    metrics = ExecutionMetrics()
+    norm_items, cap = _normalize_items(items, capacity)
+    n = len(norm_items)
+
+    if n == 0 or cap == 0:
+        metrics.elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        return {
+            "method": "recursive",
+            "capacity": cap,
+            "optimal_value": 0,
+            "used_weight": 0,
+            "utilization_pct": 0.0,
+            "selected": [],
+            "rejected": norm_items,
+            "scale_step": 1,
+            "metrics": metrics.to_dict(),
+        }
+
+    step = _compute_scale_step(norm_items, cap)
+    scaled_cap = cap // step
+    scaled_weights = [it["weight"] // step for it in norm_items]
+
+    required_limit = n + 250
+    if sys.getrecursionlimit() < required_limit:
+        sys.setrecursionlimit(required_limit)
+
+    memo: Dict[Tuple[int, int], float] = {}
+    decision_map: Dict[Tuple[int, int], bool] = {}
+
+    def solve(i: int, rem: int, depth: int) -> float:
+        if depth > metrics.max_recursion_depth:
+            metrics.max_recursion_depth = depth
+        if i == 0 or rem == 0:
+            return 0.0
+        key = (i, rem)
+        if key in memo:
+            metrics.cache_hits += 1
+            return memo[key]
+
+        metrics.subproblems_evaluated += 1
+        w_i = scaled_weights[i - 1]
+        v_i = norm_items[i - 1]["value"]
+
+        exclude_val = solve(i - 1, rem, depth + 1)
+        if w_i <= rem:
+            include_val = v_i + solve(i - 1, rem - w_i, depth + 1)
+            metrics.comparisons += 1
+            if include_val > exclude_val:
+                memo[key] = include_val
+                decision_map[key] = True
+                return include_val
+
+        memo[key] = exclude_val
+        decision_map[key] = False
+        return exclude_val
+
+    optimal_value = solve(n, scaled_cap, 1)
+
+    selected_indices: List[int] = []
+    rem = scaled_cap
+    for i in range(n, 0, -1):
+        if decision_map.get((i, rem), False):
+            selected_indices.append(i - 1)
+            rem -= scaled_weights[i - 1]
+    selected_indices.reverse()
+    selected_set = set(selected_indices)
+
+    selected = [norm_items[i] for i in selected_indices]
+    rejected = [norm_items[i] for i in range(n) if i not in selected_set]
+    used_weight = sum(it["weight"] for it in selected)
+    if float(optimal_value).is_integer():
+        optimal_value = int(optimal_value)
+    else:
+        optimal_value = round(optimal_value, 2)
+
+    total_possible = (n + 1) * (scaled_cap + 1)
+    metrics.memory_states = len(memo)
+    metrics.extra["scale_step_g"] = step
+    metrics.extra["states_saved_pct"] = round(
+        (1.0 - (len(memo) / max(1, total_possible))) * 100.0, 1
+    )
+    metrics.elapsed_ms = (time.perf_counter() - t0) * 1000.0
+
+    return {
+        "method": "recursive",
+        "capacity": cap,
+        "optimal_value": optimal_value,
+        "used_weight": used_weight,
+        "utilization_pct": round((used_weight / cap) * 100.0, 1) if cap > 0 else 0.0,
+        "selected": selected,
+        "rejected": rejected,
+        "scale_step": step,
+        "metrics": metrics.to_dict(),
+    }
+
+
+def solve_knapsack_greedy(items: List[Dict[str, Any]], capacity: int) -> Dict[str, Any]:
+    """Heuristica gulosa por razao valor/peso (sem fracionamento) para demonstrar subotimalidade."""
+    t0 = time.perf_counter()
+    metrics = ExecutionMetrics()
+    norm_items, cap = _normalize_items(items, capacity)
+    ordered = sorted(norm_items, key=lambda it: (-it["ratio"], -it["value"], it["weight"]))
+
+    selected: List[Dict[str, Any]] = []
+    rejected: List[Dict[str, Any]] = []
+    used = 0
+    total_val = 0.0
+    for item in ordered:
+        metrics.comparisons += 1
+        if used + item["weight"] <= cap:
+            selected.append(item)
+            used += item["weight"]
+            total_val += item["value"]
+        else:
+            rejected.append(item)
+
+    if float(total_val).is_integer():
+        total_val = int(total_val)
+    else:
+        total_val = round(total_val, 2)
+    metrics.elapsed_ms = (time.perf_counter() - t0) * 1000.0
+
+    return {
+        "method": "greedy_ratio",
+        "capacity": cap,
+        "total_value": total_val,
+        "used_weight": used,
+        "utilization_pct": round((used / cap) * 100.0, 1) if cap > 0 else 0.0,
+        "selected": selected,
+        "rejected": rejected,
+        "metrics": metrics.to_dict(),
+    }
+
+
+def solve_knapsack(
+    items: List[Dict[str, Any]],
+    capacity: int,
+    method: str = "iterative",
+    include_greedy: bool = True,
+    include_table: bool = True,
+) -> Dict[str, Any]:
+    """Despacha para iterativo, recursivo ou ambos."""
+    if method == "recursive":
+        result = solve_knapsack_recursive(items, capacity)
+    elif method == "both":
+        it = solve_knapsack_iterative(items, capacity, include_table=include_table)
+        rec = solve_knapsack_recursive(items, capacity)
+        result = {
+            **it,
+            "method": "both",
+            "iterative": it,
+            "recursive": rec,
+            "equivalent": it["optimal_value"] == rec["optimal_value"],
+        }
+    else:
+        result = solve_knapsack_iterative(items, capacity, include_table=include_table)
+
+    if include_greedy:
+        greedy = solve_knapsack_greedy(items, capacity)
+        result["greedy_baseline"] = greedy
+        result["dp_gain_over_greedy"] = round(result["optimal_value"] - greedy["total_value"], 2)
+    return result
