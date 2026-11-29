@@ -160,6 +160,8 @@ def solve_sequence_alignment(
     aligned.reverse()
     traceback_cells.reverse()
 
+    diagnostics = _analyze_alignment_diagnostics(aligned, seq_exp, seq_exe)
+
     total_cost = dp[m][n]
     if float(total_cost).is_integer():
         total_cost = int(total_cost)
@@ -183,7 +185,108 @@ def solve_sequence_alignment(
         "use_semantic_groups": use_semantic_groups,
         "total_cost": total_cost,
         "aligned": aligned,
+        "diagnostics": diagnostics,
         "matrix": matrix_serialized if (m <= 25 and n <= 25) else None,
         "traceback_cells": [[r, c] for r, c in traceback_cells],
         "metrics": metrics.to_dict(),
+    }
+
+
+def _analyze_alignment_diagnostics(
+    aligned: List[Dict[str, Any]],
+    seq_exp: List[str],
+    seq_exe: List[str],
+) -> Dict[str, Any]:
+    """Identifica comandos corretos, omitidos, extras, substituidos e fora de ordem."""
+    out_of_order_indices = set()
+    out_of_order_events: List[Dict[str, Any]] = []
+
+    # 1. Detecta inversoes adjacentes (ex: esperado [A, B], executado [B, A])
+    for idx in range(len(aligned) - 1):
+        cur = aligned[idx]
+        nxt = aligned[idx + 1]
+        if (
+            cur["status"] == "mismatch"
+            and nxt["status"] == "mismatch"
+            and cur["expected"] == nxt["executed"]
+            and cur["executed"] == nxt["expected"]
+        ):
+            cur["status"] = "out_of_order"
+            nxt["status"] = "out_of_order"
+            out_of_order_indices.add(idx)
+            out_of_order_indices.add(idx + 1)
+            out_of_order_events.append(
+                {
+                    "type": "swap",
+                    "commands": [cur["expected"], nxt["expected"]],
+                    "positions": [idx + 1, idx + 2],
+                    "message": f"Comandos '{cur['expected']}' e '{nxt['expected']}' foram invertidos.",
+                }
+            )
+
+    # 2. Detecta comandos deslocados (aparece como omitido em um ponto e extra em outro)
+    omitted_positions: Dict[str, List[int]] = {}
+    extra_positions: Dict[str, List[int]] = {}
+    for idx, step in enumerate(aligned):
+        if step["status"] == "omitted" and step["expected"]:
+            omitted_positions.setdefault(step["expected"], []).append(idx)
+        elif step["status"] == "extra" and step["executed"]:
+            extra_positions.setdefault(step["executed"], []).append(idx)
+
+    for cmd, om_idxs in omitted_positions.items():
+        ex_idxs = extra_positions.get(cmd, [])
+        pairs = min(len(om_idxs), len(ex_idxs))
+        for k in range(pairs):
+            o_i = om_idxs[k]
+            e_i = ex_idxs[k]
+            aligned[o_i]["status"] = "out_of_order"
+            aligned[e_i]["status"] = "out_of_order"
+            aligned[o_i]["note"] = f"Executado fora de ordem na etapa {e_i + 1}"
+            aligned[e_i]["note"] = f"Esperado originalmente na etapa {o_i + 1}"
+            out_of_order_indices.add(o_i)
+            out_of_order_indices.add(e_i)
+            out_of_order_events.append(
+                {
+                    "type": "displaced",
+                    "commands": [cmd],
+                    "positions": [o_i + 1, e_i + 1],
+                    "message": f"Comando '{cmd}' executado fora de ordem (etapa {e_i + 1} em vez de {o_i + 1}).",
+                }
+            )
+
+    # 3. Adiciona feedback legivel para cada passo da animacao
+    for idx, step in enumerate(aligned):
+        st = step["status"]
+        if st == "match":
+            step["feedback"] = f"Executou '{step['expected']}' corretamente."
+        elif st == "omitted":
+            step["feedback"] = f"Omitiu o comando esperado '{step['expected']}'."
+        elif st == "extra":
+            step["feedback"] = f"Executou comando extra nao solicitado: '{step['executed']}'."
+        elif st == "out_of_order":
+            step["feedback"] = step.get("note") or (
+                f"Fora de ordem: esperado '{step['expected']}', executou '{step['executed']}'."
+            )
+        else:
+            step["feedback"] = f"Substituiu '{step['expected']}' por '{step['executed']}'."
+
+    matches = [s for s in aligned if s["status"] == "match"]
+    omitted = [s["expected"] for s in aligned if s["status"] == "omitted"]
+    extras = [s["executed"] for s in aligned if s["status"] == "extra"]
+    mismatches = [s for s in aligned if s["status"] == "mismatch"]
+    out_of_order = [s for s in aligned if s["status"] == "out_of_order"]
+
+    denom = max(len(seq_exp), len(seq_exe), 1)
+    accuracy_pct = round((len(matches) / denom) * 100.0, 1)
+
+    return {
+        "matches_count": len(matches),
+        "omitted_count": len(omitted),
+        "extra_count": len(extras),
+        "mismatch_count": len(mismatches),
+        "out_of_order_count": len(out_of_order),
+        "omitted_commands": omitted,
+        "extra_commands": extras,
+        "out_of_order_events": out_of_order_events,
+        "accuracy_pct": accuracy_pct,
     }
