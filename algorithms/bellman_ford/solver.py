@@ -149,14 +149,47 @@ def solve_bellman_ford(
             early_stopped_at = k
             break
 
-    # Reconstrucao do caminho otimo ate o destino
+    # Passagem V: deteccao e extracao de ciclo negativo alcancavel a partir de source
+    has_negative_cycle = False
+    negative_cycle: List[str] = []
+    if early_stopped_at is None:
+        cycle_trigger: Optional[str] = None
+        for edge in norm_edges:
+            u = edge["from"]
+            v = edge["to"]
+            w = edge["weight"]
+            if not math.isinf(dist[u]):
+                metrics.comparisons += 1
+                if dist[u] + w < dist[v]:
+                    has_negative_cycle = True
+                    pred[v] = u
+                    cycle_trigger = v
+                    break
+
+        if has_negative_cycle and cycle_trigger is not None:
+            # Retrocede V passos para garantir entrada no ciclo negativo
+            node_in_cycle: Optional[str] = cycle_trigger
+            for _ in range(num_v):
+                if node_in_cycle is not None and pred[node_in_cycle] is not None:
+                    node_in_cycle = pred[node_in_cycle]
+            if node_in_cycle is not None:
+                cycle_path: List[str] = [node_in_cycle]
+                cur_c = pred[node_in_cycle]
+                while cur_c is not None and cur_c != node_in_cycle and len(cycle_path) <= num_v + 1:
+                    cycle_path.append(cur_c)
+                    cur_c = pred[cur_c]
+                cycle_path.append(node_in_cycle)
+                cycle_path.reverse()
+                negative_cycle = cycle_path
+
+    # Reconstrucao do caminho otimo ate o destino (apenas se nao houver ciclo negativo)
     path_nodes: List[str] = []
     path_edges: List[Dict[str, Any]] = []
     reachable = False
     target_cost: Optional[float] = None
     total_distance_m = 0
 
-    if target is not None and not math.isinf(dist[target]):
+    if not has_negative_cycle and target is not None and not math.isinf(dist[target]):
         reachable = True
         target_cost = int(dist[target]) if float(dist[target]).is_integer() else round(dist[target], 2)
         cur: Optional[str] = target
@@ -181,8 +214,8 @@ def solve_bellman_ford(
         "source": source,
         "target": target,
         "weight_field": weight_field,
-        "has_negative_cycle": False,
-        "negative_cycle": [],
+        "has_negative_cycle": has_negative_cycle,
+        "negative_cycle": negative_cycle,
         "reachable": reachable,
         "target_cost": target_cost,
         "total_distance_m": total_distance_m,
