@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import os
 import threading
 import webbrowser
@@ -11,6 +12,7 @@ from typing import Any, Dict, Optional
 from flask import Flask, jsonify, render_template, request
 
 from algorithms.bellman_ford import solve_bellman_ford
+from algorithms.benchmark import run_benchmark, run_side_by_side_comparisons
 from algorithms.knapsack import solve_knapsack
 from algorithms.lis import solve_lis
 from algorithms.pet_store import PetStore
@@ -224,7 +226,193 @@ def create_app(data_dir: Optional[Path] = None) -> Flask:
         except (ValueError, TypeError) as exc:
             return jsonify({"error": str(exc)}), 400
 
+    @app.route("/api/health", methods=["GET"])
+    def api_health():
+        return jsonify({"status": "ok", "app": "PetQuest", "runs_count": app.config["RUN_COUNTER"]})
+
+    # ---- API CRUD de Caes ----
+
+    @app.route("/api/pets", methods=["GET"])
+    def api_list_pets():
+        return jsonify({"pets": store.list_pets(), "summary": store.get_dashboard_summary()})
+
+    @app.route("/api/pets", methods=["POST"])
+    def api_create_pet():
+        payload: Dict[str, Any] = request.get_json(silent=True) or {}
+        try:
+            created = store.create_pet(payload)
+            return jsonify({"pet": created}), 201
+        except (ValueError, TypeError) as exc:
+            return jsonify({"error": str(exc)}), 400
+
+    @app.route("/api/pets/<pet_id>", methods=["GET"])
+    def api_get_pet(pet_id: str):
+        pet = store.get_pet(pet_id)
+        if not pet:
+            return jsonify({"error": "Cao nao encontrado."}), 404
+        return jsonify({"pet": pet})
+
+    @app.route("/api/pets/<pet_id>", methods=["PUT"])
+    def api_update_pet(pet_id: str):
+        payload: Dict[str, Any] = request.get_json(silent=True) or {}
+        try:
+            updated = store.update_pet(pet_id, payload)
+            if not updated:
+                return jsonify({"error": "Cao nao encontrado."}), 404
+            return jsonify({"pet": updated})
+        except (ValueError, TypeError) as exc:
+            return jsonify({"error": str(exc)}), 400
+
+    @app.route("/api/pets/<pet_id>", methods=["DELETE"])
+    def api_delete_pet(pet_id: str):
+        deleted = store.delete_pet(pet_id)
+        if not deleted:
+            return jsonify({"error": "Cao nao encontrado."}), 404
+        return jsonify({"deleted": True, "id": pet_id})
+
+    @app.route("/api/pets/<pet_id>/session", methods=["POST"])
+    def api_record_pet_session(pet_id: str):
+        payload: Dict[str, Any] = request.get_json(silent=True) or {}
+        accuracy = float(payload.get("accuracy_pct", 85.0))
+        updated = store.record_training_session(pet_id, accuracy_pct=accuracy)
+        if not updated:
+            return jsonify({"error": "Cao nao encontrado."}), 404
+        return jsonify({"pet": updated})
+
+    # ---- Planejador Diario Integrado (combina os 6 algoritmos de PD) ----
+
+    @app.route("/api/planner/run", methods=["POST"])
+    def api_planner_run():
+        payload: Dict[str, Any] = request.get_json(silent=True) or {}
+        pet_id = payload.get("pet_id")
+        pets = store.list_pets()
+        pet = store.get_pet(pet_id) if pet_id else (pets[0] if pets else None)
+        if not pet:
+            return jsonify({"error": "Nenhum cao cadastrado para planejar."}), 404
+
+        activity_presets = store.get_activity_presets()
+        exercise_presets = store.get_exercise_presets()
+        equipment_presets = store.get_equipment_presets()
+        portion_presets = store.get_portion_presets()
+        command_data = store.get_command_data()
+        parks = store.get_parks()
+
+        act_preset_id = payload.get("activity_preset_id") or activity_presets[0]["id"]
+        ex_preset_id = payload.get("exercise_preset_id") or exercise_presets[0]["id"]
+        eq_preset_id = payload.get("equipment_preset_id") or equipment_presets[0]["id"]
+        portion_preset_id = payload.get("portion_preset_id") or portion_presets[0]["id"]
+        park_id = payload.get("park_id") or pet.get("favorite_park") or parks[0]["id"]
+
+        act_preset = next((p for p in activity_presets if p["id"] == act_preset_id), activity_presets[0])
+        ex_preset = next((p for p in exercise_presets if p["id"] == ex_preset_id), exercise_presets[0])
+        eq_preset = next((p for p in equipment_presets if p["id"] == eq_preset_id), equipment_presets[0])
+        por_preset = next((p for p in portion_presets if p["id"] == portion_preset_id), portion_presets[0])
+        park = next((p for p in parks if p["id"] == park_id), parks[0])
+
+        cmd_presets = command_data.get("presets", [])
+        cmd_preset = next((c for c in cmd_presets if c.get("pet_id") == pet["id"]), cmd_presets[0])
+
+        bag_capacity = int(payload.get("bag_capacity_g") or pet.get("bag_capacity_g", 1200))
+        treat_goal = int(payload.get("treat_goal_g") or pet.get("daily_treat_goal_g", 60))
+        weight_field = str(payload.get("park_metric", "weight"))
+
+        schedule_res = solve_weighted_interval(act_preset["activities"], method="both", include_greedy=True)
+        lis_res = solve_lis(ex_preset["exercises"], strict=True, method="both")
+        knapsack_res = solve_knapsack(
+            eq_preset["items"],
+            capacity=bag_capacity,
+            method="both",
+            include_greedy=True,
+            include_table=False,
+        )
+        stamps_res = solve_stamps(
+            target=treat_goal,
+            portions=por_preset["portions"],
+            unit=por_preset.get("unit", "g"),
+            include_greedy=True,
+        )
+        alignment_res = solve_sequence_alignment(
+            expected=cmd_preset["expected"],
+            executed=cmd_preset["executed"],
+            gap_cost=2.0,
+            mismatch_cost=3.0,
+            use_semantic_groups=True,
+        )
+        route_res = solve_bellman_ford(
+            nodes=park["nodes"],
+            edges=park["edges"],
+            source=park["default_source"],
+            target=park["default_target"],
+            weight_field=weight_field,
+        )
+
+        runs = _increment_runs()
+        return jsonify(
+            {
+                "pet": pet,
+                "park": park,
+                "schedule": schedule_res,
+                "progression": lis_res,
+                "bag": knapsack_res,
+                "treats": stamps_res,
+                "commands": alignment_res,
+                "route": route_res,
+                "runs_count": runs,
+            }
+        )
+
+    # ---- Comparacoes e Benchmarks ----
+
+    @app.route("/api/compare", methods=["GET"])
+    def api_compare():
+        seed = request.args.get("seed", default=42, type=int)
+        result = run_side_by_side_comparisons(seed=seed)
+        result["runs_count"] = _increment_runs()
+        return jsonify(result)
+
+    @app.route("/api/benchmark", methods=["POST"])
+    def api_benchmark():
+        payload: Dict[str, Any] = request.get_json(silent=True) or {}
+        algorithm = str(payload.get("algorithm", "weighted_interval"))
+        seed = int(payload.get("seed", 42))
+        sizes = payload.get("sizes")
+        try:
+            result = run_benchmark(algorithm=algorithm, sizes=sizes, seed=seed)
+            result["runs_count"] = _increment_runs()
+            return jsonify(result)
+        except (ValueError, TypeError) as exc:
+            return jsonify({"error": str(exc)}), 400
+
     return app
 
 
 app = create_app()
+
+
+def _open_browser_later(url: str) -> None:
+    def _runner() -> None:
+        webbrowser.open(url)
+
+    timer = threading.Timer(1.0, _runner)
+    timer.daemon = True
+    timer.start()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Servidor web do PetQuest")
+    parser.add_argument("--host", default=os.environ.get("PETQUEST_HOST", "127.0.0.1"))
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PETQUEST_PORT", "5000")))
+    parser.add_argument(
+        "--open",
+        action="store_true",
+        default=os.environ.get("PETQUEST_OPEN_BROWSER", "0") == "1",
+        help="Abre o navegador automaticamente ao iniciar o servidor",
+    )
+    args = parser.parse_args()
+
+    url = f"http://{args.host}:{args.port}"
+    if args.open:
+        _open_browser_later(url)
+
+    print(f"PetQuest em execucao em {url}")
+    app.run(host=args.host, port=args.port, debug=False)
