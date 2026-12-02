@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}Planejador do Dia — PetQuest{% endblock %}
+{% block page_title %}Planejador Diário Integrado{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Configurar Dia de Treinamento e Passeio</h2>
+        <p class="card-subtitle">
+          Execute os 6 algoritmos de Programação Dinâmica integrados para montar o plano completo de um cão.
+        </p>
+      </div>
+      <button id="btnRunPlanner" class="btn btn-primary" type="button">🚀 Gerar Plano Completo</button>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="plannerPet">Cão</label>
+        <select id="plannerPet">
+          {% for pet in pets %}
+          <option value="{{ pet.id }}"
+            data-bag="{{ pet.bag_capacity_g }}"
+            data-treat="{{ pet.daily_treat_goal_g }}"
+            data-park="{{ pet.favorite_park }}">
+            {{ pet.avatar }} {{ pet.name }} ({{ pet.breed }})
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="plannerPark">Parque do Passeio</label>
+        <select id="plannerPark">
+          {% for park in parks %}
+          <option value="{{ park.id }}">{{ park.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="plannerParkMetric">Critério da Rota (Bellman-Ford)</label>
+        <select id="plannerParkMetric">
+          <option value="weight">Menor Esforço (inclui recuperação negativa)</option>
+          <option value="distance_m">Menor Distância (metros)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="plannerBag">Capacidade da Bolsa (g)</label>
+        <input id="plannerBag" type="number" min="100" max="5000" step="50" value="{{ pets[0].bag_capacity_g if pets else 1200 }}">
+      </div>
+      <div class="field">
+        <label for="plannerTreat">Meta de Petiscos / Ração (g)</label>
+        <input id="plannerTreat" type="number" min="10" max="500" step="5" value="{{ pets[0].daily_treat_goal_g if pets else 60 }}">
+      </div>
+    </div>
+  </section>
+
+  <div id="plannerResults" class="stack" style="display:none;">
+    <section class="grid-4" id="plannerKpis"></section>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">1. Agenda Ótima (Intervalos com Peso)</h3>
+            <p class="card-subtitle" id="plannerScheduleMeta"></p>
+          </div>
+          <span class="pill">Iterativo = Recursivo</span>
+        </div>
+        <div id="plannerScheduleList" class="gantt-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">2. Progressão de Exercícios (LIS)</h3>
+            <p class="card-subtitle" id="plannerLisMeta"></p>
+          </div>
+          <span class="pill pill-blue">Dificuldade Crescente</span>
+        </div>
+        <div id="plannerLisBars" class="lis-bars"></div>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">3. Bolsa de Passeio (Mochila 0/1)</h3>
+            <p class="card-subtitle" id="plannerBagMeta"></p>
+          </div>
+          <span class="pill">Sem Quebra</span>
+        </div>
+        <div class="meter-track" style="margin-bottom:12px;">
+          <div id="plannerBagMeter" class="meter-fill" style="width:0%;"></div>
+        </div>
+        <div id="plannerBagItems" class="row-wrap"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">4. Porções Exatas (Problema dos Selos)</h3>
+            <p class="card-subtitle" id="plannerStampsMeta"></p>
+          </div>
+          <span class="pill pill-amber">Menor nº de Porções</span>
+        </div>
+        <div id="plannerStampsBody" class="stack" style="gap:10px;"></div>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">5. Avaliação de Comandos (Alinhamento)</h3>
+            <p class="card-subtitle" id="plannerAlignMeta"></p>
+          </div>
+          <div class="row-wrap">
+            <button id="btnPlannerReplay" class="btn btn-secondary btn-sm" type="button">▶ Animar Evolução</button>
+            <button id="btnRecordSession" class="btn btn-primary btn-sm" type="button">✅ Registrar Sessão</button>
+          </div>
+        </div>
+        <div id="plannerAlignStage" class="align-stage" style="margin-bottom:10px;">
+          <div class="row-wrap">
+            <span class="dog-avatar-stage" id="plannerDogAvatar">🐕</span>
+            <div>
+              <strong id="plannerStepTitle">Pronto para reproduzir a sessão</strong>
+              <div class="card-subtitle" id="plannerStepFeedback">Clique em "Animar Evolução" para acompanhar cada comando.</div>
+            </div>
+          </div>
+          <span class="pill pill-purple" id="plannerAccuracyBadge">—</span>
+        </div>
+        <div id="plannerAlignStrip" class="align-strip"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">6. Melhor Percurso no Parque (Bellman-Ford)</h3>
+            <p class="card-subtitle" id="plannerRouteMeta"></p>
+          </div>
+          <span class="pill pill-green">Caminho Mínimo</span>
+        </div>
+        <div id="plannerRouteSvg" class="park-svg-box"></div>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/planner.js') }}"></script>
+{% endblock %}
