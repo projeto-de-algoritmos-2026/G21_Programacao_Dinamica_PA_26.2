@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Painel Geral — PetQuest{% endblock %}
+{% block page_title %}Painel Geral{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <section class="hero-banner">
+    <div>
+      <h2>🐾 PetQuest — Treinamento &amp; Passeios Otimizados</h2>
+      <p>
+        Organize horários de treinamento, progressão de exercícios, bolsa de passeio,
+        porções exatas de petiscos, avaliação de comandos e rotas no parque usando
+        <strong>Programação Dinâmica</strong> com cálculos reais em Python.
+      </p>
+    </div>
+    <div class="row-wrap">
+      <a href="{{ url_for('planner_page') }}" class="btn btn-accent">📅 Abrir Planejador do Dia</a>
+      <a href="{{ url_for('lab_page') }}" class="btn btn-secondary">🧪 Laboratório de Algoritmos</a>
+    </div>
+  </section>
+
+  <section class="grid-4">
+    <div class="kpi-card">
+      <span class="kpi-label">Cães Cadastrados</span>
+      <span class="kpi-value">{{ summary.total_pets }}</span>
+      <span class="kpi-note">Perfis salvos em JSON local</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Sessões Registradas</span>
+      <span class="kpi-value">{{ summary.total_sessions }}</span>
+      <span class="kpi-note">Histórico acumulado da turma</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Obediência Média</span>
+      <span class="kpi-value">{{ summary.avg_obedience }}%</span>
+      <span class="kpi-note">Atualizada com alinhamento</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Algoritmos de PD</span>
+      <span class="kpi-value">{{ summary.algorithms_count }}</span>
+      <span class="kpi-note">Iterativos + Recursivos Memo</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Os 6 Módulos de Programação Dinâmica no PetQuest</h2>
+        <p class="card-subtitle">Clique em qualquer módulo para abrir diretamente a aba correspondente no Laboratório.</p>
+      </div>
+      <a href="{{ url_for('comparison_page') }}" class="btn btn-secondary btn-sm">⚖️ Comparar Abordagens</a>
+    </div>
+
+    <div class="grid-3">
+      <a href="{{ url_for('lab_page') }}#weighted" class="pet-card">
+        <div class="row-wrap" style="justify-content:space-between;">
+          <strong>1. Intervalos com Peso</strong>
+          <span class="pill">Iterativo &amp; Recursivo</span>
+        </div>
+        <span class="card-subtitle">Seleciona atividades de treinamento com horário fixo maximizando a prioridade total sem conflitos.</span>
+      </a>
+
+      <a href="{{ url_for('lab_page') }}#lis" class="pet-card">
+        <div class="row-wrap" style="justify-content:space-between;">
+          <strong>2. Maior Subsequência (LIS)</strong>
+          <span class="pill pill-blue">Iterativo O(n²) e O(n log n)</span>
+        </div>
+        <span class="card-subtitle">Encontra a maior progressão crescente de dificuldade entre exercícios propostos pelo treinador.</span>
+      </a>
+
+      <a href="{{ url_for('lab_page') }}#knapsack" class="pet-card">
+        <div class="row-wrap" style="justify-content:space-between;">
+          <strong>3. Mochila 0/1 sem Quebra</strong>
+          <span class="pill">Iterativo &amp; Recursivo</span>
+        </div>
+        <span class="card-subtitle">Escolhe brinquedos e equipamentos inteiros que cabem na bolsa de passeio com maior utilidade.</span>
+      </a>
+
+      <a href="{{ url_for('lab_page') }}#stamps" class="pet-card">
+        <div class="row-wrap" style="justify-content:space-between;">
+          <strong>4. Problema dos Selos</strong>
+          <span class="pill pill-amber">Iterativo + Contraexemplo</span>
+        </div>
+        <span class="card-subtitle">Compõe a quantidade exata de ração ou petiscos com o menor número de porções padronizadas.</span>
+      </a>
+
+      <a href="{{ url_for('lab_page') }}#alignment" class="pet-card">
+        <div class="row-wrap" style="justify-content:space-between;">
+          <strong>5. Alinhamento de Comandos</strong>
+          <span class="pill pill-purple">Iterativo + Animação</span>
+        </div>
+        <span class="card-subtitle">Compara comandos esperados e executados, destacando omissões e execuções fora de ordem.</span>
+      </a>
+
+      <a href="{{ url_for('lab_page') }}#bellman" class="pet-card">
+        <div class="row-wrap" style="justify-content:space-between;">
+          <strong>6. Bellman-Ford no Parque</strong>
+          <span class="pill pill-green">Iterativo + Mapa SVG</span>
+        </div>
+        <span class="card-subtitle">Encontra rotas de menor distância ou esforço em redes de parques, inclusive com trechos negativos.</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Cães em Treinamento</h2>
+        <p class="card-subtitle">Acompanhamento rápido de progresso e metas de passeio.</p>
+      </div>
+      <a href="{{ url_for('pets_page') }}" class="btn btn-primary btn-sm">Gerenciar Cães</a>
+    </div>
+    <div class="grid-3">
+      {% for pet in pets %}
+      <div class="pet-card">
+        <div class="row-wrap" style="justify-content:space-between;">
+          <div class="row-wrap">
+            <span style="font-size:1.7rem;">{{ pet.avatar }}</span>
+            <div>
+              <strong>{{ pet.name }}</strong>
+              <div class="card-subtitle">{{ pet.breed }} · {{ pet.age_years }} ano(s)</div>
+            </div>
+          </div>
+          <span class="pill pill-green">{{ pet.progress.obedience_score }}%</span>
+        </div>
+        <div class="meter-track" aria-label="Obediência {{ pet.progress.obedience_score }}%">
+          <div class="meter-fill" style="width: {{ pet.progress.obedience_score }}%;"></div>
+        </div>
+        <div class="row-wrap" style="justify-content:space-between; font-size:0.82rem; color:var(--text-muted);">
+          <span>Bolsa: <strong>{{ pet.bag_capacity_g }}g</strong></span>
+          <span>Meta petiscos: <strong>{{ pet.daily_treat_goal_g }}g</strong></span>
+          <span>Sequência: <strong>{{ pet.progress.streak_days }}d</strong></span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

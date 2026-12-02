@@ -1,0 +1,93 @@
+/* Utilitarios compartilhados do frontend PetQuest */
+
+const COMMAND_LABELS = {
+  sentar: "Sentar",
+  ficar: "Ficar",
+  deitar: "Deitar",
+  vir: "Vir",
+  dar_pata: "Dar a Pata",
+  girar: "Girar",
+  junto: "Junto",
+  buscar: "Buscar",
+  pular: "Pular",
+  rolar: "Rolar",
+};
+
+const COMMAND_ICONS = {
+  sentar: "🐕",
+  ficar: "✋",
+  deitar: "🛌",
+  vir: "📣",
+  dar_pata: "🐾",
+  girar: "🔄",
+  junto: "🦮",
+  buscar: "🎾",
+  pular: "⬆️",
+  rolar: "🌀",
+};
+
+function formatCommand(code) {
+  if (!code) return "—";
+  return COMMAND_LABELS[code] || code.replace(/_/g, " ");
+}
+
+function commandIcon(code) {
+  return COMMAND_ICONS[code] || "🐾";
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function showToast(message, duration = 3000) {
+  const container = document.getElementById("toastContainer");
+  if (!container) return;
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = message;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = "0";
+    el.style.transition = "opacity 0.25s ease";
+    setTimeout(() => el.remove(), 260);
+  }, duration);
+}
+
+function updateRunCounter(val) {
+  const el = document.getElementById("globalRunCounter");
+  if (el && typeof val === "number") {
+    el.textContent = String(val);
+  }
+}
+
+async function apiRequest(url, options = {}) {
+  const cfg = {
+    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+    ...options,
+  };
+  const resp = await fetch(url, cfg);
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok) {
+    throw new Error(data.error || `Erro HTTP ${resp.status}`);
+  }
+  if (typeof data.runs_count === "number") {
+    updateRunCounter(data.runs_count);
+  }
+  return data;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const toggle = document.getElementById("menuToggle");
+  const sidebar = document.getElementById("sidebar");
+  if (toggle && sidebar) {
+    toggle.addEventListener("click", () => sidebar.classList.toggle("open"));
+  }
+  fetch("/api/health")
+    .then((r) => r.json())
+    .then((d) => updateRunCounter(d.runs_count))
+    .catch(() => {});
+});
