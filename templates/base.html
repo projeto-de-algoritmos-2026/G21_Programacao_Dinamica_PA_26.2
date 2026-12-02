@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}PetQuest — Planejamento de Treinamentos & Laboratório de PD{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">🐾</div>
+        <div>
+          <div class="brand-title">PetQuest</div>
+          <div class="brand-sub">Treinamento &amp; PD — PA 26.2</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Aplicação</div>
+      <ul class="nav-list">
+        <li>
+          <a class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" href="{{ url_for('index') }}">
+            <span>🏠</span><span>Painel Geral</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link {% if active_page == 'planner' %}active{% endif %}" href="{{ url_for('planner_page') }}">
+            <span>📅</span><span>Planejador do Dia</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link {% if active_page == 'pets' %}active{% endif %}" href="{{ url_for('pets_page') }}">
+            <span>🐕</span><span>Cães &amp; Progresso</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-section-label">Laboratório de Algoritmos</div>
+      <ul class="nav-list">
+        <li>
+          <a class="nav-link {% if active_page == 'lab' %}active{% endif %}" href="{{ url_for('lab_page') }}">
+            <span>🧪</span><span>Laboratório de PD</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link {% if active_page == 'comparison' %}active{% endif %}" href="{{ url_for('comparison_page') }}">
+            <span>⚖️</span><span>Comparações</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link {% if active_page == 'benchmarks' %}active{% endif %}" href="{{ url_for('benchmarks_page') }}">
+            <span>📊</span><span>Benchmarks</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link {% if active_page == 'theory' %}active{% endif %}" href="{{ url_for('theory_page') }}">
+            <span>📚</span><span>Teoria &amp; Recorrências</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <strong>Grupo 21 · PA 26.2</strong><br>
+        Programação Dinâmica<br>
+        6 algoritmos · Dados JSON locais
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu">☰</button>
+          <h1 class="page-heading">{% block page_title %}PetQuest{% endblock %}</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="pill">6 Algoritmos de PD</span>
+          <span class="pill pill-amber">Execuções na sessão: <strong id="globalRunCounter">0</strong></span>
+        </div>
+      </header>
+
+      <main class="content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
