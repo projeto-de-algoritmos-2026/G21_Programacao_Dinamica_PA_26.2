@@ -591,3 +591,537 @@ async function initLabCore() {
 document.addEventListener("DOMContentLoaded", () => {
   initLabCore().catch((err) => showToast(`Falha ao carregar laboratório: ${err.message}`));
 });
+
+// ============================================================
+// ABA 5: ALINHAMENTO DE SEQUENCIA + ANIMACAO DE TREINAMENTO
+// ============================================================
+
+function parseCommandList(str) {
+  return str
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+async function runAlignment() {
+  try {
+    if (LabState.alignTimer) {
+      clearInterval(LabState.alignTimer);
+      LabState.alignTimer = null;
+    }
+    const expected = parseCommandList(document.getElementById("alExpected").value);
+    const executed = parseCommandList(document.getElementById("alExecuted").value);
+    const gap_cost = Number(document.getElementById("alGap").value);
+    const mismatch_cost = Number(document.getElementById("alMismatch").value);
+    const use_semantic_groups = document.getElementById("alSemantic").value === "true";
+
+    const res = await apiRequest("/api/algorithms/sequence-alignment", {
+      method: "POST",
+      body: JSON.stringify({ expected, executed, gap_cost, mismatch_cost, use_semantic_groups }),
+    });
+    LabState.lastAlign = res;
+    LabState.alignIdx = 0;
+    renderAlignmentOutput(res);
+  } catch (err) {
+    showToast(`Erro: ${err.message}`);
+  }
+}
+
+function renderAlignmentOutput(res) {
+  const diag = res.diagnostics;
+  const badgeLabels = {
+    match: "✅ Correto",
+    omitted: "⚠️ Omitido",
+    out_of_order: "🔀 Fora de ordem",
+    mismatch: "❌ Substituído",
+    extra: "➕ Extra",
+  };
+
+  const stripHtml = (res.aligned || [])
+    .map(
+      (s, idx) => `<div class="align-card st-${s.status}" id="lab-al-card-${idx}">
+      <div style="font-size:0.72rem; color:var(--text-muted);">Etapa ${idx + 1} · custo ${s.cost}</div>
+      <div style="margin:4px 0; font-size:0.84rem;"><strong>Esp:</strong> ${escapeHtml(formatCommand(s.expected))}</div>
+      <div style="margin:4px 0; font-size:0.84rem;"><strong>Exe:</strong> ${escapeHtml(formatCommand(s.executed))}</div>
+      <div style="margin-top:6px; font-size:0.75rem; font-weight:700;">${badgeLabels[s.status] || s.status}</div>
+    </div>`
+    )
+    .join("");
+
+  const omittedHtml = diag.omitted_commands.length
+    ? diag.omitted_commands.map((c) => `<span class="pill pill-red">⚠️ ${escapeHtml(formatCommand(c))}</span>`).join("")
+    : '<span class="pill pill-green">Nenhum comando omitido</span>';
+
+  const oooHtml = diag.out_of_order_events.length
+    ? diag.out_of_order_events.map((ev) => `<div class="callout callout-warn">🔀 ${escapeHtml(ev.message)}</div>`).join("")
+    : '<span class="pill pill-green">Nenhuma inversão de ordem detectada</span>';
+
+  let matrixHtml = "";
+  if (res.matrix) {
+    const pathSet = new Set((res.traceback_cells || []).map(([r, c]) => `${r}-${c}`));
+    const header =
+      `<th>M[i][j]</th><th>∅</th>` +
+      res.executed.map((c) => `<th>${escapeHtml(formatCommand(c))}</th>`).join("");
+    const body = res.matrix
+      .map((row, r) => {
+        const rLabel = r === 0 ? "∅" : formatCommand(res.expected[r - 1]);
+        const tds = row
+          .map((val, c) => {
+            const isPath = pathSet.has(`${r}-${c}`);
+            return `<td id="al-cell-${r}-${c}" class="${isPath ? "dp-cell-path" : ""}">${val}</td>`;
+          })
+          .join("");
+        return `<tr><th>${escapeHtml(rLabel)}</th>${tds}</tr>`;
+      })
+      .join("");
+    matrixHtml = `<div class="card">
+      <h3 class="card-title" style="margin-bottom:6px;">Matriz de Alinhamento M[i][j] com Traceback Ótimo</h3>
+      <p class="card-subtitle" style="margin-bottom:12px;">Durante a animação, a célula ativa pisca em âmbar acompanhando a reconstrução da sequência.</p>
+      <div class="table-wrap"><table class="dp-matrix"><thead><tr>${header}</tr></thead><tbody>${body}</tbody></table></div>
+    </div>`;
+  }
+
+  document.getElementById("alOutput").innerHTML = `
+    <div class="grid-4">
+      <div class="kpi-card">
+        <span class="kpi-label">Custo Total M[m][n]</span>
+        <span class="kpi-value">${res.total_cost}</span>
+        <span class="kpi-note">${res.metrics.elapsed_ms} ms · ${res.metrics.memory_states} células</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Precisão do Treino</span>
+        <span class="kpi-value">${diag.accuracy_pct}%</span>
+        <span class="kpi-note">${diag.matches_count} acertos exatos</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Comandos Omitidos</span>
+        <span class="kpi-value">${diag.omitted_count}</span>
+        <span class="kpi-note">Gaps na sequência executada</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Fora de Ordem</span>
+        <span class="kpi-value">${diag.out_of_order_count}</span>
+        <span class="kpi-note">${diag.out_of_order_events.length} evento(s) detectado(s)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Animação da Evolução do Treinamento</h3>
+          <p class="card-subtitle">Acompanhe comando por comando o comportamento do cão e o diagnóstico do alinhamento.</p>
+        </div>
+        <div class="row-wrap">
+          <button id="btnAlPlay" class="btn btn-primary btn-sm" type="button">▶ Reproduzir</button>
+          <button id="btnAlPause" class="btn btn-secondary btn-sm" type="button">⏸ Pausar</button>
+          <button id="btnAlStep" class="btn btn-secondary btn-sm" type="button">⏭ Próximo Passo</button>
+          <button id="btnAlReset" class="btn btn-secondary btn-sm" type="button">↺ Reiniciar</button>
+        </div>
+      </div>
+      <div class="align-stage" style="margin-bottom:12px;">
+        <div class="row-wrap">
+          <span class="dog-avatar-stage" id="labDogStage">🐕</span>
+          <div>
+            <strong id="labAlTitle">Pronto para iniciar a animação</strong>
+            <div class="card-subtitle" id="labAlFeedback">Clique em Reproduzir ou Próximo Passo para percorrer o alinhamento.</div>
+          </div>
+        </div>
+        <div style="min-width:160px;">
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:4px;" id="labAlProgressTxt">Etapa 0 / ${res.aligned.length}</div>
+          <div class="meter-track"><div class="meter-fill" id="labAlProgressBar" style="width:0%;"></div></div>
+        </div>
+      </div>
+      <div class="align-strip">${stripHtml}</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:10px;">⚠️ Comandos Omitidos</h3>
+        <div class="row-wrap">${omittedHtml}</div>
+      </div>
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:10px;">🔀 Comandos Executados Fora de Ordem</h3>
+        <div class="stack" style="gap:8px;">${oooHtml}</div>
+      </div>
+    </div>
+
+    ${matrixHtml}
+  `;
+
+  document.getElementById("btnAlPlay").addEventListener("click", startAlignmentAnimation);
+  document.getElementById("btnAlPause").addEventListener("click", pauseAlignmentAnimation);
+  document.getElementById("btnAlStep").addEventListener("click", stepAlignmentAnimation);
+  document.getElementById("btnAlReset").addEventListener("click", resetAlignmentAnimation);
+}
+
+function highlightAlignmentStep(idx) {
+  const res = LabState.lastAlign;
+  if (!res || !res.aligned.length) return;
+  document.querySelectorAll("#alOutput .align-card").forEach((el) => el.classList.remove("playing"));
+  document.querySelectorAll("#alOutput .dp-cell-active").forEach((el) => el.classList.remove("dp-cell-active"));
+
+  const step = res.aligned[idx];
+  const card = document.getElementById(`lab-al-card-${idx}`);
+  if (card) {
+    card.classList.add("playing");
+    card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
+  if (step.cell) {
+    const cellEl = document.getElementById(`al-cell-${step.cell[0]}-${step.cell[1]}`);
+    if (cellEl) cellEl.classList.add("dp-cell-active");
+  }
+  const avatar = document.getElementById("labDogStage");
+  if (avatar) {
+    const moodMap = { match: "🐶✨", omitted: "🐶❓", out_of_order: "🐕🔄", mismatch: "🐕💭", extra: "🐾➕" };
+    avatar.textContent = moodMap[step.status] || "🐕";
+    avatar.classList.remove("bounce");
+    void avatar.offsetWidth;
+    avatar.classList.add("bounce");
+  }
+  document.getElementById("labAlTitle").textContent =
+    `Etapa ${idx + 1}: Esperado "${formatCommand(step.expected)}" → Executado "${formatCommand(step.executed)}"`;
+  document.getElementById("labAlFeedback").textContent = step.feedback;
+  document.getElementById("labAlProgressTxt").textContent = `Etapa ${idx + 1} / ${res.aligned.length}`;
+  document.getElementById("labAlProgressBar").style.width = `${Math.round(((idx + 1) / res.aligned.length) * 100)}%`;
+}
+
+function stepAlignmentAnimation() {
+  const res = LabState.lastAlign;
+  if (!res || !res.aligned.length) return;
+  if (LabState.alignIdx >= res.aligned.length) {
+    LabState.alignIdx = 0;
+  }
+  highlightAlignmentStep(LabState.alignIdx);
+  LabState.alignIdx += 1;
+}
+
+function startAlignmentAnimation() {
+  pauseAlignmentAnimation();
+  const res = LabState.lastAlign;
+  if (!res || !res.aligned.length) return;
+  if (LabState.alignIdx >= res.aligned.length) LabState.alignIdx = 0;
+  stepAlignmentAnimation();
+  LabState.alignTimer = setInterval(() => {
+    if (LabState.alignIdx >= res.aligned.length) {
+      pauseAlignmentAnimation();
+      return;
+    }
+    stepAlignmentAnimation();
+  }, 950);
+}
+
+function pauseAlignmentAnimation() {
+  if (LabState.alignTimer) {
+    clearInterval(LabState.alignTimer);
+    LabState.alignTimer = null;
+  }
+}
+
+function resetAlignmentAnimation() {
+  pauseAlignmentAnimation();
+  LabState.alignIdx = 0;
+  document.querySelectorAll("#alOutput .align-card").forEach((el) => el.classList.remove("playing"));
+  document.querySelectorAll("#alOutput .dp-cell-active").forEach((el) => el.classList.remove("dp-cell-active"));
+  const bar = document.getElementById("labAlProgressBar");
+  if (bar) bar.style.width = "0%";
+  const txt = document.getElementById("labAlProgressTxt");
+  if (txt && LabState.lastAlign) txt.textContent = `Etapa 0 / ${LabState.lastAlign.aligned.length}`;
+}
+
+// ============================================================
+// ABA 6: BELLMAN-FORD + MAPA SVG INTERATIVO POR ITERACAO
+// ============================================================
+
+function populateParkSelectors(park) {
+  LabState.currentPark = park;
+  const srcSel = document.getElementById("bfSource");
+  const tgtSel = document.getElementById("bfTarget");
+  const opts = park.nodes.map((n) => `<option value="${n.id}">${escapeHtml(n.label)}</option>`).join("");
+  srcSel.innerHTML = opts;
+  tgtSel.innerHTML = opts;
+  srcSel.value = park.default_source || park.nodes[0].id;
+  tgtSel.value = park.default_target || park.nodes[park.nodes.length - 1].id;
+}
+
+async function runBellmanFord() {
+  try {
+    if (LabState.bfTimer) {
+      clearInterval(LabState.bfTimer);
+      LabState.bfTimer = null;
+    }
+    const park = LabState.currentPark;
+    if (!park) return;
+    const source = document.getElementById("bfSource").value;
+    const target = document.getElementById("bfTarget").value;
+    const weight_field = document.getElementById("bfMetric").value;
+
+    const res = await apiRequest("/api/algorithms/bellman-ford", {
+      method: "POST",
+      body: JSON.stringify({
+        nodes: park.nodes,
+        edges: park.edges,
+        source,
+        target,
+        weight_field,
+      }),
+    });
+    LabState.lastBellman = res;
+    LabState.bfPassIdx = res.iterations.length - 1;
+    renderBellmanOutput(res);
+  } catch (err) {
+    showToast(`Erro: ${err.message}`);
+  }
+}
+
+function buildBellmanSvg(res, passIndex) {
+  const iter = res.iterations[passIndex] || res.iterations[res.iterations.length - 1];
+  const dists = iter ? iter.distances : res.distances;
+  const relaxedSet = new Set((iter?.relaxed_edges || []).map((e) => `${e.from}->${e.to}`));
+  const isFinal = passIndex === res.iterations.length - 1;
+  const pathEdgeSet = isFinal ? new Set((res.path_edges || []).map((e) => `${e.from}->${e.to}`)) : new Set();
+  const pathNodeSet = isFinal ? new Set(res.path_nodes || []) : new Set();
+
+  const negEdgeSet = new Set();
+  if (isFinal && res.has_negative_cycle) {
+    for (let i = 0; i < res.negative_cycle.length - 1; i++) {
+      negEdgeSet.add(`${res.negative_cycle[i]}->${res.negative_cycle[i + 1]}`);
+    }
+  }
+
+  const nodeMap = Object.fromEntries(res.nodes.map((n) => [n.id, n]));
+  let svg = `<svg class="park-svg" viewBox="0 0 800 450" role="img" aria-label="Grafo do parque Bellman-Ford">
+    <defs>
+      <marker id="bf-arr-def" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"></path>
+      </marker>
+      <marker id="bf-arr-opt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"></path>
+      </marker>
+      <marker id="bf-arr-rel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"></path>
+      </marker>
+      <marker id="bf-arr-neg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"></path>
+      </marker>
+    </defs>`;
+
+  res.edges.forEach((e) => {
+    const a = nodeMap[e.from];
+    const b = nodeMap[e.to];
+    if (!a || !b) return;
+    const key = `${e.from}->${e.to}`;
+    const isNegCycle = negEdgeSet.has(key);
+    const isRel = relaxedSet.has(key);
+    const isOpt = pathEdgeSet.has(key);
+
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const d = Math.hypot(dx, dy) || 1;
+    const x1 = a.x + (dx / d) * 26;
+    const y1 = a.y + (dy / d) * 26;
+    const x2 = b.x - (dx / d) * 29;
+    const y2 = b.y - (dy / d) * 29;
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2 - 9;
+
+    let stroke = e.weight < 0 ? "#0284c7" : "#94a3b8";
+    let marker = "url(#bf-arr-def)";
+    let sw = 2;
+    if (isRel) {
+      stroke = "#d97706";
+      marker = "url(#bf-arr-rel)";
+      sw = 3.8;
+    }
+    if (isOpt) {
+      stroke = "#0f766e";
+      marker = "url(#bf-arr-opt)";
+      sw = 4.5;
+    }
+    if (isNegCycle) {
+      stroke = "#b91c1c";
+      marker = "url(#bf-arr-neg)";
+      sw = 4.5;
+    }
+
+    const label = res.weight_field === "distance_m" ? `${e.weight}m` : (e.weight > 0 ? `+${e.weight}` : `${e.weight}`);
+    svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${sw}" marker-end="${marker}" />`;
+    svg += `<rect x="${mx - 22}" y="${my - 12}" width="44" height="20" rx="6" fill="#ffffff" stroke="${stroke}" stroke-width="1.3"/>`;
+    svg += `<text x="${mx}" y="${my + 2}" text-anchor="middle" font-size="11" font-weight="700" fill="${stroke}">${label}</text>`;
+  });
+
+  res.nodes.forEach((n) => {
+    const val = dists[n.id];
+    const inPath = pathNodeSet.has(n.id);
+    const inNeg = isFinal && res.has_negative_cycle && res.negative_cycle.includes(n.id);
+    const fill = inNeg
+      ? "#b91c1c"
+      : n.id === res.source
+      ? "#0f766e"
+      : n.id === res.target
+      ? "#d97706"
+      : inPath
+      ? "#14b8a6"
+      : "#ffffff";
+    const textFill = fill === "#ffffff" ? "#13221f" : "#ffffff";
+    svg += `<g>
+      <circle cx="${n.x}" cy="${n.y}" r="25" fill="${fill}" stroke="#0f766e" stroke-width="${inPath || inNeg ? 3 : 1.7}" />
+      <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${textFill}">${val === null || val === undefined ? "∞" : val}</text>
+      <text x="${n.x}" y="${n.y + 42}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#13221f">${escapeHtml(n.label)}</text>
+    </g>`;
+  });
+
+  svg += `</svg>`;
+  return svg;
+}
+
+function renderBellmanOutput(res) {
+  let banner = "";
+  if (res.has_negative_cycle) {
+    banner = `<div class="callout callout-danger"><strong>Ciclo negativo detectado na passagem V!</strong> Ciclo encontrado: <strong>${res.negative_cycle.join(" → ")}</strong>. Não existe caminho mínimo finito passando por esse ciclo.</div>`;
+  } else if (res.reachable) {
+    const unit = res.weight_field === "distance_m" ? " metros" : " pts de esforço";
+    banner = `<div class="callout callout-success"><strong>Percurso ótimo:</strong> ${res.path_nodes.join(" → ")} · Custo total: <strong>${res.target_cost}${unit}</strong> (distância física: ${res.total_distance_m}m).</div>`;
+  } else {
+    banner = `<div class="callout callout-warn">O destino selecionado não é alcançável a partir da origem.</div>`;
+  }
+
+  const headNodes = res.nodes.map((n) => `<th>${escapeHtml(n.label)}</th>`).join("");
+  const iterRows = res.iterations
+    .map((it) => {
+      const cells = res.nodes
+        .map((n) => `<td>${it.distances[n.id] === null ? "∞" : it.distances[n.id]}</td>`)
+        .join("");
+      return `<tr id="bf-iter-row-${it.pass}"><td><strong>Passagem ${it.pass}</strong></td><td>${it.relaxed_edges.length}</td>${cells}</tr>`;
+    })
+    .join("");
+
+  document.getElementById("bfOutput").innerHTML = `
+    ${banner}
+    <div class="grid-4">
+      <div class="kpi-card">
+        <span class="kpi-label">Custo do Percurso</span>
+        <span class="kpi-value">${res.has_negative_cycle ? "−∞" : res.reachable ? res.target_cost : "∞"}</span>
+        <span class="kpi-note">${res.weight_field === "distance_m" ? "Distância em metros" : "Esforço líquido"}</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Passagens Executadas</span>
+        <span class="kpi-value">${res.metrics.passes_executed} / ${res.nodes.length - 1}</span>
+        <span class="kpi-note">${res.metrics.early_stopped_at ? `Parada antecipada em k=${res.metrics.early_stopped_at}` : "Todas as passagens"}</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Comparações</span>
+        <span class="kpi-value">${res.metrics.comparisons}</span>
+        <span class="kpi-note">${res.metrics.elapsed_ms} ms</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Ciclo Negativo</span>
+        <span class="kpi-value">${res.has_negative_cycle ? "Sim ⚠️" : "Não ✅"}</span>
+        <span class="kpi-note">Verificação na passagem V</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Mapa Interativo da Rede de Caminhos do Parque</h3>
+          <p class="card-subtitle" id="bfPassStatus">Exibindo estado final (Passagem ${LabState.bfPassIdx}). Arestas azuis indicam recuperação (peso negativo); âmbar indica relaxamento na passagem.</p>
+        </div>
+        <div class="row-wrap">
+          <button id="btnBfAnim" class="btn btn-accent btn-sm" type="button">▶ Animar Relaxamentos</button>
+          <button id="btnBfPrev" class="btn btn-secondary btn-sm" type="button">◀ Passagem Anterior</button>
+          <button id="btnBfNext" class="btn btn-secondary btn-sm" type="button">Próxima Passagem ▶</button>
+        </div>
+      </div>
+      <div id="bfSvgHost" class="park-svg-box">${buildBellmanSvg(res, LabState.bfPassIdx)}</div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title" style="margin-bottom:10px;">Evolução da Tabela de Distâncias dist[v] por Passagem</h3>
+      <div class="table-wrap">
+        <table class="dp-matrix">
+          <thead><tr><th>Iteração</th><th>Relaxamentos</th>${headNodes}</tr></thead>
+          <tbody>${iterRows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  const refreshPass = (idx) => {
+    LabState.bfPassIdx = Math.max(0, Math.min(res.iterations.length - 1, idx));
+    document.getElementById("bfSvgHost").innerHTML = buildBellmanSvg(res, LabState.bfPassIdx);
+    const it = res.iterations[LabState.bfPassIdx];
+    const relTxt = it.relaxed_edges.length
+      ? it.relaxed_edges.map((e) => `${e.from}→${e.to} (${e.new_dist})`).join(", ")
+      : "nenhuma aresta relaxada";
+    document.getElementById("bfPassStatus").textContent =
+      `Passagem ${it.pass}/${res.iterations.length - 1}: ${relTxt}`;
+    document.querySelectorAll("#bfOutput tbody tr").forEach((tr) => tr.classList.remove("dp-cell-active"));
+    document.getElementById(`bf-iter-row-${it.pass}`)?.classList.add("dp-cell-active");
+  };
+
+  document.getElementById("btnBfPrev").addEventListener("click", () => refreshPass(LabState.bfPassIdx - 1));
+  document.getElementById("btnBfNext").addEventListener("click", () => refreshPass(LabState.bfPassIdx + 1));
+  document.getElementById("btnBfAnim").addEventListener("click", () => {
+    if (LabState.bfTimer) clearInterval(LabState.bfTimer);
+    let p = 0;
+    refreshPass(0);
+    LabState.bfTimer = setInterval(() => {
+      p += 1;
+      if (p >= res.iterations.length) {
+        clearInterval(LabState.bfTimer);
+        LabState.bfTimer = null;
+        return;
+      }
+      refreshPass(p);
+    }, 950);
+  });
+  refreshPass(LabState.bfPassIdx);
+}
+
+// ============================================================
+// INICIALIZACAO DAS ABAS 5 E 6
+// ============================================================
+
+function initLabVisualModules(presets) {
+  // Aba 5: Alinhamento
+  const alSel = document.getElementById("alPreset");
+  const cmdPresets = presets.commands.presets || [];
+  alSel.innerHTML = cmdPresets.map((p) => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join("");
+  const loadAlPreset = () => {
+    const p = cmdPresets.find((x) => x.id === alSel.value) || cmdPresets[0];
+    document.getElementById("alExpected").value = p.expected.join(", ");
+    document.getElementById("alExecuted").value = p.executed.join(", ");
+    runAlignment();
+  };
+  alSel.addEventListener("change", loadAlPreset);
+  document.getElementById("btnRunAlign").addEventListener("click", runAlignment);
+  document.getElementById("btnGenAlign").addEventListener("click", async () => {
+    const seed = Math.floor(Math.random() * 900) + 10;
+    const data = await apiRequest(`/api/generate/sequence_alignment?seed=${seed}&size=8`);
+    document.getElementById("alExpected").value = data.expected.join(", ");
+    document.getElementById("alExecuted").value = data.executed.join(", ");
+    runAlignment();
+    showToast(`Nova sessão gerada (seed=${seed})`);
+  });
+  loadAlPreset();
+
+  // Aba 6: Bellman-Ford
+  const parkSel = document.getElementById("bfPark");
+  const parks = presets.parks || [];
+  parkSel.innerHTML = parks.map((p) => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join("");
+  const loadPark = () => {
+    const park = parks.find((x) => x.id === parkSel.value) || parks[0];
+    populateParkSelectors(park);
+    runBellmanFord();
+  };
+  parkSel.addEventListener("change", loadPark);
+  document.getElementById("btnRunBellman").addEventListener("click", runBellmanFord);
+  document.getElementById("btnGenBellman").addEventListener("click", async () => {
+    const seed = document.getElementById("bfSeed").value || 42;
+    const data = await apiRequest(`/api/generate/bellman_ford?seed=${seed}&size=8`);
+    populateParkSelectors(data);
+    runBellmanFord();
+    showToast(`Rede de parque gerada com seed=${seed}`);
+  });
+  loadPark();
+}
