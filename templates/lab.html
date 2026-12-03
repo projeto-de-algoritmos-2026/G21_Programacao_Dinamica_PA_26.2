@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+{% block title %}Laboratório de Algoritmos de PD — PetQuest{% endblock %}
+{% block page_title %}Laboratório de Algoritmos de Programação Dinâmica{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <nav class="tabs-bar" role="tablist" aria-label="Algoritmos de Programação Dinâmica">
+    <button class="tab-btn active" data-tab="weighted" role="tab" type="button">1. Intervalos com Peso</button>
+    <button class="tab-btn" data-tab="lis" role="tab" type="button">2. LIS (Progressão)</button>
+    <button class="tab-btn" data-tab="knapsack" role="tab" type="button">3. Mochila 0/1</button>
+    <button class="tab-btn" data-tab="stamps" role="tab" type="button">4. Selos (Porções)</button>
+    <button class="tab-btn" data-tab="alignment" role="tab" type="button">5. Alinhamento (Comandos)</button>
+    <button class="tab-btn" data-tab="bellman" role="tab" type="button">6. Bellman-Ford (Parque)</button>
+  </nav>
+
+  <!-- ABA 1: INTERVALOS COM PESO -->
+  <section id="tab-weighted" class="tab-panel active">
+    <div class="stack">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Interval Scheduling com Peso (Iterativo &amp; Recursivo)</h2>
+            <p class="card-subtitle">Selecione atividades de treinamento com horário fixo maximizando a prioridade total.</p>
+          </div>
+          <div class="row-wrap">
+            <button id="btnGenWeighted" class="btn btn-secondary btn-sm" type="button">🎲 Gerar com Seed</button>
+            <button id="btnRunWeighted" class="btn btn-primary" type="button">▶ Executar PD</button>
+          </div>
+        </div>
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="field">
+            <label for="wiPreset">Cenário pronto</label>
+            <select id="wiPreset"></select>
+          </div>
+          <div class="field">
+            <label for="wiMethod">Implementação</label>
+            <select id="wiMethod">
+              <option value="both">Iterativo + Recursivo (Comparar)</option>
+              <option value="iterative">Apenas Iterativo (Bottom-Up)</option>
+              <option value="recursive">Apenas Recursivo (Memoização)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wiSeed">Seed aleatória</label>
+            <input id="wiSeed" type="number" value="42" min="1" max="9999">
+          </div>
+          <div class="field">
+            <label for="wiSize">Qtd. atividades (gerador)</label>
+            <input id="wiSize" type="number" value="10" min="3" max="40">
+          </div>
+        </div>
+        <div class="field">
+          <label for="wiInput">Atividades (uma por linha: Nome | HH:MM | HH:MM | Peso)</label>
+          <textarea id="wiInput" rows="5"></textarea>
+        </div>
+      </div>
+
+      <div id="wiOutput" class="stack"></div>
+    </div>
+  </section>
+
+  <!-- ABA 2: LIS -->
+  <section id="tab-lis" class="tab-panel">
+    <div class="stack">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Maior Subsequência Crescente — LIS (Iterativo)</h2>
+            <p class="card-subtitle">Descubra a maior progressão crescente de dificuldade entre exercícios propostos pelo treinador.</p>
+          </div>
+          <div class="row-wrap">
+            <button id="btnGenLis" class="btn btn-secondary btn-sm" type="button">🎲 Gerar com Seed</button>
+            <button id="btnAnimLis" class="btn btn-accent btn-sm" type="button">✨ Animar Progressão</button>
+            <button id="btnRunLis" class="btn btn-primary" type="button">▶ Executar LIS</button>
+          </div>
+        </div>
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="field">
+            <label for="lisPreset">Cenário pronto</label>
+            <select id="lisPreset"></select>
+          </div>
+          <div class="field">
+            <label for="lisStrict">Tipo de crescimento</label>
+            <select id="lisStrict">
+              <option value="true">Estritamente crescente (d[j] &lt; d[i])</option>
+              <option value="false">Não decrescente (d[j] ≤ d[i])</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lisSeed">Seed aleatória</label>
+            <input id="lisSeed" type="number" value="42" min="1" max="9999">
+          </div>
+          <div class="field">
+            <label for="lisSize">Qtd. exercícios (gerador)</label>
+            <input id="lisSize" type="number" value="12" min="4" max="40">
+          </div>
+        </div>
+        <div class="field">
+          <label for="lisInput">Exercícios (um por linha: Nome | Dificuldade)</label>
+          <textarea id="lisInput" rows="5"></textarea>
+        </div>
+      </div>
+
+      <div id="lisOutput" class="stack"></div>
+    </div>
+  </section>
+
+  <!-- ABA 3: MOCHILA 0/1 -->
+  <section id="tab-knapsack" class="tab-panel">
+    <div class="stack">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Knapsack 0/1 sem Quebra (Iterativo &amp; Recursivo)</h2>
+            <p class="card-subtitle">Escolha brinquedos e equipamentos inteiros que cabem na bolsa de passeio maximizando a utilidade.</p>
+          </div>
+          <div class="row-wrap">
+            <button id="btnGenKnap" class="btn btn-secondary btn-sm" type="button">🎲 Gerar com Seed</button>
+            <button id="btnRunKnap" class="btn btn-primary" type="button">▶ Executar Mochila 0/1</button>
+          </div>
+        </div>
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="field">
+            <label for="knapPreset">Cenário pronto</label>
+            <select id="knapPreset"></select>
+          </div>
+          <div class="field">
+            <label for="knapCapacity">Capacidade da bolsa (g)</label>
+            <input id="knapCapacity" type="number" value="1200" min="50" max="10000" step="10">
+          </div>
+          <div class="field">
+            <label for="knapMethod">Implementação</label>
+            <select id="knapMethod">
+              <option value="both">Iterativo 2D + Recursivo Memo</option>
+              <option value="iterative">Apenas Iterativo 2D</option>
+              <option value="recursive">Apenas Recursivo Memo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="knapSeed">Seed aleatória</label>
+            <input id="knapSeed" type="number" value="42" min="1" max="9999">
+          </div>
+        </div>
+        <div class="field">
+          <label for="knapInput">Equipamentos (um por linha: Nome | Peso_g | Utilidade)</label>
+          <textarea id="knapInput" rows="5"></textarea>
+        </div>
+      </div>
+
+      <div id="knapOutput" class="stack"></div>
+    </div>
+  </section>
+
+  <!-- ABA 4: SELOS -->
+  <section id="tab-stamps" class="tab-panel">
+    <div class="stack">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Problema dos Selos — Porções de Ração e Petiscos (Iterativo)</h2>
+            <p class="card-subtitle">Compõe uma quantidade exata com o menor número de porções padronizadas e contrasta com o algoritmo guloso.</p>
+          </div>
+          <div class="row-wrap">
+            <button id="btnGenStamps" class="btn btn-secondary btn-sm" type="button">🎲 Gerar com Seed</button>
+            <button id="btnRunStamps" class="btn btn-primary" type="button">▶ Calcular Porções</button>
+          </div>
+        </div>
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="field">
+            <label for="stPreset">Cenário pronto</label>
+            <select id="stPreset"></select>
+          </div>
+          <div class="field">
+            <label for="stTarget">Meta exata</label>
+            <input id="stTarget" type="number" value="60" min="1" max="1000">
+          </div>
+          <div class="field">
+            <label for="stUnit">Unidade</label>
+            <select id="stUnit">
+              <option value="g">Gramas (g)</option>
+              <option value="kcal">Calorias (kcal)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="stSeed">Seed aleatória</label>
+            <input id="stSeed" type="number" value="42" min="1" max="9999">
+          </div>
+        </div>
+        <div class="field">
+          <label for="stInput">Porções padronizadas (uma por linha: Nome | Tamanho)</label>
+          <textarea id="stInput" rows="4"></textarea>
+        </div>
+      </div>
+
+      <div id="stOutput" class="stack"></div>
+    </div>
+  </section>
+
+  <!-- ABA 5: ALINHAMENTO DE SEQUENCIA -->
+  <section id="tab-alignment" class="tab-panel">
+    <div class="stack">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Alinhamento de Sequência — Comandos Esperados vs Executados (Iterativo)</h2>
+            <p class="card-subtitle">Identifica comandos corretos, omitidos, extras, substituídos e executados fora de ordem com animação passo a passo.</p>
+          </div>
+          <div class="row-wrap">
+            <button id="btnGenAlign" class="btn btn-secondary btn-sm" type="button">🎲 Gerar Sessão</button>
+            <button id="btnRunAlign" class="btn btn-primary" type="button">▶ Alinhar Comandos</button>
+          </div>
+        </div>
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="field">
+            <label for="alPreset">Sessão pronta</label>
+            <select id="alPreset"></select>
+          </div>
+          <div class="field">
+            <label for="alGap">Custo de Gap (omissão/extra)</label>
+            <input id="alGap" type="number" value="2" min="0" max="20" step="0.5">
+          </div>
+          <div class="field">
+            <label for="alMismatch">Custo de Substituição</label>
+            <input id="alMismatch" type="number" value="3" min="0" max="20" step="0.5">
+          </div>
+          <div class="field">
+            <label for="alSemantic">Agrupamento comportamental</label>
+            <select id="alSemantic">
+              <option value="false">Penalidade uniforme</option>
+              <option value="true">Penalidade reduzida no mesmo grupo (ex: sentar/deitar)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="alExpected">Comandos Esperados (separados por vírgula)</label>
+            <input id="alExpected" type="text" value="sentar, ficar, deitar, vir, dar_pata, girar, sentar">
+          </div>
+          <div class="field">
+            <label for="alExecuted">Comandos Executados pelo Cão (separados por vírgula)</label>
+            <input id="alExecuted" type="text" value="sentar, deitar, vir, girar, dar_pata, sentar">
+          </div>
+        </div>
+      </div>
+
+      <div id="alOutput" class="stack"></div>
+    </div>
+  </section>
+
+  <!-- ABA 6: BELLMAN-FORD -->
+  <section id="tab-bellman" class="tab-panel">
+    <div class="stack">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Bellman-Ford — Rede de Caminhos do Parque (Iterativo)</h2>
+            <p class="card-subtitle">Calcula caminhos de menor esforço ou distância com suporte a pesos negativos (recuperação) e detecção de ciclos negativos.</p>
+          </div>
+          <div class="row-wrap">
+            <button id="btnGenBellman" class="btn btn-secondary btn-sm" type="button">🎲 Gerar Parque</button>
+            <button id="btnRunBellman" class="btn btn-primary" type="button">▶ Executar Bellman-Ford</button>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="bfPark">Parque / Cenário</label>
+            <select id="bfPark"></select>
+          </div>
+          <div class="field">
+            <label for="bfSource">Ponto de Origem</label>
+            <select id="bfSource"></select>
+          </div>
+          <div class="field">
+            <label for="bfTarget">Ponto de Destino</label>
+            <select id="bfTarget"></select>
+          </div>
+          <div class="field">
+            <label for="bfMetric">Peso das Arestas</label>
+            <select id="bfMetric">
+              <option value="weight">Esforço (permite recuperação negativa)</option>
+              <option value="distance_m">Distância física (metros)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bfSeed">Seed (gerador)</label>
+            <input id="bfSeed" type="number" value="42" min="1" max="9999">
+          </div>
+        </div>
+      </div>
+
+      <div id="bfOutput" class="stack"></div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/lab.js') }}"></script>
+{% endblock %}
