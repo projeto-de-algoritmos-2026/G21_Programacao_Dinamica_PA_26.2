@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Comparações de Algoritmos — PetQuest{% endblock %}
+{% block page_title %}Comparação: Iterativo vs Recursivo &amp; PD vs Guloso{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Experimento Comparativo Reproduzível</h2>
+        <p class="card-subtitle">
+          Execute as abordagens sobre a mesma instância gerada por seed para comparar tempo, estados na memória, cache hits e ganho sobre heurísticas gulosas.
+        </p>
+      </div>
+      <div class="row-wrap">
+        <div class="field" style="width:120px;">
+          <label for="cmpSeed">Seed</label>
+          <input id="cmpSeed" type="number" value="42" min="1" max="9999">
+        </div>
+        <button id="btnRunCompare" class="btn btn-primary" type="button" style="margin-top:20px;">⚖️ Executar Comparação</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h3 class="card-title" style="margin-bottom:8px;">Tempo de Execução (ms) — Iterativo vs Recursivo</h3>
+      <canvas id="cmpTimeChart" height="190"></canvas>
+    </div>
+    <div class="card">
+      <h3 class="card-title" style="margin-bottom:8px;">Qualidade da Solução — PD vs Guloso</h3>
+      <canvas id="cmpQualityChart" height="190"></canvas>
+    </div>
+  </section>
+
+  <section id="cmpDetails" class="grid-2"></section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/comparison.js') }}"></script>
+{% endblock %}
