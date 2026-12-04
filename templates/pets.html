@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Cães &amp; Progresso — PetQuest{% endblock %}
+{% block page_title %}Gerenciamento de Cães &amp; Progresso{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title" id="petFormTitle">Cadastrar Novo Cão</h2>
+        <p class="card-subtitle">Os perfis ficam salvos localmente em <code>data/pets.json</code> e alimentam o Planejador do Dia.</p>
+      </div>
+      <button id="btnResetPetForm" class="btn btn-secondary btn-sm" type="button" style="display:none;">Cancelar Edição</button>
+    </div>
+
+    <form id="petForm" class="stack" style="gap:14px;">
+      <input type="hidden" id="petId">
+      <div class="form-grid">
+        <div class="field">
+          <label for="petName">Nome *</label>
+          <input id="petName" type="text" required placeholder="Ex: Max">
+        </div>
+        <div class="field">
+          <label for="petBreed">Raça</label>
+          <input id="petBreed" type="text" placeholder="Ex: Labrador">
+        </div>
+        <div class="field">
+          <label for="petAge">Idade (anos)</label>
+          <input id="petAge" type="number" min="0" max="25" value="2">
+        </div>
+        <div class="field">
+          <label for="petWeight">Peso (kg)</label>
+          <input id="petWeight" type="number" min="1" max="90" step="0.5" value="15">
+        </div>
+        <div class="field">
+          <label for="petEnergy">Nível de Energia</label>
+          <select id="petEnergy">
+            <option value="Alto">Alto</option>
+            <option value="Moderado" selected>Moderado</option>
+            <option value="Baixo">Baixo</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="petBag">Capacidade da Bolsa (g)</label>
+          <input id="petBag" type="number" min="200" max="5000" step="50" value="1200">
+        </div>
+        <div class="field">
+          <label for="petTreat">Meta de Petiscos (g)</label>
+          <input id="petTreat" type="number" min="10" max="500" step="5" value="60">
+        </div>
+        <div class="field">
+          <label for="petPark">Parque Favorito</label>
+          <select id="petPark">
+            {% for park in parks %}
+            <option value="{{ park.id }}">{{ park.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="petAvatar">Ícone</label>
+          <select id="petAvatar">
+            <option value="🐕">🐕 Cão</option>
+            <option value="🦮">🦮 Cão-guia</option>
+            <option value="🐕‍🦺">🐕‍🦺 Cão de trabalho</option>
+            <option value="🐶">🐶 Filhote</option>
+            <option value="🐾">🐾 Patinha</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="petNotes">Observações de treinamento</label>
+          <input id="petNotes" type="text" placeholder="Ex: Excelente foco em comandos de postura">
+        </div>
+      </div>
+
+      <div class="row-wrap">
+        <button type="submit" class="btn btn-primary" id="btnSavePet">💾 Salvar Cão</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Cães Cadastrados (<span id="petCount">{{ pets|length }}</span>)</h2>
+        <p class="card-subtitle">Edite metas, registre sessões concluídas ou remova perfis.</p>
+      </div>
+    </div>
+    <div id="petsGrid" class="grid-3"></div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pets.js') }}"></script>
+{% endblock %}
