@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Teoria &amp; Recorrências de PD — PetQuest{% endblock %}
+{% block page_title %}Teoria, Recorrências e Complexidade{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <section class="callout">
+    <strong>Programação Dinâmica (PD)</strong> resolve problemas de otimização combinando duas propriedades fundamentais:
+    <strong>subestrutura ótima</strong> (a solução ótima contém soluções ótimas de subproblemas) e
+    <strong>sobreposição de subproblemas</strong> (os mesmos estados são reutilizados e armazenados via tabulação bottom-up ou memoização top-down).
+  </section>
+
+  <section class="grid-2">
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">1. Interval Scheduling com Peso</h2>
+          <p class="card-subtitle">Aplicação no PetQuest: seleção de atividades de treino com horário fixo e prioridade.</p>
+        </div>
+        <span class="pill">O(n log n)</span>
+      </div>
+      <p>Após ordenar as atividades pelo tempo de término e calcular o maior predecessor compatível <code>p(j)</code> via busca binária:</p>
+      <pre class="code-block">M[0] = 0
+M[j] = max( w[j] + M[p(j)],  M[j - 1] )
+
+# Iterativo: preenche M[1..n] em ordem crescente
+# Recursivo: compute_opt(j) com tabela de memoizacao</pre>
+      <p class="card-subtitle" style="margin-top:8px;"><strong>Tempo:</strong> O(n log n) na ordenação + busca binária, O(n) na tabela. <strong>Espaço:</strong> O(n).</p>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">2. Maior Subsequência Crescente (LIS)</h2>
+          <p class="card-subtitle">Aplicação no PetQuest: maior progressão crescente de dificuldade entre exercícios.</p>
+        </div>
+        <span class="pill pill-blue">O(n²) / O(n log n)</span>
+      </div>
+      <p>Cada estado <code>dp[i]</code> guarda o comprimento da maior subsequência crescente que termina no exercício <code>i</code>:</p>
+      <pre class="code-block">dp[i] = 1 + max({ dp[j] | 0 <= j < i e d[j] < d[i] }, padrao 0)
+parent[i] = argmax_j dp[j]
+
+# Variante avancada (Patience): mantem vetor de caudas
+# com busca binaria em O(n log n) iterativo.</pre>
+      <p class="card-subtitle" style="margin-top:8px;"><strong>Tempo:</strong> O(n²) na PD clássica e O(n log n) com busca binária. <strong>Espaço:</strong> O(n).</p>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">3. Knapsack 0/1 sem Quebra</h2>
+          <p class="card-subtitle">Aplicação no PetQuest: seleção de brinquedos e equipamentos para a bolsa de passeio.</p>
+        </div>
+        <span class="pill">O(n · W)</span>
+      </div>
+      <p>Cada item é inteiro (0 ou 1) e não pode ser fracionado. O estado <code>dp[i][w]</code> representa a maior utilidade com os <code>i</code> primeiros itens em capacidade <code>w</code>:</p>
+      <pre class="code-block">dp[0][w] = 0 ;  dp[i][0] = 0
+Se peso[i] > w:
+    dp[i][w] = dp[i - 1][w]
+Senao:
+    dp[i][w] = max( dp[i - 1][w],  valor[i] + dp[i - 1][w - peso[i]] )</pre>
+      <p class="card-subtitle" style="margin-top:8px;"><strong>Destaque:</strong> a versão recursiva memoizada avalia apenas capacidades alcançáveis, frequentemente economizando estados frente à tabela 2D completa.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">4. Problema dos Selos (Porções)</h2>
+          <p class="card-subtitle">Aplicação no PetQuest: compor meta exata de ração/petiscos com menos porções.</p>
+        </div>
+        <span class="pill pill-amber">O(T · k)</span>
+      </div>
+      <p>Para sistemas de porções não canônicos (ex: 10g, 30g, 40g para meta 60g), o algoritmo guloso falha e a PD iterativa garante o mínimo exato:</p>
+      <pre class="code-block">dp[0] = 0
+dp[v] = 1 + min({ dp[v - s] | s in porcoes e s <= v })
+choice[v] = porcao s que minimiza dp[v]</pre>
+      <p class="card-subtitle" style="margin-top:8px;"><strong>Tempo:</strong> O(T · k), onde T é a meta alvo e k o número de porções padronizadas. <strong>Espaço:</strong> O(T).</p>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">5. Alinhamento de Sequência</h2>
+          <p class="card-subtitle">Aplicação no PetQuest: comparação de comandos esperados vs executados pelo cão.</p>
+        </div>
+        <span class="pill pill-purple">O(m · n)</span>
+      </div>
+      <p>Minimiza o custo de alinhamento entre a sequência esperada <code>X[1..m]</code> e a executada <code>Y[1..n]</code>, permitindo diagnosticar omissões e inversões de ordem:</p>
+      <pre class="code-block">M[i][0] = i * delta ;   M[0][j] = j * delta
+M[i][j] = min(
+    M[i-1][j-1] + alpha(X[i], Y[j]),   # acerto ou substituicao
+    M[i-1][j]   + delta,               # comando omitido
+    M[i][j-1]   + delta                # comando extra
+)</pre>
+      <p class="card-subtitle" style="margin-top:8px;"><strong>Tempo e Espaço:</strong> O(m · n) com reconstrução de caminho (traceback) em O(m + n).</p>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">6. Bellman-Ford em Redes de Parques</h2>
+          <p class="card-subtitle">Aplicação no PetQuest: menor distância ou menor esforço com trechos de recuperação.</p>
+        </div>
+        <span class="pill pill-green">O(V · E)</span>
+      </div>
+      <p>Relaxa todas as arestas iterativamente em até <code>V − 1</code> passagens (subproblemas por número máximo de arestas <code>k</code>):</p>
+      <pre class="code-block">dist_0[s] = 0 ;  dist_0[v] = +inf (v != s)
+Para k = 1 .. V - 1:
+    Para cada aresta (u, v) com peso w:
+        se dist[u] + w < dist[v]:
+            dist[v] = dist[u] + w
+            pred[v] = u
+# Passagem V: se alguma aresta ainda relaxa -> ciclo negativo!</pre>
+      <p class="card-subtitle" style="margin-top:8px;"><strong>Diferencial:</strong> suporta pesos negativos (trechos de descanso/hidratação) e detecta ciclos negativos com parada antecipada quando uma passagem não realiza relaxamentos.</p>
+    </article>
+  </section>
+</div>
+{% endblock %}
