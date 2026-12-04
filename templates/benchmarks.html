@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Benchmarks — PetQuest{% endblock %}
+{% block page_title %}Benchmarks de Escalabilidade em Tempo Real{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Medição Experimental por Tamanho de Entrada</h2>
+        <p class="card-subtitle">
+          Todos os tempos e contagens são calculados no backend em Python no momento da execução.
+        </p>
+      </div>
+      <button id="btnRunBench" class="btn btn-primary" type="button">📊 Executar Benchmark</button>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="benchAlgo">Algoritmo de Programação Dinâmica</label>
+        <select id="benchAlgo">
+          <option value="weighted_interval">1. Interval Scheduling com Peso (Iterativo vs Recursivo vs Guloso)</option>
+          <option value="lis">2. Maior Subsequência Crescente (O(n²) vs O(n log n))</option>
+          <option value="knapsack">3. Mochila 0/1 sem Quebra (Iterativa 2D vs Recursiva Memo vs Guloso)</option>
+          <option value="stamps">4. Problema dos Selos (PD Iterativa vs Guloso)</option>
+          <option value="sequence_alignment">5. Alinhamento de Sequência de Comandos O(m·n)</option>
+          <option value="bellman_ford">6. Bellman-Ford em Redes de Parques O(V·E)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="benchSeed">Seed reproduzível</label>
+        <input id="benchSeed" type="number" value="42" min="1" max="9999">
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 class="card-title" id="benchChartTitle" style="margin-bottom:10px;">Curva de Tempo de Execução</h3>
+    <canvas id="benchChart" height="120"></canvas>
+  </section>
+
+  <section class="card">
+    <h3 class="card-title" style="margin-bottom:10px;">Tabela Detalhada das Medições</h3>
+    <div class="table-wrap" id="benchTableWrap"></div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/benchmarks.js') }}"></script>
+{% endblock %}
