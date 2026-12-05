@@ -83,6 +83,90 @@
       ]
     },
     {
+      "id": "park-aguas-claras",
+      "name": "Parque Ecologico de Aguas Claras — Mata e Lagoa",
+      "description": "Rede de 9 pontos com matas densas de recuperacao, passarela elevada e quadra de treino.",
+      "default_source": "portao_sul",
+      "default_target": "praca_pet",
+      "nodes": [
+        {"id": "portao_sul", "label": "Portao Sul", "kind": "entrada", "x": 75, "y": 230},
+        {"id": "castanheiras", "label": "Alameda Castanheiras", "kind": "recuperacao", "x": 215, "y": 110},
+        {"id": "cooper", "label": "Pista de Cooper", "kind": "passeio", "x": 220, "y": 350},
+        {"id": "lago_cisnes", "label": "Lagoa Ecologica", "kind": "recuperacao", "x": 390, "y": 225},
+        {"id": "passarela", "label": "Passarela da Mata", "kind": "passeio", "x": 405, "y": 85},
+        {"id": "arena_faro", "label": "Campo de Faro", "kind": "treino", "x": 435, "y": 370},
+        {"id": "fonte_pedra", "label": "Fonte de Pedra", "kind": "recuperacao", "x": 575, "y": 150},
+        {"id": "gramado_leste", "label": "Gramado Leste", "kind": "treino", "x": 585, "y": 325},
+        {"id": "praca_pet", "label": "Praca Pet Central", "kind": "destino", "x": 725, "y": 230}
+      ],
+      "edges": [
+        {"from": "portao_sul", "to": "castanheiras", "weight": 4, "distance_m": 190, "note": "Entrada arborizada"},
+        {"from": "portao_sul", "to": "cooper", "weight": 5, "distance_m": 220, "note": "Pista principal"},
+        {"from": "castanheiras", "to": "passarela", "weight": 5, "distance_m": 230, "note": "Aclive de madeira"},
+        {"from": "castanheiras", "to": "lago_cisnes", "weight": -1, "distance_m": 170, "note": "Descida sob copa fechada"},
+        {"from": "cooper", "to": "lago_cisnes", "weight": 2, "distance_m": 160, "note": "Acesso ao lago"},
+        {"from": "cooper", "to": "arena_faro", "weight": 4, "distance_m": 210, "note": "Caminho de terra"},
+        {"from": "passarela", "to": "fonte_pedra", "weight": 3, "distance_m": 180, "note": "Passagem elevada"},
+        {"from": "lago_cisnes", "to": "fonte_pedra", "weight": -2, "distance_m": 195, "note": "Brisa umida + bebedouro"},
+        {"from": "lago_cisnes", "to": "gramado_leste", "weight": 4, "distance_m": 200, "note": "Trecho ensolarado"},
+        {"from": "arena_faro", "to": "gramado_leste", "weight": 3, "distance_m": 175, "note": "Trilha plana"},
+        {"from": "fonte_pedra", "to": "praca_pet", "weight": 3, "distance_m": 165, "note": "Chegada sombreada"},
+        {"from": "gramado_leste", "to": "praca_pet", "weight": 2, "distance_m": 150, "note": "Acesso direto"}
+      ]
+    },
+    {
+      "id": "park-botanico",
+      "name": "Jardim Botanico — Trilha dos Pinheiros",
+      "description": "Circuito de altitude com aclives acentuados e descidas frias com recuperacao termica.",
+      "default_source": "centro_vis",
+      "default_target": "observatorio",
+      "nodes": [
+        {"id": "centro_vis", "label": "Centro Visitantes", "kind": "entrada", "x": 80, "y": 225},
+        {"id": "pinheiros", "label": "Bosque Pinheiros", "kind": "recuperacao", "x": 240, "y": 110},
+        {"id": "orquidario", "label": "Alameda Orquideas", "kind": "passeio", "x": 250, "y": 345},
+        {"id": "nascente", "label": "Nascente Fria", "kind": "recuperacao", "x": 435, "y": 115},
+        {"id": "cerrado", "label": "Trilha do Cerrado", "kind": "treino", "x": 445, "y": 340},
+        {"id": "ponte_bambu", "label": "Ponte de Bambu", "kind": "passeio", "x": 600, "y": 225},
+        {"id": "observatorio", "label": "Observatorio", "kind": "destino", "x": 725, "y": 225}
+      ],
+      "edges": [
+        {"from": "centro_vis", "to": "pinheiros", "weight": 6, "distance_m": 260, "note": "Subida inicial"},
+        {"from": "centro_vis", "to": "orquidario", "weight": 3, "distance_m": 170, "note": "Caminho pavimentado"},
+        {"from": "orquidario", "to": "pinheiros", "weight": 2, "distance_m": 150, "note": "Escadaria curta"},
+        {"from": "pinheiros", "to": "nascente", "weight": -2, "distance_m": 210, "note": "Microclima fresco + agua"},
+        {"from": "orquidario", "to": "cerrado", "weight": 7, "distance_m": 310, "note": "Exposicao solar alta"},
+        {"from": "nascente", "to": "ponte_bambu", "weight": 4, "distance_m": 200, "note": "Trilha de cascalho"},
+        {"from": "nascente", "to": "cerrado", "weight": 1, "distance_m": 180, "note": "Descida lateral"},
+        {"from": "cerrado", "to": "ponte_bambu", "weight": -1, "distance_m": 190, "note": "Entrada na mata ciliar"},
+        {"from": "ponte_bambu", "to": "observatorio", "weight": 3, "distance_m": 160, "note": "Rampa final"}
+      ]
+    },
+    {
+      "id": "park-burle-marx",
+      "name": "Parque Burle Marx — Circuito Urbano",
+      "description": "Percurso plano e acessivel ideal para caes de pequeno porte, filhotes e caes senior.",
+      "default_source": "acesso_nw",
+      "default_target": "jardim_agua",
+      "nodes": [
+        {"id": "acesso_nw", "label": "Acesso Noroeste", "kind": "entrada", "x": 85, "y": 225},
+        {"id": "ciclovia", "label": "Alameda Central", "kind": "passeio", "x": 265, "y": 115},
+        {"id": "pergolado", "label": "Pergolado Sombra", "kind": "recuperacao", "x": 265, "y": 340},
+        {"id": "praca_caes", "label": "Praca dos Caes", "kind": "treino", "x": 490, "y": 115},
+        {"id": "espaco_agua", "label": "Bebedouro Parque", "kind": "recuperacao", "x": 490, "y": 340},
+        {"id": "jardim_agua", "label": "Jardim das Aguas", "kind": "destino", "x": 705, "y": 225}
+      ],
+      "edges": [
+        {"from": "acesso_nw", "to": "ciclovia", "weight": 4, "distance_m": 200, "note": "Reta ao sol"},
+        {"from": "acesso_nw", "to": "pergolado", "weight": 2, "distance_m": 160, "note": "Trecho coberto"},
+        {"from": "ciclovia", "to": "praca_caes", "weight": 3, "distance_m": 190, "note": "Piso plano"},
+        {"from": "pergolado", "to": "praca_caes", "weight": 4, "distance_m": 220, "note": "Diagonal gramada"},
+        {"from": "pergolado", "to": "espaco_agua", "weight": 1, "distance_m": 180, "note": "Caminho sombreado"},
+        {"from": "praca_caes", "to": "espaco_agua", "weight": -1, "distance_m": 140, "note": "Parada de hidratacao"},
+        {"from": "praca_caes", "to": "jardim_agua", "weight": 5, "distance_m": 250, "note": "Volta panoramica"},
+        {"from": "espaco_agua", "to": "jardim_agua", "weight": 2, "distance_m": 150, "note": "Acesso suave"}
+      ]
+    },
+    {
       "id": "park-ciclo-negativo",
       "name": "Trilha Experimental (Deteccao de Ciclo Negativo)",
       "description": "Cenario didatico com ciclo de peso total negativo para demonstrar a deteccao na iteracao V do Bellman-Ford.",

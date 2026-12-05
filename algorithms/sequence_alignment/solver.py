@@ -16,12 +16,14 @@ COMMAND_GROUPS: Dict[str, str] = {
     "deitar": "postura",
     "ficar": "controle",
     "junto": "controle",
+    "esperar": "controle",
     "vir": "chamado",
     "dar_pata": "truque",
     "girar": "truque",
     "rolar": "truque",
     "buscar": "acao",
     "pular": "acao",
+    "devolver": "acao",
 }
 
 

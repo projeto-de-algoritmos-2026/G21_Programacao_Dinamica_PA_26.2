@@ -16,16 +16,22 @@ $LogFile = Join-Path $ProjectRoot "petquest.log"
 $ErrFile = Join-Path $ProjectRoot "petquest.err.log"
 $Url = "http://127.0.0.1:$Port"
 
-# 1. Verifica se ja existe uma instancia em execucao
-if (Test-Path $PidFile) {
-    $existingPid = (Get-Content $PidFile -ErrorAction SilentlyContinue | Select-Object -First 1)
-    if ($existingPid -and (Get-Process -Id $existingPid -ErrorAction SilentlyContinue)) {
-        Write-Host "[PetQuest] O servidor ja esta em execucao (PID $existingPid) em $Url" -ForegroundColor Green
+# 1. Verifica se o servidor PetQuest ja esta respondendo nesta porta
+try {
+    $health = Invoke-RestMethod -Uri "$Url/api/health" -TimeoutSec 2 -ErrorAction Stop
+    if ($health.app -eq "PetQuest") {
+        Write-Host "[PetQuest] O servidor ja esta em execucao (PID $($health.pid)) em $Url" -ForegroundColor Green
         if (-not $NoBrowser) {
             Start-Process $Url
         }
         exit 0
     }
+} catch {
+    # Ainda nao esta ativo
+}
+
+# Remove arquivo de PID antigo se o processo nao existir mais
+if (Test-Path $PidFile) {
     Remove-Item $PidFile -Force -ErrorAction SilentlyContinue
 }
 
@@ -78,27 +84,27 @@ if (-not $hasFlask) {
     }
 }
 
-# 5. Inicia o servidor Flask em segundo plano
+# 5. Inicia o servidor Flask em segundo plano (com --no-browser para nao abrir duas abas)
 Write-Host "[PetQuest] Iniciando servidor em $Url ..." -ForegroundColor Cyan
 $proc = Start-Process `
     -FilePath $VenvPython `
-    -ArgumentList "app.py", "--host", "127.0.0.1", "--port", "$Port" `
+    -ArgumentList "app.py", "--host", "127.0.0.1", "--port", "$Port", "--no-browser" `
     -WorkingDirectory $ProjectRoot `
     -RedirectStandardOutput $LogFile `
     -RedirectStandardError $ErrFile `
     -WindowStyle Hidden `
     -PassThru
 
-Set-Content -Path $PidFile -Value $proc.Id -Encoding ASCII
-
-# 6. Aguarda o servidor ficar disponivel
+# 6. Aguarda o servidor ficar disponivel e registra o PID real do servidor
 $ready = $false
+$serverPid = $proc.Id
 for ($i = 0; $i -lt 30; $i++) {
     Start-Sleep -Milliseconds 500
     try {
-        $resp = Invoke-WebRequest -Uri "$Url/api/health" -UseBasicParsing -TimeoutSec 2
-        if ($resp.StatusCode -eq 200) {
+        $resp = Invoke-RestMethod -Uri "$Url/api/health" -TimeoutSec 2 -ErrorAction Stop
+        if ($resp.status -eq "ok") {
             $ready = $true
+            if ($resp.pid) { $serverPid = $resp.pid }
             break
         }
     } catch {
@@ -114,8 +120,9 @@ if (-not $ready) {
     exit 1
 }
 
-Write-Host "[PetQuest] Aplicacao pronta em $Url (PID $($proc.Id))" -ForegroundColor Green
-Write-Host "[PetQuest] Para encerrar, execute: .\stop.ps1" -ForegroundColor Yellow
+Set-Content -Path $PidFile -Value "$serverPid" -Encoding ASCII
+Write-Host "[PetQuest] Aplicacao pronta em $Url (PID $serverPid)" -ForegroundColor Green
+Write-Host "[PetQuest] Para encerrar, execute: .\stop.ps1 ou clique em 'Encerrar Servidor' no navegador." -ForegroundColor Yellow
 
 # 7. Abre automaticamente no navegador padrao
 if (-not $NoBrowser) {

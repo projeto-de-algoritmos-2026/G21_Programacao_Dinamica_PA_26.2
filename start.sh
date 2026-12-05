@@ -38,14 +38,14 @@ if ! "$VENV_PY" -c "import flask" >/dev/null 2>&1; then
 fi
 
 echo "[PetQuest] Iniciando servidor em $URL ..."
-nohup "$VENV_PY" "$SCRIPT_DIR/app.py" --host 127.0.0.1 --port "$PORT" >"$LOG_FILE" 2>&1 &
+nohup "$VENV_PY" "$SCRIPT_DIR/app.py" --host 127.0.0.1 --port "$PORT" --no-browser >"$LOG_FILE" 2>&1 &
 SERVER_PID=$!
 echo "$SERVER_PID" >"$PID_FILE"
 
 for _ in $(seq 1 30); do
   if "$VENV_PY" -c "import urllib.request; urllib.request.urlopen('${URL}/api/health', timeout=1)" >/dev/null 2>&1; then
     echo "[PetQuest] Aplicacao pronta em $URL (PID $SERVER_PID)"
-    echo "[PetQuest] Para encerrar, execute: ./stop.sh"
+    echo "[PetQuest] Para encerrar, execute: ./stop.sh ou clique em 'Encerrar Servidor' no navegador."
     if command -v xdg-open >/dev/null 2>&1; then
       xdg-open "$URL" >/dev/null 2>&1 || true
     elif command -v open >/dev/null 2>&1; then

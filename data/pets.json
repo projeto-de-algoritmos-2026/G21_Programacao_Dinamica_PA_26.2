@@ -128,5 +128,187 @@
       {"date": "2026-12-04", "accuracy_pct": 90.0, "alignment_cost": 2, "omitted_count": 0, "out_of_order_count": 0}
     ],
     "notes": "Equilibrado e companheiro; excelente evolucao em comandos sequenciais."
+  },
+  {
+    "id": "pet-maya",
+    "name": "Maya",
+    "breed": "Poodle Medio",
+    "age_years": 3,
+    "weight_kg": 11.8,
+    "energy_level": "Alto",
+    "bag_capacity_g": 1000,
+    "daily_treat_goal_g": 60,
+    "avatar": "🐩",
+    "favorite_park": "park-aguas-claras",
+    "progress": {
+      "sessions_completed": 31,
+      "obedience_score": 91,
+      "streak_days": 13,
+      "mastered_commands": ["sentar", "ficar", "deitar", "dar_pata", "girar", "rolar", "pular"]
+    },
+    "training_history": [
+      {"date": "2026-11-22", "accuracy_pct": 80.0, "alignment_cost": 6, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-11-25", "accuracy_pct": 84.0, "alignment_cost": 5, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-11-28", "accuracy_pct": 88.0, "alignment_cost": 3, "omitted_count": 0, "out_of_order_count": 2},
+      {"date": "2026-12-01", "accuracy_pct": 91.0, "alignment_cost": 2, "omitted_count": 0, "out_of_order_count": 0},
+      {"date": "2026-12-04", "accuracy_pct": 94.0, "alignment_cost": 1, "omitted_count": 0, "out_of_order_count": 0}
+    ],
+    "notes": "Aprendizado muito rapido em truques combinados e slalom."
+  },
+  {
+    "id": "pet-zeus",
+    "name": "Zeus",
+    "breed": "Labrador Retriever",
+    "age_years": 4,
+    "weight_kg": 31.5,
+    "energy_level": "Alto",
+    "bag_capacity_g": 1700,
+    "daily_treat_goal_g": 135,
+    "avatar": "🦮",
+    "favorite_park": "park-botanico",
+    "progress": {
+      "sessions_completed": 26,
+      "obedience_score": 86,
+      "streak_days": 8,
+      "mastered_commands": ["sentar", "ficar", "deitar", "vir", "buscar", "devolver"]
+    },
+    "training_history": [
+      {"date": "2026-11-23", "accuracy_pct": 72.0, "alignment_cost": 8, "omitted_count": 1, "out_of_order_count": 2},
+      {"date": "2026-11-26", "accuracy_pct": 77.0, "alignment_cost": 6, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-11-29", "accuracy_pct": 81.5, "alignment_cost": 5, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-12-02", "accuracy_pct": 85.0, "alignment_cost": 3, "omitted_count": 0, "out_of_order_count": 0},
+      {"date": "2026-12-04", "accuracy_pct": 88.5, "alignment_cost": 2, "omitted_count": 0, "out_of_order_count": 0}
+    ],
+    "notes": "Motivado por busca de objetos e agua; excelente resistencia em trilhas extensas."
+  },
+  {
+    "id": "pet-nina",
+    "name": "Nina",
+    "breed": "Shih Tzu",
+    "age_years": 6,
+    "weight_kg": 6.4,
+    "energy_level": "Baixo",
+    "bag_capacity_g": 700,
+    "daily_treat_goal_g": 40,
+    "avatar": "🐶",
+    "favorite_park": "park-burle-marx",
+    "progress": {
+      "sessions_completed": 19,
+      "obedience_score": 82,
+      "streak_days": 6,
+      "mastered_commands": ["sentar", "ficar", "dar_pata", "esperar"]
+    },
+    "training_history": [
+      {"date": "2026-11-24", "accuracy_pct": 70.0, "alignment_cost": 7, "omitted_count": 2, "out_of_order_count": 0},
+      {"date": "2026-11-27", "accuracy_pct": 74.0, "alignment_cost": 6, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-11-30", "accuracy_pct": 78.5, "alignment_cost": 4, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-12-02", "accuracy_pct": 81.0, "alignment_cost": 3, "omitted_count": 0, "out_of_order_count": 0},
+      {"date": "2026-12-04", "accuracy_pct": 84.0, "alignment_cost": 2, "omitted_count": 0, "out_of_order_count": 0}
+    ],
+    "notes": "Prefere trechos planos e sombreados com pausas frequentes de hidratacao."
+  },
+  {
+    "id": "pet-apollo",
+    "name": "Apollo",
+    "breed": "Husky Siberiano",
+    "age_years": 3,
+    "weight_kg": 25.0,
+    "energy_level": "Alto",
+    "bag_capacity_g": 1600,
+    "daily_treat_goal_g": 120,
+    "avatar": "🐺",
+    "favorite_park": "park-botanico",
+    "progress": {
+      "sessions_completed": 22,
+      "obedience_score": 78,
+      "streak_days": 6,
+      "mastered_commands": ["sentar", "junto", "pular", "vir"]
+    },
+    "training_history": [
+      {"date": "2026-11-23", "accuracy_pct": 62.0, "alignment_cost": 11, "omitted_count": 2, "out_of_order_count": 2},
+      {"date": "2026-11-26", "accuracy_pct": 68.0, "alignment_cost": 9, "omitted_count": 2, "out_of_order_count": 2},
+      {"date": "2026-11-29", "accuracy_pct": 73.0, "alignment_cost": 7, "omitted_count": 1, "out_of_order_count": 2},
+      {"date": "2026-12-02", "accuracy_pct": 77.5, "alignment_cost": 5, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-12-04", "accuracy_pct": 81.0, "alignment_cost": 4, "omitted_count": 0, "out_of_order_count": 2}
+    ],
+    "notes": "Energia muito alta; responde melhor a percursos frios/sombreados e circuitos de agilidade."
+  },
+  {
+    "id": "pet-cacau",
+    "name": "Cacau",
+    "breed": "Dachshund",
+    "age_years": 2,
+    "weight_kg": 8.2,
+    "energy_level": "Moderado",
+    "bag_capacity_g": 850,
+    "daily_treat_goal_g": 50,
+    "avatar": "🌭",
+    "favorite_park": "park-aguas-claras",
+    "progress": {
+      "sessions_completed": 17,
+      "obedience_score": 81,
+      "streak_days": 7,
+      "mastered_commands": ["sentar", "deitar", "dar_pata", "vir"]
+    },
+    "training_history": [
+      {"date": "2026-11-24", "accuracy_pct": 67.0, "alignment_cost": 8, "omitted_count": 2, "out_of_order_count": 0},
+      {"date": "2026-11-27", "accuracy_pct": 73.0, "alignment_cost": 6, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-11-30", "accuracy_pct": 77.0, "alignment_cost": 5, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-12-02", "accuracy_pct": 80.5, "alignment_cost": 4, "omitted_count": 0, "out_of_order_count": 0},
+      {"date": "2026-12-04", "accuracy_pct": 83.5, "alignment_cost": 3, "omitted_count": 0, "out_of_order_count": 0}
+    ],
+    "notes": "Excelente em jogos de faro no chao; evitar saltos altos para protecao da coluna."
+  },
+  {
+    "id": "pet-simba",
+    "name": "Simba",
+    "breed": "Boxer",
+    "age_years": 4,
+    "weight_kg": 29.0,
+    "energy_level": "Alto",
+    "bag_capacity_g": 1550,
+    "daily_treat_goal_g": 100,
+    "avatar": "🐕",
+    "favorite_park": "park-burle-marx",
+    "progress": {
+      "sessions_completed": 25,
+      "obedience_score": 85,
+      "streak_days": 10,
+      "mastered_commands": ["sentar", "ficar", "deitar", "junto", "buscar", "esperar"]
+    },
+    "training_history": [
+      {"date": "2026-11-23", "accuracy_pct": 73.0, "alignment_cost": 7, "omitted_count": 1, "out_of_order_count": 2},
+      {"date": "2026-11-26", "accuracy_pct": 78.0, "alignment_cost": 6, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-11-29", "accuracy_pct": 82.0, "alignment_cost": 4, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-12-02", "accuracy_pct": 85.0, "alignment_cost": 3, "omitted_count": 0, "out_of_order_count": 0},
+      {"date": "2026-12-04", "accuracy_pct": 88.0, "alignment_cost": 2, "omitted_count": 0, "out_of_order_count": 0}
+    ],
+    "notes": "Forte e brincalhao; otimo desempenho em controle de impulso com guia longa."
+  },
+  {
+    "id": "pet-amora",
+    "name": "Amora",
+    "breed": "Spitz Alemao",
+    "age_years": 2,
+    "weight_kg": 4.8,
+    "energy_level": "Moderado",
+    "bag_capacity_g": 750,
+    "daily_treat_goal_g": 35,
+    "avatar": "🦊",
+    "favorite_park": "park-olhos",
+    "progress": {
+      "sessions_completed": 16,
+      "obedience_score": 83,
+      "streak_days": 8,
+      "mastered_commands": ["sentar", "dar_pata", "girar", "ficar", "vir"]
+    },
+    "training_history": [
+      {"date": "2026-11-24", "accuracy_pct": 71.0, "alignment_cost": 7, "omitted_count": 1, "out_of_order_count": 2},
+      {"date": "2026-11-27", "accuracy_pct": 76.0, "alignment_cost": 5, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-11-30", "accuracy_pct": 80.0, "alignment_cost": 4, "omitted_count": 0, "out_of_order_count": 0},
+      {"date": "2026-12-02", "accuracy_pct": 83.5, "alignment_cost": 3, "omitted_count": 0, "out_of_order_count": 0},
+      {"date": "2026-12-04", "accuracy_pct": 86.0, "alignment_cost": 2, "omitted_count": 0, "out_of_order_count": 0}
+    ],
+    "notes": "Atenta a comandos gestuais e truques curtos; excelente foco com clicker."
   }
 ]

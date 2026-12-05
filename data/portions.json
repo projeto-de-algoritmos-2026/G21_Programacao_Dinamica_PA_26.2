@@ -50,6 +50,47 @@
         {"name": "Tira 20g", "size": 20},
         {"name": "Barra 40g", "size": 40}
       ]
+    },
+    {
+      "id": "porcoes-grande-porte",
+      "name": "Racao Super Premium — Caes Grande Porte (185g)",
+      "unit": "g",
+      "target": 185,
+      "description": "Combinacao de copos dosadores e saches para refeicoes completas de caes grandes.",
+      "portions": [
+        {"name": "Colher Medidora (5g)", "size": 5},
+        {"name": "Porcao Treino (20g)", "size": 20},
+        {"name": "Meio Copo (45g)", "size": 45},
+        {"name": "Sache Umido (60g)", "size": 60},
+        {"name": "Copo Grande (80g)", "size": 80}
+      ]
+    },
+    {
+      "id": "porcoes-circuito-longo",
+      "name": "Reforco Positivo em Circuito Longo (135g)",
+      "unit": "g",
+      "target": 135,
+      "description": "Porcoes nao canonicas de alta palatabilidade para sessoes longas de agilidade.",
+      "portions": [
+        {"name": "Cubo Desidratado (5g)", "size": 5},
+        {"name": "Biscoito Aveia (15g)", "size": 15},
+        {"name": "Tira de Salmao (35g)", "size": 35},
+        {"name": "File Funcional (45g)", "size": 45},
+        {"name": "Pacote Circuito (65g)", "size": 65}
+      ]
+    },
+    {
+      "id": "porcoes-filhote-dieta",
+      "name": "Dieta Balanceada Filhotes — Kcal (78 kcal)",
+      "unit": "kcal",
+      "target": 78,
+      "description": "Porcoes caloricas padronizadas onde o guloso usa mais unidades que a PD.",
+      "portions": [
+        {"name": "Mini Croquete (6 kcal)", "size": 6},
+        {"name": "Biscoito Filhote (12 kcal)", "size": 12},
+        {"name": "Pastilha Lactea (26 kcal)", "size": 26},
+        {"name": "Stick Filhote (36 kcal)", "size": 36}
+      ]
     }
   ]
 }

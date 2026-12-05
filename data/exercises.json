@@ -51,6 +51,68 @@
         {"id": "ag-9", "name": "Recuperacao de Foco", "difficulty": 35, "category": "Foco"},
         {"id": "ag-10", "name": "Percurso Cronometrado", "difficulty": 95, "category": "Avancado"}
       ]
+    },
+    {
+      "id": "obediencia-urbana",
+      "name": "Obediencia Urbana Avancada (15 exercicios)",
+      "description": "Proposta extensa simulando situacoes de rua, trafego, cafes e parques cheios.",
+      "exercises": [
+        {"id": "ou-1", "name": "Sentar no Portao", "difficulty": 12, "category": "Base"},
+        {"id": "ou-2", "name": "Esperar Liberacao na Porta", "difficulty": 21, "category": "Controle"},
+        {"id": "ou-3", "name": "Guia Frouxa em Calcada Vazia", "difficulty": 26, "category": "Guia"},
+        {"id": "ou-4", "name": "Revisao Foco Rapido", "difficulty": 19, "category": "Foco"},
+        {"id": "ou-5", "name": "Parar na Esquina", "difficulty": 34, "category": "Controle"},
+        {"id": "ou-6", "name": "Ignorar Comida no Chao", "difficulty": 47, "category": "Controle"},
+        {"id": "ou-7", "name": "Cruzar com Outro Cao na Guia", "difficulty": 43, "category": "Socializacao"},
+        {"id": "ou-8", "name": "Sentar no Elevador", "difficulty": 38, "category": "Base"},
+        {"id": "ou-9", "name": "Deitar sob Mesa de Cafeteria", "difficulty": 54, "category": "Controle"},
+        {"id": "ou-10", "name": "Ignorar Ciclista Passando", "difficulty": 62, "category": "Foco"},
+        {"id": "ou-11", "name": "Andar Junto em Praca Cheia", "difficulty": 69, "category": "Guia"},
+        {"id": "ou-12", "name": "Revisao Deitar Calmo", "difficulty": 31, "category": "Base"},
+        {"id": "ou-13", "name": "Ficar 2 min com Pedestres", "difficulty": 76, "category": "Controle"},
+        {"id": "ou-14", "name": "Chamado a 25m no Parque", "difficulty": 84, "category": "Chamado"},
+        {"id": "ou-15", "name": "Percurso Urbano Completo", "difficulty": 94, "category": "Avancado"}
+      ]
+    },
+    {
+      "id": "condicionamento-parque",
+      "name": "Condicionamento Fisico no Parque (14 exercicios)",
+      "description": "Alternancia entre trabalho de equilibrio, forca e agilidade com pausas de recuperacao.",
+      "exercises": [
+        {"id": "cf-1", "name": "Caminhada de Aquecimento", "difficulty": 14, "category": "Base"},
+        {"id": "cf-2", "name": "Troca de Postura Sentar-Deitar", "difficulty": 23, "category": "Base"},
+        {"id": "cf-3", "name": "Subir Degrau Baixo", "difficulty": 29, "category": "Equilibrio"},
+        {"id": "cf-4", "name": "Cavaletti 4 Barras", "difficulty": 36, "category": "Agilidade"},
+        {"id": "cf-5", "name": "Pausa Respiratoria", "difficulty": 16, "category": "Controle"},
+        {"id": "cf-6", "name": "Equilibrio em Disco Inflavel", "difficulty": 45, "category": "Equilibrio"},
+        {"id": "cf-7", "name": "Trote em Subida Moderada", "difficulty": 53, "category": "Agilidade"},
+        {"id": "cf-8", "name": "Recuo em Linha Reta", "difficulty": 49, "category": "Controle"},
+        {"id": "cf-9", "name": "Slalom em Arvores", "difficulty": 60, "category": "Agilidade"},
+        {"id": "cf-10", "name": "Salto em Barra Media", "difficulty": 67, "category": "Agilidade"},
+        {"id": "cf-11", "name": "Busca em Terreno Irregular", "difficulty": 73, "category": "Avancado"},
+        {"id": "cf-12", "name": "Foco Estatico Pos-Corrida", "difficulty": 58, "category": "Foco"},
+        {"id": "cf-13", "name": "Sprint Controlado com Parada", "difficulty": 82, "category": "Avancado"},
+        {"id": "cf-14", "name": "Circuito Combinado 3 Obstaculos", "difficulty": 91, "category": "Avancado"}
+      ]
+    },
+    {
+      "id": "faro-cognitivo",
+      "name": "Faro e Enriquecimento Cognitivo (12 exercicios)",
+      "description": "Progressao de desafios olfativos e resolucao de problemas caninos.",
+      "exercises": [
+        {"id": "fc-1", "name": "Petisco em Mao Fechada", "difficulty": 11, "category": "Foco"},
+        {"id": "fc-2", "name": "Tapete de Faro Simples", "difficulty": 19, "category": "Foco"},
+        {"id": "fc-3", "name": "Copo Invertido Unico", "difficulty": 25, "category": "Cognitivo"},
+        {"id": "fc-4", "name": "Busca em 3 Caixas Abertas", "difficulty": 32, "category": "Cognitivo"},
+        {"id": "fc-5", "name": "Revisao Tapete Rapido", "difficulty": 20, "category": "Foco"},
+        {"id": "fc-6", "name": "Jogo dos 3 Copos Embaralhados", "difficulty": 41, "category": "Cognitivo"},
+        {"id": "fc-7", "name": "Busca em Caixas Fechadas", "difficulty": 52, "category": "Cognitivo"},
+        {"id": "fc-8", "name": "Discriminacao de 2 Aromas", "difficulty": 63, "category": "Cognitivo"},
+        {"id": "fc-9", "name": "Busca em Gramado Alto", "difficulty": 59, "category": "Cognitivo"},
+        {"id": "fc-10", "name": "Indicacao Passiva (Sentar no Alvo)", "difficulty": 74, "category": "Avancado"},
+        {"id": "fc-11", "name": "Trilha de Odor de 40 metros", "difficulty": 85, "category": "Avancado"},
+        {"id": "fc-12", "name": "Busca Dupla com Distracao", "difficulty": 93, "category": "Avancado"}
+      ]
     }
   ]
 }

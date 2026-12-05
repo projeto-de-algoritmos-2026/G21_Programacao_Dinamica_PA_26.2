@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import atexit
 import os
+import sys
 import threading
 import webbrowser
 from pathlib import Path
@@ -232,7 +234,31 @@ def create_app(data_dir: Optional[Path] = None) -> Flask:
 
     @app.route("/api/health", methods=["GET"])
     def api_health():
-        return jsonify({"status": "ok", "app": "PetQuest", "runs_count": app.config["RUN_COUNTER"]})
+        return jsonify(
+            {
+                "status": "ok",
+                "app": "PetQuest",
+                "pid": os.getpid(),
+                "runs_count": app.config["RUN_COUNTER"],
+            }
+        )
+
+    @app.route("/api/shutdown", methods=["POST"])
+    def api_shutdown():
+        """Encerra o servidor local de forma limpa a partir do navegador ou dos scripts stop."""
+        if app.config.get("TESTING"):
+            return jsonify({"status": "shutting_down", "testing": True})
+
+        def _terminate() -> None:
+            _cleanup_pid_file()
+            sys.stdout.flush()
+            sys.stderr.flush()
+            os._exit(0)
+
+        timer = threading.Timer(0.25, _terminate)
+        timer.daemon = True
+        timer.start()
+        return jsonify({"status": "shutting_down", "message": "Servidor PetQuest encerrado com sucesso."})
 
     # ---- API CRUD de Caes ----
 
@@ -404,6 +430,25 @@ def create_app(data_dir: Optional[Path] = None) -> Flask:
 
 app = create_app()
 
+PID_FILE = Path(__file__).resolve().parent / ".petquest.pid"
+
+
+def _write_pid_file() -> None:
+    try:
+        PID_FILE.write_text(str(os.getpid()), encoding="ascii")
+    except OSError:
+        pass
+
+
+def _cleanup_pid_file() -> None:
+    try:
+        if PID_FILE.exists():
+            saved = PID_FILE.read_text(encoding="ascii").strip()
+            if saved == str(os.getpid()):
+                PID_FILE.unlink(missing_ok=True)
+    except OSError:
+        pass
+
 
 def _open_browser_later(url: str) -> None:
     def _runner() -> None:
@@ -421,14 +466,27 @@ if __name__ == "__main__":
     parser.add_argument(
         "--open",
         action="store_true",
-        default=os.environ.get("PETQUEST_OPEN_BROWSER", "0") == "1",
-        help="Abre o navegador automaticamente ao iniciar o servidor",
+        default=True,
+        help="Abre o navegador automaticamente ao iniciar o servidor (padrao)",
+    )
+    parser.add_argument(
+        "--no-browser",
+        action="store_true",
+        default=os.environ.get("PETQUEST_NO_BROWSER", "0") == "1",
+        help="Inicia o servidor sem abrir o navegador automaticamente",
     )
     args = parser.parse_args()
 
     url = f"http://{args.host}:{args.port}"
-    if args.open:
+    _write_pid_file()
+    atexit.register(_cleanup_pid_file)
+
+    if args.open and not args.no_browser:
         _open_browser_later(url)
 
-    print(f"PetQuest em execucao em {url}")
-    app.run(host=args.host, port=args.port, debug=False)
+    print(f"PetQuest em execucao em {url} (PID {os.getpid()})")
+    print("Para encerrar: clique em 'Encerrar Servidor' na interface, pressione Ctrl+C ou execute .\\stop.ps1")
+    try:
+        app.run(host=args.host, port=args.port, debug=False)
+    finally:
+        _cleanup_pid_file()

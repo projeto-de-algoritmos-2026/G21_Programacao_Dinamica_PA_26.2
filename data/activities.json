@@ -43,6 +43,62 @@
         {"id": "wk-7", "name": "Revisao de Comandos Basicos", "start": 780, "end": 840, "weight": 22, "category": "Obediencia"},
         {"id": "wk-8", "name": "Caminhada de Desaceleracao", "start": 840, "end": 900, "weight": 30, "category": "Passeio"}
       ]
+    },
+    {
+      "id": "competicao-intensiva",
+      "name": "Preparatorio de Competicao (14 atividades)",
+      "description": "Dia completo de preparacao tecnica com multiplos conflitos entre blocos de agilidade, obediencia e recuperacao.",
+      "activities": [
+        {"id": "cp-1", "name": "Alongamento Articular", "start": 420, "end": 465, "weight": 18, "category": "Cuidado"},
+        {"id": "cp-2", "name": "Corrida Cadenciada em Grama", "start": 450, "end": 540, "weight": 40, "category": "Passeio"},
+        {"id": "cp-3", "name": "Foco Visual com Distracoes", "start": 465, "end": 510, "weight": 20, "category": "Obediencia"},
+        {"id": "cp-4", "name": "Simulado Pista Oficial Parte 1", "start": 540, "end": 645, "weight": 62, "category": "Agilidade"},
+        {"id": "cp-5", "name": "Treino Isolado de Gangorra", "start": 555, "end": 615, "weight": 28, "category": "Agilidade"},
+        {"id": "cp-6", "name": "Recuperacao Termica e Agua", "start": 645, "end": 690, "weight": 24, "category": "Cuidado"},
+        {"id": "cp-7", "name": "Obediencia a Distancia (20m)", "start": 660, "end": 750, "weight": 52, "category": "Obediencia"},
+        {"id": "cp-8", "name": "Faro em Caixas Numeradas", "start": 690, "end": 765, "weight": 44, "category": "Cognitivo"},
+        {"id": "cp-9", "name": "Troca de Direcao em Velocidade", "start": 750, "end": 825, "weight": 48, "category": "Agilidade"},
+        {"id": "cp-10", "name": "Socializacao Controlada em Grupo", "start": 765, "end": 840, "weight": 34, "category": "Socializacao"},
+        {"id": "cp-11", "name": "Simulado Pista Oficial Parte 2", "start": 825, "end": 930, "weight": 68, "category": "Agilidade"},
+        {"id": "cp-12", "name": "Revisao de Permanencia (3 min)", "start": 855, "end": 915, "weight": 32, "category": "Obediencia"},
+        {"id": "cp-13", "name": "Massagem e Escovacao Pos-Treino", "start": 930, "end": 990, "weight": 26, "category": "Cuidado"},
+        {"id": "cp-14", "name": "Passeio de Descompressao", "start": 960, "end": 1035, "weight": 38, "category": "Passeio"}
+      ]
+    },
+    {
+      "id": "rotina-filhote-senior",
+      "name": "Rotina Leve — Filhotes e Caes Senior (9 atividades)",
+      "description": "Sessoes curtas intercaladas com descanso para caes de menor resistencia fisica.",
+      "activities": [
+        {"id": "fs-1", "name": "Passeio Curto na Sombra", "start": 480, "end": 525, "weight": 24, "category": "Passeio"},
+        {"id": "fs-2", "name": "Exploracao Sensorial no Jardim", "start": 510, "end": 570, "weight": 34, "category": "Cognitivo"},
+        {"id": "fs-3", "name": "Comandos Basicos no Tapete", "start": 525, "end": 570, "weight": 22, "category": "Obediencia"},
+        {"id": "fs-4", "name": "Soneca e Hidratacao", "start": 585, "end": 645, "weight": 20, "category": "Cuidado"},
+        {"id": "fs-5", "name": "Brincadeira de Faro em Tapete", "start": 630, "end": 705, "weight": 38, "category": "Cognitivo"},
+        {"id": "fs-6", "name": "Socializacao Calma com 1 Cao", "start": 645, "end": 705, "weight": 29, "category": "Socializacao"},
+        {"id": "fs-7", "name": "Escovacao e Revisao de Patas", "start": 720, "end": 765, "weight": 18, "category": "Cuidado"},
+        {"id": "fs-8", "name": "Caminhada Final Tranquila", "start": 765, "end": 825, "weight": 31, "category": "Passeio"},
+        {"id": "fs-9", "name": "Truques Leves com Clicker", "start": 795, "end": 855, "weight": 26, "category": "Obediencia"}
+      ]
+    },
+    {
+      "id": "agenda-urbana-sobreposta",
+      "name": "Agenda Urbana com Conflitos Densos (12 atividades)",
+      "description": "Muitas atividades sobrepostas no centro da cidade para testar a reconstrucao da PD.",
+      "activities": [
+        {"id": "ur-1", "name": "Caminhada no Calcadao", "start": 450, "end": 510, "weight": 20, "category": "Passeio"},
+        {"id": "ur-2", "name": "Treino de Travessia de Faixa", "start": 480, "end": 570, "weight": 46, "category": "Obediencia"},
+        {"id": "ur-3", "name": "Habituacao a Ciclistas", "start": 510, "end": 555, "weight": 19, "category": "Socializacao"},
+        {"id": "ur-4", "name": "Espera Calma em Cafeteria Pet", "start": 570, "end": 660, "weight": 42, "category": "Obediencia"},
+        {"id": "ur-5", "name": "Treino de Guia Curta na Praca", "start": 555, "end": 630, "weight": 31, "category": "Passeio"},
+        {"id": "ur-6", "name": "Faro em Banco de Praca", "start": 630, "end": 690, "weight": 25, "category": "Cognitivo"},
+        {"id": "ur-7", "name": "Circuito de Obstaculos Urbanos", "start": 660, "end": 750, "weight": 51, "category": "Agilidade"},
+        {"id": "ur-8", "name": "Parada no Bebedouro Publico", "start": 705, "end": 750, "weight": 16, "category": "Cuidado"},
+        {"id": "ur-9", "name": "Chamado com Distracao Sonora", "start": 750, "end": 825, "weight": 45, "category": "Obediencia"},
+        {"id": "ur-10", "name": "Encontro de Tutores no Gramado", "start": 780, "end": 870, "weight": 49, "category": "Socializacao"},
+        {"id": "ur-11", "name": "Treino de Elevador e Portaria", "start": 825, "end": 885, "weight": 27, "category": "Obediencia"},
+        {"id": "ur-12", "name": "Retorno Calmo para Casa", "start": 885, "end": 945, "weight": 24, "category": "Passeio"}
+      ]
     }
   ]
 }

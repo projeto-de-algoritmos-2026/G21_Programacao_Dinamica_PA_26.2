@@ -9,7 +9,9 @@
     {"code": "junto", "label": "Junto", "group": "guia", "icon": "🦮"},
     {"code": "buscar", "label": "Buscar", "group": "acao", "icon": "🎾"},
     {"code": "pular", "label": "Pular", "group": "acao", "icon": "⬆️"},
-    {"code": "rolar", "label": "Rolar", "group": "truque", "icon": "🌀"}
+    {"code": "rolar", "label": "Rolar", "group": "truque", "icon": "🌀"},
+    {"code": "esperar", "label": "Esperar", "group": "controle", "icon": "⏳"},
+    {"code": "devolver", "label": "Devolver", "group": "acao", "icon": "🤝"}
   ],
   "presets": [
     {
@@ -43,6 +45,38 @@
       "description": "Filhote em fase inicial omitindo comandos de permanencia e trocando truques.",
       "expected": ["sentar", "ficar", "deitar", "dar_pata", "vir", "sentar"],
       "executed": ["sentar", "dar_pata", "rolar", "vir"]
+    },
+    {
+      "id": "sessao-maya-truques",
+      "name": "Sequencia de Truques — Maya (Deslocamento de Comando)",
+      "pet_id": "pet-maya",
+      "description": "Maya executou 'rolar' no fim em vez do inicio da sequencia de truques.",
+      "expected": ["sentar", "rolar", "dar_pata", "girar", "pular", "sentar"],
+      "executed": ["sentar", "dar_pata", "girar", "pular", "rolar", "sentar"]
+    },
+    {
+      "id": "sessao-zeus-busca",
+      "name": "Treino de Busca e Entrega — Zeus",
+      "pet_id": "pet-zeus",
+      "description": "Zeus executou toda a sequencia de busca, omitindo apenas 'esperar' antes do arremesso.",
+      "expected": ["sentar", "esperar", "buscar", "vir", "devolver", "deitar", "dar_pata"],
+      "executed": ["sentar", "buscar", "vir", "devolver", "deitar", "dar_pata"]
+    },
+    {
+      "id": "sessao-apollo-guia",
+      "name": "Controle de Impulso — Apollo (Alta Distracao)",
+      "pet_id": "pet-apollo",
+      "description": "Husky com energia alta pulando etapas de espera e invertendo postura com chamado.",
+      "expected": ["junto", "esperar", "sentar", "ficar", "vir", "deitar", "junto"],
+      "executed": ["junto", "sentar", "vir", "ficar", "pular", "junto"]
+    },
+    {
+      "id": "sessao-nina-calma",
+      "name": "Rotina Calma — Nina (Substituicao de Postura)",
+      "pet_id": "pet-nina",
+      "description": "Sequencia suave onde Nina substituiu 'deitar' por 'sentar' no piso frio.",
+      "expected": ["sentar", "esperar", "dar_pata", "deitar", "vir", "sentar"],
+      "executed": ["sentar", "esperar", "dar_pata", "sentar", "vir", "sentar"]
     }
   ]
 }

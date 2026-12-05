@@ -11,6 +11,8 @@ const COMMAND_LABELS = {
   buscar: "Buscar",
   pular: "Pular",
   rolar: "Rolar",
+  esperar: "Esperar",
+  devolver: "Devolver",
 };
 
 const COMMAND_ICONS = {
@@ -24,6 +26,8 @@ const COMMAND_ICONS = {
   buscar: "🎾",
   pular: "⬆️",
   rolar: "🌀",
+  esperar: "⏳",
+  devolver: "🤝",
 };
 
 function formatCommand(code) {
@@ -99,4 +103,28 @@ document.addEventListener("DOMContentLoaded", () => {
     .then((r) => r.json())
     .then((d) => updateRunCounter(d.runs_count))
     .catch(() => {});
+
+  const shutdownBtn = document.getElementById("btnShutdownServer");
+  if (shutdownBtn) {
+    shutdownBtn.addEventListener("click", async () => {
+      if (!confirm("Deseja encerrar o servidor local do PetQuest?")) return;
+      shutdownBtn.disabled = true;
+      shutdownBtn.textContent = "⏳ Encerrando...";
+      try {
+        await apiRequest("/api/shutdown", { method: "POST" });
+      } catch (_err) {
+        // Servidor pode encerrar a conexao imediatamente
+      }
+      document.body.innerHTML = `
+        <main style="min-height:100vh; display:grid; place-items:center; padding:24px; background:#f6f8f7;">
+          <div class="card" style="max-width:480px; text-align:center; padding:32px;">
+            <div style="font-size:3rem; margin-bottom:10px;">🐾</div>
+            <h1 style="margin:0 0 8px; font-size:1.35rem; color:#0f766e;">Servidor PetQuest encerrado</h1>
+            <p style="margin:0; color:#526661;">
+              A aplicação foi finalizada com segurança. Você já pode fechar esta aba do navegador.
+            </p>
+          </div>
+        </main>`;
+    });
+  }
 });

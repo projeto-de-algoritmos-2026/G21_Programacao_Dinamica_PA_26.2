@@ -45,6 +45,66 @@
         {"id": "tr-7", "name": "Spray Repelente Natural", "weight": 140, "value": 28, "category": "Protecao"},
         {"id": "tr-8", "name": "Bola com Corda", "weight": 270, "value": 31, "category": "Brinquedo"}
       ]
+    },
+    {
+      "id": "expedicao-parque-dia",
+      "name": "Expedicao de Dia Inteiro no Parque (14 itens)",
+      "capacity_g": 1800,
+      "description": "Selecao ampla para passeios prolongados com caes de medio e grande porte.",
+      "items": [
+        {"id": "exd-1", "name": "Bebedouro Portatil 750ml", "weight": 540, "value": 66, "category": "Hidratacao"},
+        {"id": "exd-2", "name": "Tigela Dobravel Silicone", "weight": 110, "value": 29, "category": "Hidratacao"},
+        {"id": "exd-3", "name": "Guia Retratil 8 metros", "weight": 410, "value": 50, "category": "Seguranca"},
+        {"id": "exd-4", "name": "Pochete de Petiscos", "weight": 190, "value": 38, "category": "Nutricao"},
+        {"id": "exd-5", "name": "Lanca-Bolas Compacto", "weight": 260, "value": 41, "category": "Brinquedo"},
+        {"id": "exd-6", "name": "Bola Flutuante de Lago", "weight": 170, "value": 32, "category": "Brinquedo"},
+        {"id": "exd-7", "name": "Protetor Solar Focinho Pet", "weight": 90, "value": 24, "category": "Protecao"},
+        {"id": "exd-8", "name": "Lencos Umedecidos Pet", "weight": 220, "value": 31, "category": "Higiene"},
+        {"id": "exd-9", "name": "Cabo de Guerra Trancado", "weight": 290, "value": 35, "category": "Brinquedo"},
+        {"id": "exd-10", "name": "Coleira Identificadora Extra", "weight": 130, "value": 27, "category": "Seguranca"},
+        {"id": "exd-11", "name": "Manta Termica Dobravel", "weight": 360, "value": 43, "category": "Conforto"},
+        {"id": "exd-12", "name": "Kit Antisseptico de Patas", "weight": 240, "value": 37, "category": "Seguranca"},
+        {"id": "exd-13", "name": "Clicker com Pulseira", "weight": 50, "value": 21, "category": "Treino"},
+        {"id": "exd-14", "name": "Sache Hidratante Isotonico", "weight": 160, "value": 34, "category": "Nutricao"}
+      ]
+    },
+    {
+      "id": "bolsa-filhote-compacta",
+      "name": "Bolsa Compacta para Filhotes (10 itens)",
+      "capacity_g": 850,
+      "description": "Itens leves focados em socializacao, higiene e reforco positivo de filhotes.",
+      "items": [
+        {"id": "bf-1", "name": "Mini Garrafa 300ml", "weight": 260, "value": 42, "category": "Hidratacao"},
+        {"id": "bf-2", "name": "Petiscos Macios de Treino", "weight": 140, "value": 36, "category": "Nutricao"},
+        {"id": "bf-3", "name": "Tapete Higienico Dobravel", "weight": 120, "value": 28, "category": "Higiene"},
+        {"id": "bf-4", "name": "Mordedor Macio de Silicone", "weight": 110, "value": 25, "category": "Brinquedo"},
+        {"id": "bf-5", "name": "Clicker Suave (Baixo Ruido)", "weight": 50, "value": 22, "category": "Treino"},
+        {"id": "bf-6", "name": "Guia Leve 3 metros", "weight": 180, "value": 33, "category": "Seguranca"},
+        {"id": "bf-7", "name": "Pelucia com Apito", "weight": 130, "value": 27, "category": "Brinquedo"},
+        {"id": "bf-8", "name": "Carteirinha de Vacinas + Capa", "weight": 70, "value": 20, "category": "Seguranca"},
+        {"id": "bf-9", "name": "Paninho com Cheiro de Casa", "weight": 90, "value": 19, "category": "Conforto"},
+        {"id": "bf-10", "name": "Saquinhos Biodegradaveis", "weight": 80, "value": 24, "category": "Higiene"}
+      ]
+    },
+    {
+      "id": "kit-competicao-agilidade",
+      "name": "Kit de Competicao de Agilidade (12 itens)",
+      "capacity_g": 1400,
+      "description": "Equipamentos tecnicos de aquecimento, foco, premiacao e recuperacao pos-pista.",
+      "items": [
+        {"id": "ka-1", "name": "Cronometro de Treino", "weight": 90, "value": 28, "category": "Treino"},
+        {"id": "ka-2", "name": "Target Pad de Contato", "weight": 210, "value": 44, "category": "Agilidade"},
+        {"id": "ka-3", "name": "Mordedor de Recompensa Rapida", "weight": 190, "value": 41, "category": "Brinquedo"},
+        {"id": "ka-4", "name": "4 Mini Cones Dobraveis", "weight": 320, "value": 48, "category": "Agilidade"},
+        {"id": "ka-5", "name": "Garrafa Spray Resfriadora", "weight": 350, "value": 52, "category": "Hidratacao"},
+        {"id": "ka-6", "name": "Balsamo Protetor de Coxins", "weight": 110, "value": 30, "category": "Cuidado"},
+        {"id": "ka-7", "name": "Guia de Largada Rapida", "weight": 160, "value": 36, "category": "Seguranca"},
+        {"id": "ka-8", "name": "Petiscos de Alto Valor (Frango)", "weight": 180, "value": 43, "category": "Nutricao"},
+        {"id": "ka-9", "name": "Toalha Resfriadora Gel", "weight": 240, "value": 39, "category": "Cuidado"},
+        {"id": "ka-10", "name": "Fita de Marcacao de Solo", "weight": 140, "value": 26, "category": "Agilidade"},
+        {"id": "ka-11", "name": "Apito Duplo Frequencia", "weight": 70, "value": 23, "category": "Treino"},
+        {"id": "ka-12", "name": "Bola com Alca de Arremesso", "weight": 230, "value": 35, "category": "Brinquedo"}
+      ]
     }
   ]
 }

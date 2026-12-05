@@ -167,18 +167,14 @@ chmod +x start.sh stop.sh
 ./stop.sh
 ```
 
-### Execução manual (opcional)
+### Execução direta via Python (alternativa sem script)
 
 ```bash
 pip install -r requirements.txt
-python app.py --open
+python app.py
 ```
 
-Em seguida, acesse no navegador:
-
-```text
-http://127.0.0.1:5000
-```
+Ao executar `python app.py`, o navegador é aberto automaticamente em `http://127.0.0.1:5000`. Para encerrar o servidor a qualquer momento, clique no botão **⏹ Encerrar Servidor** no topo da interface, pressione `Ctrl+C` no terminal ou execute `.\stop.ps1` / `./stop.sh`.
 
 ### Regenerar fixtures de benchmark (opcional)
 
@@ -194,13 +190,13 @@ python scripts/generate_data.py
 
 Todos os dados da aplicação residem em `data/` em formato JSON legível e editável:
 
-- `pets.json` — perfis de cães (Rex, Luna, Thor, Mel, Bob) com capacidade de bolsa, meta diária de petiscos, parque favorito e histórico de progresso.
-- `activities.json` — agendas de atividades com horários e prioridades (incluindo contraexemplo clássico PD vs Guloso).
-- `exercises.json` — sequências de exercícios com níveis de dificuldade crescentes e oscilantes.
-- `equipment.json` — brinquedos e equipamentos de passeio com peso em gramas e utilidade.
-- `portions.json` — conjuntos padronizados de porções (gramas e kcal), incluindo sistemas não canônicos e caso de meta inatingível.
-- `command_sessions.json` — sessões reais de comandos esperados vs executados com omissões, substituições e trocas de ordem.
-- `parks.json` — 4 redes direcionadas de caminhos de parques (incluindo trechos com esforço negativo de recuperação e um cenário didático com ciclo negativo).
+- `pets.json` — 12 perfis de cães (Rex, Luna, Thor, Mel, Bob, Maya, Zeus, Nina, Apollo, Cacau, Simba e Amora) com capacidade de bolsa, meta diária de petiscos, parque favorito e histórico de evolução.
+- `activities.json` — 6 agendas de atividades com horários e prioridades (incluindo contraexemplo clássico PD vs Guloso, preparatório de competição e agenda urbana densa).
+- `exercises.json` — 6 sequências de exercícios (obediência, agilidade, filhotes, urbano, condicionamento e faro cognitivo).
+- `equipment.json` — 6 kits de brinquedos e equipamentos de passeio com peso em gramas e utilidade.
+- `portions.json` — 7 conjuntos padronizados de porções (gramas e kcal), incluindo sistemas não canônicos e caso de meta inatingível.
+- `command_sessions.json` — 12 comandos catalogados e 8 sessões de comandos esperados vs executados com omissões, substituições, deslocamentos e trocas de ordem.
+- `parks.json` — 7 redes direcionadas de caminhos de parques (Parque da Cidade, Bosque dos Ipês, Olhos d'Água, Águas Claras, Jardim Botânico, Burle Marx e cenário didático com ciclo negativo).
 
 ---
 

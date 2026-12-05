@@ -34,14 +34,24 @@ def test_all_html_pages_render_ok(client, route):
 def test_health_and_presets(client):
     h = client.get("/api/health")
     assert h.status_code == 200
-    assert h.get_json()["status"] == "ok"
+    hdata = h.get_json()
+    assert hdata["status"] == "ok"
+    assert isinstance(hdata["pid"], int)
+
+    sh = client.post("/api/shutdown")
+    assert sh.status_code == 200
+    assert sh.get_json()["status"] == "shutting_down"
 
     presets = client.get("/api/presets").get_json()
-    assert len(presets["activities"]) >= 3
-    assert len(presets["exercises"]) >= 3
-    assert len(presets["equipment"]) >= 3
-    assert len(presets["portions"]) >= 3
-    assert len(presets["parks"]) >= 4
+    assert len(presets["activities"]) >= 6
+    assert len(presets["exercises"]) >= 6
+    assert len(presets["equipment"]) >= 6
+    assert len(presets["portions"]) >= 7
+    assert len(presets["parks"]) >= 7
+    assert len(presets["commands"]["presets"]) >= 8
+
+    pets_resp = client.get("/api/pets").get_json()
+    assert len(pets_resp["pets"]) >= 12
 
 
 def test_generators_for_all_algorithms(client):
