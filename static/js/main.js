@@ -84,7 +84,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const toggle = document.getElementById("menuToggle");
   const sidebar = document.getElementById("sidebar");
   if (toggle && sidebar) {
-    toggle.addEventListener("click", () => sidebar.classList.toggle("open"));
+    toggle.addEventListener("click", () => {
+      const isOpen = sidebar.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && sidebar.classList.contains("open")) {
+        sidebar.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
   }
   fetch("/api/health")
     .then((r) => r.json())

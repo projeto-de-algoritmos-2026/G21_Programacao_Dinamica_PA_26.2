@@ -340,6 +340,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .btn:active { transform: translateY(1px); }
 
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .btn-primary {
   background: var(--primary);
   color: #ffffff;
@@ -781,4 +787,13 @@ tr:last-child td { border-bottom: none; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .gantt-row { grid-template-columns: 130px 1fr 56px; }
   .content { padding: 18px 16px 36px; }
+}
+
+/* Acessibilidade para usuarios com preferencia por movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
