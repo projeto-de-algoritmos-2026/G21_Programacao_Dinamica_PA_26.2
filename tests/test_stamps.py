@@ -92,3 +92,22 @@ def test_invalid_inputs():
         solve_stamps_iterative(-5, [10])
     with pytest.raises(ValueError):
         solve_stamps_iterative(20, [0, 10])
+
+
+@pytest.mark.parametrize(
+    "target,sizes",
+    [
+        (100, [10, 30, 40]),
+        (120, [15, 45, 60]),
+        (147, [7, 19, 25, 40]),
+        (250, [5, 25, 35, 65]),
+        (600, [10, 30, 40, 75]),
+    ],
+)
+def test_larger_targets_match_bfs_oracle_and_dp_never_worse_than_greedy(target, sizes):
+    expected = _bfs_min_stamps(target, sizes)
+    res = solve_stamps(target, sizes, include_greedy=True)
+    assert res["min_portions"] == expected
+    assert sum(p["size"] for p in res["combination"]) == target
+    if res["greedy_baseline"]["possible"]:
+        assert res["min_portions"] <= res["greedy_baseline"]["num_portions"]

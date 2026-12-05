@@ -77,6 +77,7 @@ def solve_knapsack_iterative(
             "rejected": norm_items,
             "scale_step": 1,
             "dp_preview": None,
+            "sensitivity_curve": [{"capacity_g": 0, "optimal_value": 0}],
             "backtrack_path": [],
             "metrics": metrics.to_dict(),
         }
@@ -159,6 +160,23 @@ def solve_knapsack_iterative(
             ],
         }
 
+    # Curva de sensibilidade extraida diretamente da linha final dp[n][0..W]
+    curve_max_pts = 40
+    if scaled_cap + 1 <= curve_max_pts:
+        curve_cols = list(range(scaled_cap + 1))
+    else:
+        c_stride = max(1, scaled_cap // (curve_max_pts - 1))
+        curve_cols = list(range(0, scaled_cap, c_stride))
+        if curve_cols[-1] != scaled_cap:
+            curve_cols.append(scaled_cap)
+    sensitivity_curve = [
+        {
+            "capacity_g": c * step,
+            "optimal_value": int(dp[n][c]) if float(dp[n][c]).is_integer() else round(dp[n][c], 2),
+        }
+        for c in curve_cols
+    ]
+
     metrics.memory_states = (n + 1) * (scaled_cap + 1)
     metrics.extra["scale_step_g"] = step
     metrics.extra["table_dimensions"] = f"{n + 1}x{scaled_cap + 1}"
@@ -174,6 +192,7 @@ def solve_knapsack_iterative(
         "rejected": rejected,
         "scale_step": step,
         "dp_preview": dp_preview,
+        "sensitivity_curve": sensitivity_curve,
         "backtrack_path": backtrack_path,
         "metrics": metrics.to_dict(),
     }

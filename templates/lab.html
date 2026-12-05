@@ -2,6 +2,10 @@
 {% block title %}Laboratório de Algoritmos de PD — PetQuest{% endblock %}
 {% block page_title %}Laboratório de Algoritmos de Programação Dinâmica{% endblock %}
 
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+{% endblock %}
+
 {% block content %}
 <div class="stack">
   <nav class="tabs-bar" role="tablist" aria-label="Algoritmos de Programação Dinâmica">
@@ -23,6 +27,7 @@
             <p class="card-subtitle">Selecione atividades de treinamento com horário fixo maximizando a prioridade total.</p>
           </div>
           <div class="row-wrap">
+            <button id="btnWiCounterexample" class="btn btn-accent btn-sm" type="button">⚡ Contraexemplo Guloso</button>
             <button id="btnGenWeighted" class="btn btn-secondary btn-sm" type="button">🎲 Gerar com Seed</button>
             <button id="btnRunWeighted" class="btn btn-primary" type="button">▶ Executar PD</button>
           </div>
@@ -115,6 +120,7 @@
             <p class="card-subtitle">Escolha brinquedos e equipamentos inteiros que cabem na bolsa de passeio maximizando a utilidade.</p>
           </div>
           <div class="row-wrap">
+            <button id="btnKnapCounterexample" class="btn btn-accent btn-sm" type="button">⚡ Contraexemplo Guloso</button>
             <button id="btnGenKnap" class="btn btn-secondary btn-sm" type="button">🎲 Gerar com Seed</button>
             <button id="btnRunKnap" class="btn btn-primary" type="button">▶ Executar Mochila 0/1</button>
           </div>
@@ -161,6 +167,7 @@
             <p class="card-subtitle">Compõe uma quantidade exata com o menor número de porções padronizadas e contrasta com o algoritmo guloso.</p>
           </div>
           <div class="row-wrap">
+            <button id="btnStCounterexample" class="btn btn-accent btn-sm" type="button">⚡ Contraexemplo Guloso</button>
             <button id="btnGenStamps" class="btn btn-secondary btn-sm" type="button">🎲 Gerar com Seed</button>
             <button id="btnRunStamps" class="btn btn-primary" type="button">▶ Calcular Porções</button>
           </div>
@@ -231,7 +238,7 @@
             </select>
           </div>
         </div>
-        <div class="grid-2">
+        <div class="grid-2" style="margin-bottom:12px;">
           <div class="field">
             <label for="alExpected">Comandos Esperados (separados por vírgula)</label>
             <input id="alExpected" type="text" value="sentar, ficar, deitar, vir, dar_pata, girar, sentar">
@@ -239,6 +246,23 @@
           <div class="field">
             <label for="alExecuted">Comandos Executados pelo Cão (separados por vírgula)</label>
             <input id="alExecuted" type="text" value="sentar, deitar, vir, girar, dar_pata, sentar">
+          </div>
+        </div>
+        <div class="row-wrap" style="justify-content:space-between; padding-top:8px; border-top:1px solid var(--border);">
+          <div class="row-wrap" id="alChipBar">
+            <span style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">Inserir rápido em:</span>
+            <select id="alChipTarget" style="width:auto; padding:4px 8px; font-size:0.8rem;">
+              <option value="alExpected">Esperados</option>
+              <option value="alExecuted" selected>Executados</option>
+            </select>
+          </div>
+          <div class="row-wrap">
+            <select id="alPetSave" aria-label="Cão para salvar histórico" style="width:auto; padding:5px 9px; font-size:0.82rem;">
+              {% for pet in pets %}
+              <option value="{{ pet.id }}">{{ pet.avatar }} {{ pet.name }}</option>
+              {% endfor %}
+            </select>
+            <button id="btnAlSavePet" class="btn btn-secondary btn-sm" type="button">💾 Salvar no Histórico</button>
           </div>
         </div>
       </div>
@@ -257,6 +281,7 @@
             <p class="card-subtitle">Calcula caminhos de menor esforço ou distância com suporte a pesos negativos (recuperação) e detecção de ciclos negativos.</p>
           </div>
           <div class="row-wrap">
+            <button id="btnBfNegCycle" class="btn btn-danger btn-sm" type="button">⚠️ Demonstrar Ciclo Negativo</button>
             <button id="btnGenBellman" class="btn btn-secondary btn-sm" type="button">🎲 Gerar Parque</button>
             <button id="btnRunBellman" class="btn btn-primary" type="button">▶ Executar Bellman-Ford</button>
           </div>

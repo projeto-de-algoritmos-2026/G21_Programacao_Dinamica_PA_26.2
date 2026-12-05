@@ -9,7 +9,7 @@
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![Flask](https://img.shields.io/badge/flask-3.0-black)
 ![Algoritmos](https://img.shields.io/badge/algoritmos%20PD-6%20(9%20variantes)-purple)
-![Testes](https://img.shields.io/badge/testes-67%20passing-success)
+![Testes](https://img.shields.io/badge/testes-105%20passing-success)
 ![Banco%20de%20Dados](https://img.shields.io/badge/banco%20de%20dados-nenhum%20(JSON)-lightgrey)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-acad%C3%AAmica-informational)
 [![Repositório Upstream](https://img.shields.io/badge/upstream-G21__Programacao__Dinamica__PA__26.2-181717?logo=github)](https://github.com/projeto-de-algoritmos-2026/G21_Programacao_Dinamica_PA_26.2)
@@ -53,10 +53,10 @@ Nenhum resultado exibido é simulado: todas as tabelas, custos, tempos e métric
 
 | Módulo | Descrição |
 |---|---|
-| 🏠 Painel Geral | Visão consolidada dos cães em treinamento, obediência média, sessões registradas e atalhos para os 6 algoritmos |
-| 📅 Planejador do Dia | Fluxo integrado que executa os 6 algoritmos de PD para montar a rotina completa de um cão e registrar sessões concluídas |
-| 🐕 Cães & Progresso | CRUD completo (criar, editar, excluir e registrar sessões) sobre o dataset local em `data/pets.json` |
-| 🧪 Laboratório de PD | 6 abas interativas com linha do tempo Gantt, escada animada de LIS, matriz 2D da Mochila, estados dos Selos, animador de comandos no Alinhamento e mapa SVG de Bellman-Ford |
+| 🏠 Painel Geral | Visão consolidada dos cães em treinamento, gráfico de evolução histórica de obediência, sessões registradas e atalhos para os 6 algoritmos |
+| 📅 Planejador do Dia | Fluxo integrado com seleção de cenários, execução simultânea dos 6 algoritmos de PD, registro de sessões, exportação em JSON e modo impressão |
+| 🐕 Cães & Progresso | CRUD completo (criar, editar, excluir e registrar histórico de sessões) sobre o dataset local em `data/pets.json` |
+| 🧪 Laboratório de PD | 6 abas interativas com linha do tempo Gantt, escada animada de LIS, matriz 2D e curva de sensibilidade da Mochila, gráfico `dp[v]` dos Selos, construtor rápido + animador de velocidade ajustável no Alinhamento, contraexemplos em 1 clique e mapa SVG + detalhamento passo a passo de Bellman-Ford |
 | ⚖️ Comparações | Compara lado a lado **Iterativo vs Recursivo Memoizado**, **LIS O(n²) vs O(n log n)** e **PD vs Heurísticas Gulosas** |
 | 📊 Benchmarks | Mede tempo de execução, comparações e estados em memória para tamanhos de entrada crescentes com gráficos Chart.js |
 | 📚 Teoria & Recorrências | Recorrências matemáticas, casos base, complexidade de tempo/espaço e pseudocódigo de cada algoritmo |
@@ -216,19 +216,29 @@ A página **Benchmarks** executa os algoritmos em tempo real sobre instâncias d
   <h2>🧪 Testes</h2>
 </div>
 
-67 testes automatizados com `pytest`, cobrindo:
+105 testes automatizados com `pytest`, cobrindo:
 
-- **Intervalos com Peso**: equivalência Iterativo = Recursivo, verificação contra oráculo de força bruta, contraexemplo guloso e validação de entradas inválidas.
-- **LIS**: equivalência PD Iterativa O(n²) = Patience O(n log n), verificação contra força bruta, modo estrito vs não decrescente e casos extremos.
-- **Mochila 0/1**: equivalência Iterativo 2D = Recursivo Memoizado, verificação contra força bruta e contraexemplo guloso por densidade.
-- **Selos**: verificação contra oráculo independente por busca em largura (BFS), contraexemplos onde o guloso usa mais porções ou falha em compor exatamente, e metas inatingíveis.
-- **Alinhamento de Sequência**: detecção de comandos omitidos, inversões adjacentes e comandos deslocados fora de ordem, além de agrupamento comportamental.
-- **Bellman-Ford**: caminhos mínimos com pesos negativos de recuperação, modo distância física, vértices inalcançáveis e detecção/extração exata de ciclos negativos.
-- **Persistência JSON, Benchmarks e API HTTP**: ciclo CRUD completo isolado em diretório temporário, renderização de todas as 7 páginas HTML e contratos JSON de todos os endpoints.
+- **Intervalos com Peso**: equivalência Iterativo = Recursivo em instâncias pequenas e grandes (n=180), verificação contra oráculo de força bruta em múltiplas *seeds*, contraexemplo guloso e validação de entradas inválidas.
+- **LIS**: equivalência PD Iterativa O(n²) = Patience O(n log n) em modo estrito e não decrescente, verificação contra força bruta e validação de ganho de comparações em entradas grandes (n=250).
+- **Mochila 0/1**: equivalência Iterativo 2D = Recursivo Memoizado, verificação contra força bruta, contraexemplo guloso por densidade, monotonicidade da curva de sensibilidade DP e economia de estados na memoização.
+- **Selos**: verificação contra oráculo independente por busca em largura (BFS) até metas de 600g, contraexemplos onde o guloso usa mais porções ou falha em compor exatamente, e metas inatingíveis.
+- **Alinhamento de Sequência**: verificação contra oráculo recursivo independente, simetria de custo, detecção de comandos omitidos, inversões adjacentes e comandos deslocados fora de ordem, agrupamento comportamental e sequências longas.
+- **Bellman-Ford**: validação cruzada contra oráculo independente **Floyd-Warshall** em grafos com pesos negativos de recuperação, modo distância física, vértices inalcançáveis, laço negativo de comprimento 1 e detecção/extração exata de ciclos negativos.
+- **Persistência JSON, Histórico, Benchmarks e API HTTP**: ciclo CRUD completo + histórico evolutivo de sessões isolado em diretório temporário, renderização das 7 páginas HTML, contratos JSON, presets customizados do planejador e tratamento de erros 400/404.
 
 ```bash
 python -m pytest -v
 ```
+
+---
+
+## 🎥 Apresentação
+
+<div align="center">
+  <a href="" target="_blank">
+    <img src="https://img.shields.io/badge/YouTube-Apresenta%C3%A7%C3%A3o-red?style=for-the-badge&logo=youtube&logoColor=white" alt="Apresentação no YouTube">
+  </a>
+</div>
 
 ---
 
@@ -256,13 +266,3 @@ python -m pytest -v
     </td>
   </tr>
 </table>
-
----
-
-## 🎥 Apresentação
-
-<div align="center">
-  <a href="" target="_blank">
-    <img src="https://img.shields.io/badge/YouTube-Apresenta%C3%A7%C3%A3o-red?style=for-the-badge&logo=youtube&logoColor=white" alt="Apresentação no YouTube">
-  </a>
-</div>

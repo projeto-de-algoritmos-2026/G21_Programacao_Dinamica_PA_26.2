@@ -76,3 +76,70 @@ def test_invalid_graph_raises_value_error():
         solve_bellman_ford([{"id": "a"}], [], source="z")
     with pytest.raises(ValueError):
         solve_bellman_ford([{"id": "a"}], [], source="a", target="z")
+
+
+def _floyd_warshall_oracle(nodes, edges, source):
+    """Oraculo independente por Floyd-Warshall para validar distancias de Bellman-Ford."""
+    import math
+
+    ids = [n["id"] for n in nodes]
+    dist = {u: {v: (0.0 if u == v else math.inf) for v in ids} for u in ids}
+    for e in edges:
+        u, v, w = e["from"], e["to"], float(e["weight"])
+        if w < dist[u][v]:
+            dist[u][v] = w
+    for k in ids:
+        for i in ids:
+            if math.isinf(dist[i][k]):
+                continue
+            for j in ids:
+                if math.isinf(dist[k][j]):
+                    continue
+                cand = dist[i][k] + dist[k][j]
+                if cand < dist[i][j]:
+                    dist[i][j] = cand
+    return {v: (None if math.isinf(dist[source][v]) else int(dist[source][v])) for v in ids}
+
+
+@pytest.mark.parametrize("seed", [10, 21, 35, 42, 66, 88])
+def test_matches_floyd_warshall_oracle_with_negative_weights(seed):
+    from scripts.generate_data import generate_park_graph
+
+    graph = generate_park_graph(num_nodes=9, seed=seed, allow_negative=True, force_negative_cycle=False)
+    expected_dists = _floyd_warshall_oracle(graph["nodes"], graph["edges"], graph["default_source"])
+    res = solve_bellman_ford(
+        graph["nodes"],
+        graph["edges"],
+        source=graph["default_source"],
+        target=graph["default_target"],
+    )
+    assert res["has_negative_cycle"] is False
+    assert res["distances"] == expected_dists
+    if res["reachable"]:
+        assert sum(e["weight"] for e in res["path_edges"]) == res["target_cost"]
+
+
+def test_negative_self_loop_and_generated_negative_cycle():
+    from scripts.generate_data import generate_park_graph
+
+    # Laco negativo de comprimento 1 alcancavel
+    nodes = [{"id": "s"}, {"id": "a"}, {"id": "t"}]
+    edges = [
+        {"from": "s", "to": "a", "weight": 2},
+        {"from": "a", "to": "a", "weight": -3},
+        {"from": "a", "to": "t", "weight": 1},
+    ]
+    res_loop = solve_bellman_ford(nodes, edges, source="s", target="t")
+    assert res_loop["has_negative_cycle"] is True
+    assert "a" in res_loop["negative_cycle"]
+
+    # Grafo gerado com ciclo negativo forcado
+    neg_graph = generate_park_graph(num_nodes=7, seed=42, allow_negative=True, force_negative_cycle=True)
+    res_neg = solve_bellman_ford(
+        neg_graph["nodes"],
+        neg_graph["edges"],
+        source=neg_graph["default_source"],
+        target=neg_graph["default_target"],
+    )
+    assert res_neg["has_negative_cycle"] is True
+    assert len(res_neg["negative_cycle"]) >= 3

@@ -16,6 +16,13 @@
       "streak_days": 11,
       "mastered_commands": ["sentar", "ficar", "deitar", "vir", "dar_pata", "girar"]
     },
+    "training_history": [
+      {"date": "2026-11-23", "accuracy_pct": 74.0, "alignment_cost": 9, "omitted_count": 2, "out_of_order_count": 2},
+      {"date": "2026-11-25", "accuracy_pct": 79.0, "alignment_cost": 7, "omitted_count": 1, "out_of_order_count": 2},
+      {"date": "2026-11-28", "accuracy_pct": 83.5, "alignment_cost": 5, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-12-01", "accuracy_pct": 87.0, "alignment_cost": 4, "omitted_count": 0, "out_of_order_count": 2},
+      {"date": "2026-12-04", "accuracy_pct": 91.5, "alignment_cost": 2, "omitted_count": 0, "out_of_order_count": 0}
+    ],
     "notes": "Excelente foco em agilidade; responde muito bem a reforco com petiscos padronizados."
   },
   {
@@ -35,6 +42,13 @@
       "streak_days": 7,
       "mastered_commands": ["sentar", "ficar", "deitar", "dar_pata", "junto"]
     },
+    "training_history": [
+      {"date": "2026-11-24", "accuracy_pct": 68.0, "alignment_cost": 10, "omitted_count": 2, "out_of_order_count": 2},
+      {"date": "2026-11-27", "accuracy_pct": 75.0, "alignment_cost": 7, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-11-30", "accuracy_pct": 80.0, "alignment_cost": 5, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-12-02", "accuracy_pct": 83.0, "alignment_cost": 4, "omitted_count": 0, "out_of_order_count": 0},
+      {"date": "2026-12-04", "accuracy_pct": 86.0, "alignment_cost": 3, "omitted_count": 0, "out_of_order_count": 0}
+    ],
     "notes": "Muito sociavel em parques; trabalhando permanencia no comando ficar com distracoes."
   },
   {
@@ -54,6 +68,13 @@
       "streak_days": 15,
       "mastered_commands": ["sentar", "ficar", "deitar", "junto", "vir", "buscar", "pular"]
     },
+    "training_history": [
+      {"date": "2026-11-22", "accuracy_pct": 85.0, "alignment_cost": 4, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-11-26", "accuracy_pct": 88.5, "alignment_cost": 3, "omitted_count": 0, "out_of_order_count": 0},
+      {"date": "2026-11-29", "accuracy_pct": 91.0, "alignment_cost": 2, "omitted_count": 0, "out_of_order_count": 0},
+      {"date": "2026-12-02", "accuracy_pct": 94.0, "alignment_cost": 1, "omitted_count": 0, "out_of_order_count": 0},
+      {"date": "2026-12-04", "accuracy_pct": 96.5, "alignment_cost": 0, "omitted_count": 0, "out_of_order_count": 0}
+    ],
     "notes": "Avancado em obediencia e percursos longos; precisa de paradas de hidratacao em aclives."
   },
   {
@@ -73,6 +94,13 @@
       "streak_days": 5,
       "mastered_commands": ["sentar", "dar_pata", "vir"]
     },
+    "training_history": [
+      {"date": "2026-11-24", "accuracy_pct": 58.0, "alignment_cost": 12, "omitted_count": 3, "out_of_order_count": 2},
+      {"date": "2026-11-27", "accuracy_pct": 64.0, "alignment_cost": 9, "omitted_count": 2, "out_of_order_count": 2},
+      {"date": "2026-11-30", "accuracy_pct": 70.0, "alignment_cost": 7, "omitted_count": 2, "out_of_order_count": 0},
+      {"date": "2026-12-02", "accuracy_pct": 74.5, "alignment_cost": 6, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-12-04", "accuracy_pct": 79.0, "alignment_cost": 4, "omitted_count": 1, "out_of_order_count": 0}
+    ],
     "notes": "Filhote curiosa orientada por faro; sessoes curtas com intervalos bem planejados."
   },
   {
@@ -92,6 +120,13 @@
       "streak_days": 9,
       "mastered_commands": ["sentar", "ficar", "deitar", "vir", "rolar"]
     },
+    "training_history": [
+      {"date": "2026-11-23", "accuracy_pct": 76.0, "alignment_cost": 6, "omitted_count": 1, "out_of_order_count": 2},
+      {"date": "2026-11-26", "accuracy_pct": 81.0, "alignment_cost": 5, "omitted_count": 1, "out_of_order_count": 0},
+      {"date": "2026-11-29", "accuracy_pct": 84.5, "alignment_cost": 4, "omitted_count": 0, "out_of_order_count": 2},
+      {"date": "2026-12-01", "accuracy_pct": 87.5, "alignment_cost": 3, "omitted_count": 0, "out_of_order_count": 0},
+      {"date": "2026-12-04", "accuracy_pct": 90.0, "alignment_cost": 2, "omitted_count": 0, "out_of_order_count": 0}
+    ],
     "notes": "Equilibrado e companheiro; excelente evolucao em comandos sequenciais."
   }
 ]

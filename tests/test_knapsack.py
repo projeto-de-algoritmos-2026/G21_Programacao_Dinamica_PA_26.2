@@ -78,3 +78,31 @@ def test_invalid_inputs():
         solve_knapsack_iterative([{"name": "X", "weight": 10, "value": -5}], 100)
     with pytest.raises(ValueError):
         solve_knapsack_iterative([{"name": "X", "weight": 10, "value": 5}], -10)
+
+
+@pytest.mark.parametrize("seed", [101, 205, 309, 415, 525])
+def test_additional_knapsack_seeds_and_sensitivity_curve_monotonicity(seed):
+    case = generate_equipment(n=11, seed=seed)
+    items = case["items"]
+    cap = case["capacity_g"]
+    expected = _brute_force_knapsack(items, cap)
+
+    res = solve_knapsack(items, cap, method="both", include_greedy=True)
+    assert res["equivalent"] is True
+    assert res["optimal_value"] == expected
+
+    curve = res["sensitivity_curve"]
+    assert len(curve) >= 2
+    assert curve[0]["capacity_g"] == 0
+    assert curve[-1]["capacity_g"] == cap
+    assert curve[-1]["optimal_value"] == expected
+    # Curva de sensibilidade deve ser monotonicamente nao decrescente
+    for i in range(len(curve) - 1):
+        assert curve[i]["optimal_value"] <= curve[i + 1]["optimal_value"]
+
+
+def test_large_knapsack_recursive_saves_states():
+    case = generate_equipment(n=35, seed=808)
+    res = solve_knapsack(case["items"], case["capacity_g"], method="both", include_table=False)
+    assert res["equivalent"] is True
+    assert res["recursive"]["metrics"]["memory_states"] <= res["iterative"]["metrics"]["memory_states"]

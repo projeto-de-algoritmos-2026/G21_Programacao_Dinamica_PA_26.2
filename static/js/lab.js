@@ -8,8 +8,11 @@ const LabState = {
   currentPark: null,
   alignTimer: null,
   alignIdx: 0,
+  alignSpeedMs: 900,
   bfTimer: null,
   bfPassIdx: 0,
+  knapSensChart: null,
+  stampsDpChart: null,
 };
 
 function switchTab(tabName) {
@@ -367,6 +370,14 @@ function renderKnapsackOutput(res) {
     </div>`;
   }
 
+  const curveHtml = res.sensitivity_curve && res.sensitivity_curve.length > 1
+    ? `<div class="card">
+        <h3 class="card-title" style="margin-bottom:6px;">Curva de Sensibilidade DP — Capacidade da Bolsa × Utilidade Ótima</h3>
+        <p class="card-subtitle" style="margin-bottom:10px;">Extraída diretamente da linha final <code>dp[n][0..W]</code>, mostrando quanto de utilidade é ganho a cada aumento de capacidade.</p>
+        <canvas id="knapSensCanvas" height="90"></canvas>
+      </div>`
+    : "";
+
   document.getElementById("knapOutput").innerHTML = `
     ${callout}
     ${kpis}
@@ -389,8 +400,39 @@ function renderKnapsackOutput(res) {
         </div>
       </div>
     </div>
+    ${curveHtml}
     ${tableHtml}
   `;
+
+  if (typeof Chart !== "undefined" && res.sensitivity_curve && res.sensitivity_curve.length > 1) {
+    const cv = document.getElementById("knapSensCanvas");
+    if (cv) {
+      if (LabState.knapSensChart) LabState.knapSensChart.destroy();
+      LabState.knapSensChart = new Chart(cv, {
+        type: "line",
+        data: {
+          labels: res.sensitivity_curve.map((pt) => `${pt.capacity_g}g`),
+          datasets: [
+            {
+              label: "Utilidade Ótima dp[n][w]",
+              data: res.sensitivity_curve.map((pt) => pt.optimal_value),
+              borderColor: "#0f766e",
+              backgroundColor: "rgba(15, 118, 110, 0.14)",
+              stepped: true,
+              fill: true,
+              pointRadius: 2.5,
+              borderWidth: 2.2,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, title: { display: true, text: "Utilidade" } } },
+        },
+      });
+    }
+  }
 }
 
 // ============================================================
@@ -470,6 +512,11 @@ function renderStampsOutput(res) {
       </div>
     </div>
     <div class="card">
+      <h3 class="card-title" style="margin-bottom:6px;">Gráfico da Recorrência dp[v] — Mínimo de Porções por Meta</h3>
+      <p class="card-subtitle" style="margin-bottom:10px;">Visualiza os saltos e quedas do mínimo de porções conforme a quantidade alvo cresce.</p>
+      <canvas id="stampsDpCanvas" height="85"></canvas>
+    </div>
+    <div class="card">
       <h3 class="card-title" style="margin-bottom:10px;">Tabela de Estados dp[v] (Menor número de porções para cada meta v)</h3>
       <div class="table-wrap" style="max-height:290px; overflow-y:auto;">
         <table>
@@ -479,6 +526,32 @@ function renderStampsOutput(res) {
       </div>
     </div>
   `;
+
+  if (typeof Chart !== "undefined" && res.dp_preview && res.dp_preview.length > 1) {
+    const cv = document.getElementById("stampsDpCanvas");
+    if (cv) {
+      if (LabState.stampsDpChart) LabState.stampsDpChart.destroy();
+      LabState.stampsDpChart = new Chart(cv, {
+        type: "bar",
+        data: {
+          labels: res.dp_preview.map((st) => `${st.value}${res.unit}`),
+          datasets: [
+            {
+              label: "Mínimo de porções dp[v]",
+              data: res.dp_preview.map((st) => st.min_portions),
+              backgroundColor: res.dp_preview.map((st) => (st.value === res.target ? "#0f766e" : "#f59e0b")),
+              borderRadius: 4,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, title: { display: true, text: "Porções" } } },
+        },
+      });
+    }
+  }
 }
 
 // ============================================================
@@ -508,6 +581,12 @@ async function initLabCore() {
   };
   wiSel.addEventListener("change", loadWiPreset);
   document.getElementById("btnRunWeighted").addEventListener("click", runWeightedInterval);
+  document.getElementById("btnWiCounterexample")?.addEventListener("click", () => {
+    wiSel.value = "contraexemplo-guloso";
+    document.getElementById("wiMethod").value = "both";
+    loadWiPreset();
+    showToast("Contraexemplo clássico carregado (PD 130 pts vs Guloso 90 pts)!");
+  });
   document.getElementById("btnGenWeighted").addEventListener("click", async () => {
     const seed = document.getElementById("wiSeed").value || 42;
     const size = document.getElementById("wiSize").value || 10;
@@ -550,6 +629,12 @@ async function initLabCore() {
   };
   knapSel.addEventListener("change", loadKnapPreset);
   document.getElementById("btnRunKnap").addEventListener("click", runKnapsack);
+  document.getElementById("btnKnapCounterexample")?.addEventListener("click", () => {
+    knapSel.value = "contraexemplo-mochila";
+    document.getElementById("knapMethod").value = "both";
+    loadKnapPreset();
+    showToast("Contraexemplo 0/1 carregado (PD 220 pts vs Guloso 160 pts)!");
+  });
   document.getElementById("btnGenKnap").addEventListener("click", async () => {
     const seed = document.getElementById("knapSeed").value || 42;
     const data = await apiRequest(`/api/generate/knapsack?seed=${seed}&size=10`);
@@ -572,6 +657,11 @@ async function initLabCore() {
   };
   stSel.addEventListener("change", loadStPreset);
   document.getElementById("btnRunStamps").addEventListener("click", runStamps);
+  document.getElementById("btnStCounterexample")?.addEventListener("click", () => {
+    stSel.value = "porcoes-contraexemplo";
+    loadStPreset();
+    showToast("Contraexemplo dos Selos carregado (PD: 2 porções vs Guloso: 3)!");
+  });
   document.getElementById("btnGenStamps").addEventListener("click", async () => {
     const seed = document.getElementById("stSeed").value || 42;
     const target = document.getElementById("stTarget").value || 85;
@@ -712,6 +802,11 @@ function renderAlignmentOutput(res) {
           <p class="card-subtitle">Acompanhe comando por comando o comportamento do cão e o diagnóstico do alinhamento.</p>
         </div>
         <div class="row-wrap">
+          <select id="alSpeedSel" aria-label="Velocidade da animação" style="width:auto; padding:5px 8px; font-size:0.8rem;">
+            <option value="1500">0.5× Lento</option>
+            <option value="900" selected>1× Normal</option>
+            <option value="450">2× Rápido</option>
+          </select>
           <button id="btnAlPlay" class="btn btn-primary btn-sm" type="button">▶ Reproduzir</button>
           <button id="btnAlPause" class="btn btn-secondary btn-sm" type="button">⏸ Pausar</button>
           <button id="btnAlStep" class="btn btn-secondary btn-sm" type="button">⏭ Próximo Passo</button>
@@ -748,6 +843,10 @@ function renderAlignmentOutput(res) {
     ${matrixHtml}
   `;
 
+  document.getElementById("alSpeedSel").addEventListener("change", (ev) => {
+    LabState.alignSpeedMs = Number(ev.target.value) || 900;
+    if (LabState.alignTimer) startAlignmentAnimation();
+  });
   document.getElementById("btnAlPlay").addEventListener("click", startAlignmentAnimation);
   document.getElementById("btnAlPause").addEventListener("click", pauseAlignmentAnimation);
   document.getElementById("btnAlStep").addEventListener("click", stepAlignmentAnimation);
@@ -807,7 +906,7 @@ function startAlignmentAnimation() {
       return;
     }
     stepAlignmentAnimation();
-  }, 950);
+  }, LabState.alignSpeedMs || 900);
 }
 
 function pauseAlignmentAnimation() {
@@ -995,6 +1094,36 @@ function renderBellmanOutput(res) {
     })
     .join("");
 
+  const nodeLabelMap = Object.fromEntries(res.nodes.map((n) => [n.id, n.label]));
+  let legsHtml = "";
+  if (res.reachable && res.path_edges && res.path_edges.length) {
+    let acc = 0;
+    const legRows = res.path_edges
+      .map((e, idx) => {
+        acc = Math.round((acc + e.weight) * 100) / 100;
+        const unit = res.weight_field === "distance_m" ? "m" : "";
+        const wStr = res.weight_field === "distance_m" ? `${e.weight}m` : (e.weight > 0 ? `+${e.weight}` : `${e.weight}`);
+        return `<tr>
+          <td>#${idx + 1}</td>
+          <td>${escapeHtml(nodeLabelMap[e.from] || e.from)} → <strong>${escapeHtml(nodeLabelMap[e.to] || e.to)}</strong></td>
+          <td><span class="pill ${e.weight < 0 ? "pill-blue" : "pill-gray"}">${wStr}</span></td>
+          <td><strong>${acc}${unit}</strong></td>
+          <td>${e.distance_m}m</td>
+          <td>${escapeHtml(e.note || "—")}</td>
+        </tr>`;
+      })
+      .join("");
+    legsHtml = `<div class="card">
+      <h3 class="card-title" style="margin-bottom:10px;">Detalhamento Passo a Passo do Percurso Ótimo</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Trecho</th><th>Origem → Destino</th><th>Peso</th><th>Acumulado</th><th>Distância</th><th>Observação da Trilha</th></tr></thead>
+          <tbody>${legRows}</tbody>
+        </table>
+      </div>
+    </div>`;
+  }
+
   document.getElementById("bfOutput").innerHTML = `
     ${banner}
     <div class="grid-4">
@@ -1034,6 +1163,8 @@ function renderBellmanOutput(res) {
       </div>
       <div id="bfSvgHost" class="park-svg-box">${buildBellmanSvg(res, LabState.bfPassIdx)}</div>
     </div>
+
+    ${legsHtml}
 
     <div class="card">
       <h3 class="card-title" style="margin-bottom:10px;">Evolução da Tabela de Distâncias dist[v] por Passagem</h3>
@@ -1103,6 +1234,47 @@ function initLabVisualModules(presets) {
     runAlignment();
     showToast(`Nova sessão gerada (seed=${seed})`);
   });
+
+  // Chips clicaveis para montar sequencias rapidamente
+  const chipBar = document.getElementById("alChipBar");
+  const catalog = presets.commands.command_catalog || [];
+  if (chipBar && catalog.length) {
+    catalog.forEach((cmd) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cmd-chip";
+      btn.textContent = `${cmd.icon || "🐾"} + ${cmd.label}`;
+      btn.addEventListener("click", () => {
+        const targetId = document.getElementById("alChipTarget").value;
+        const input = document.getElementById(targetId);
+        const existing = parseCommandList(input.value);
+        existing.push(cmd.code);
+        input.value = existing.join(", ");
+        runAlignment();
+      });
+      chipBar.appendChild(btn);
+    });
+  }
+
+  document.getElementById("btnAlSavePet")?.addEventListener("click", async () => {
+    if (!LabState.lastAlign) return;
+    const petId = document.getElementById("alPetSave").value;
+    const diag = LabState.lastAlign.diagnostics;
+    try {
+      const resp = await apiRequest(`/api/pets/${petId}/session`, {
+        method: "POST",
+        body: JSON.stringify({
+          accuracy_pct: diag.accuracy_pct,
+          alignment_cost: LabState.lastAlign.total_cost,
+          omitted_count: diag.omitted_count,
+          out_of_order_count: diag.out_of_order_count,
+        }),
+      });
+      showToast(`Histórico de ${resp.pet.name} atualizado (${resp.pet.progress.obedience_score}% de obediência)!`);
+    } catch (err) {
+      showToast(`Erro ao salvar sessão: ${err.message}`);
+    }
+  });
   loadAlPreset();
 
   // Aba 6: Bellman-Ford
@@ -1116,6 +1288,12 @@ function initLabVisualModules(presets) {
   };
   parkSel.addEventListener("change", loadPark);
   document.getElementById("btnRunBellman").addEventListener("click", runBellmanFord);
+  document.getElementById("btnBfNegCycle")?.addEventListener("click", () => {
+    parkSel.value = "park-ciclo-negativo";
+    document.getElementById("bfMetric").value = "weight";
+    loadPark();
+    showToast("Cenário de ciclo negativo carregado!");
+  });
   document.getElementById("btnGenBellman").addEventListener("click", async () => {
     const seed = document.getElementById("bfSeed").value || 42;
     const data = await apiRequest(`/api/generate/bellman_ford?seed=${seed}&size=8`);

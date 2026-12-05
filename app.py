@@ -58,6 +58,10 @@ def create_app(data_dir: Optional[Path] = None) -> Flask:
             active_page="planner",
             pets=store.list_pets(),
             parks=store.get_parks(),
+            activity_presets=store.get_activity_presets(),
+            exercise_presets=store.get_exercise_presets(),
+            equipment_presets=store.get_equipment_presets(),
+            portion_presets=store.get_portion_presets(),
         )
 
     @app.route("/lab")
@@ -273,8 +277,20 @@ def create_app(data_dir: Optional[Path] = None) -> Flask:
     @app.route("/api/pets/<pet_id>/session", methods=["POST"])
     def api_record_pet_session(pet_id: str):
         payload: Dict[str, Any] = request.get_json(silent=True) or {}
-        accuracy = float(payload.get("accuracy_pct", 85.0))
-        updated = store.record_training_session(pet_id, accuracy_pct=accuracy)
+        try:
+            accuracy = float(payload.get("accuracy_pct", 85.0))
+            alignment_cost = float(payload.get("alignment_cost", 0.0))
+            omitted_count = int(payload.get("omitted_count", 0))
+            out_of_order_count = int(payload.get("out_of_order_count", 0))
+        except (ValueError, TypeError) as exc:
+            return jsonify({"error": f"Dados de sessao invalidos: {exc}"}), 400
+        updated = store.record_training_session(
+            pet_id,
+            accuracy_pct=accuracy,
+            alignment_cost=alignment_cost,
+            omitted_count=omitted_count,
+            out_of_order_count=out_of_order_count,
+        )
         if not updated:
             return jsonify({"error": "Cao nao encontrado."}), 404
         return jsonify({"pet": updated})

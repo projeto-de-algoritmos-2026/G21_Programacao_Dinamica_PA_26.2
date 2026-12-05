@@ -2,6 +2,10 @@
 {% block title %}Painel Geral — PetQuest{% endblock %}
 {% block page_title %}Painel Geral{% endblock %}
 
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+{% endblock %}
+
 {% block content %}
 <div class="stack">
   <section class="hero-banner">
@@ -105,6 +109,24 @@
   <section class="card">
     <div class="card-header">
       <div>
+        <h2 class="card-title">Evolução de Obediência nas Últimas Sessões</h2>
+        <p class="card-subtitle">Acompanhe o progresso histórico registrado após as sessões de alinhamento de comandos.</p>
+      </div>
+      <div class="field" style="min-width:190px;">
+        <select id="dashPetFilter" aria-label="Filtrar cão no gráfico de evolução">
+          <option value="all">Todos os cães (comparativo)</option>
+          {% for pet in pets %}
+          <option value="{{ pet.id }}">{{ pet.avatar }} {{ pet.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <canvas id="dashEvolutionChart" height="95"></canvas>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
         <h2 class="card-title">Cães em Treinamento</h2>
         <p class="card-subtitle">Acompanhamento rápido de progresso e metas de passeio.</p>
       </div>
@@ -136,4 +158,56 @@
     </div>
   </section>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const petsData = {{ pets | tojson }};
+  const canvas = document.getElementById("dashEvolutionChart");
+  const filter = document.getElementById("dashPetFilter");
+  if (!canvas || typeof Chart === "undefined") return;
+
+  const palette = ["#0f766e", "#d97706", "#2563eb", "#7c3aed", "#dc2626", "#059669"];
+  let chart = null;
+
+  function renderChart(selectedId) {
+    const filtered = selectedId === "all"
+      ? petsData.filter((p) => (p.training_history || []).length > 0)
+      : petsData.filter((p) => p.id === selectedId);
+
+    const maxLen = Math.max(1, ...filtered.map((p) => (p.training_history || []).length));
+    const labels = selectedId !== "all" && filtered[0] && (filtered[0].training_history || []).length
+      ? filtered[0].training_history.map((h, i) => h.date || `Sessão ${i + 1}`)
+      : Array.from({ length: maxLen }, (_, i) => `Sessão ${i + 1}`);
+
+    const datasets = filtered.map((pet, idx) => ({
+      label: `${pet.avatar || "🐾"} ${pet.name}`,
+      data: (pet.training_history || []).map((h) => h.accuracy_pct),
+      borderColor: palette[idx % palette.length],
+      backgroundColor: palette[idx % palette.length] + "22",
+      tension: 0.3,
+      pointRadius: 4,
+      borderWidth: 2.4,
+      fill: selectedId !== "all",
+    }));
+
+    if (chart) chart.destroy();
+    chart = new Chart(canvas, {
+      type: "line",
+      data: { labels, datasets },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: "bottom" } },
+        scales: {
+          y: { min: 40, max: 100, title: { display: true, text: "Precisão (%)" } },
+        },
+      },
+    });
+  }
+
+  filter?.addEventListener("change", () => renderChart(filter.value));
+  renderChart("all");
+});
+</script>
 {% endblock %}

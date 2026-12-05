@@ -67,3 +67,20 @@ def test_matches_brute_force_and_both_iterative_variants(seed):
     # Verifica indices estritamente crescentes
     assert dp_res["selected_indices"] == sorted(dp_res["selected_indices"])
     assert pat_res["selected_indices"] == sorted(pat_res["selected_indices"])
+
+
+@pytest.mark.parametrize("seed", [105, 209, 313, 419, 521])
+def test_non_strict_matches_brute_force(seed):
+    exercises = generate_exercises(n=11, seed=seed)
+    diffs = [e["difficulty"] for e in exercises]
+    expected = _brute_force_lis_length(diffs, strict=False)
+    res = solve_lis(exercises, strict=False, method="both")
+    assert res["equivalent"] is True
+    assert res["length"] == expected
+
+
+def test_large_lis_variants_agree_and_patience_does_fewer_comparisons():
+    exercises = generate_exercises(n=250, seed=909)
+    res = solve_lis(exercises, strict=True, method="both")
+    assert res["equivalent"] is True
+    assert res["iterative_patience"]["metrics"]["comparisons"] < res["iterative_dp"]["metrics"]["comparisons"]

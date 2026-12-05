@@ -71,6 +71,8 @@ function renderMiniParkSvg(routeData) {
 function renderPlan(plan) {
   currentPlan = plan;
   document.getElementById("plannerResults").style.display = "flex";
+  const expBtn = document.getElementById("btnExportPlan");
+  if (expBtn) expBtn.disabled = false;
   document.getElementById("plannerDogAvatar").textContent = plan.pet.avatar || "🐕";
 
   // KPIs
@@ -256,6 +258,10 @@ async function runPlanner() {
   const parkMetric = document.getElementById("plannerParkMetric").value;
   const bagCap = Number(document.getElementById("plannerBag").value) || 1200;
   const treatGoal = Number(document.getElementById("plannerTreat").value) || 60;
+  const activityPreset = document.getElementById("plannerActivityPreset")?.value;
+  const exercisePreset = document.getElementById("plannerExercisePreset")?.value;
+  const equipmentPreset = document.getElementById("plannerEquipmentPreset")?.value;
+  const portionPreset = document.getElementById("plannerPortionPreset")?.value;
 
   try {
     const plan = await apiRequest("/api/planner/run", {
@@ -266,6 +272,10 @@ async function runPlanner() {
         park_metric: parkMetric,
         bag_capacity_g: bagCap,
         treat_goal_g: treatGoal,
+        activity_preset_id: activityPreset,
+        exercise_preset_id: exercisePreset,
+        equipment_preset_id: equipmentPreset,
+        portion_preset_id: portionPreset,
       }),
     });
     renderPlan(plan);
@@ -273,6 +283,18 @@ async function runPlanner() {
   } catch (err) {
     showToast(`Erro: ${err.message}`);
   }
+}
+
+function exportCurrentPlan() {
+  if (!currentPlan) return;
+  const blob = new Blob([JSON.stringify(currentPlan, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `petquest-plano-${currentPlan.pet.id}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("Relatório do plano exportado em JSON!");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -290,16 +312,23 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.getElementById("btnRunPlanner")?.addEventListener("click", runPlanner);
+  document.getElementById("btnExportPlan")?.addEventListener("click", exportCurrentPlan);
   document.getElementById("btnPlannerReplay")?.addEventListener("click", playPlannerAnimation);
   document.getElementById("btnRecordSession")?.addEventListener("click", async () => {
     if (!currentPlan) return;
     try {
+      const diag = currentPlan.commands.diagnostics;
       const resp = await apiRequest(`/api/pets/${currentPlan.pet.id}/session`, {
         method: "POST",
-        body: JSON.stringify({ accuracy_pct: currentPlan.commands.diagnostics.accuracy_pct }),
+        body: JSON.stringify({
+          accuracy_pct: diag.accuracy_pct,
+          alignment_cost: currentPlan.commands.total_cost,
+          omitted_count: diag.omitted_count,
+          out_of_order_count: diag.out_of_order_count,
+        }),
       });
       showToast(
-        `Sessão salva! ${resp.pet.name} agora tem ${resp.pet.progress.sessions_completed} sessões e ${resp.pet.progress.obedience_score}% de obediência.`
+        `Sessão salva no histórico! ${resp.pet.name} agora tem ${resp.pet.progress.sessions_completed} sessões e ${resp.pet.progress.obedience_score}% de obediência.`
       );
     } catch (err) {
       showToast(`Erro ao salvar sessão: ${err.message}`);

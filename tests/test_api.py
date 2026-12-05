@@ -200,3 +200,47 @@ def test_pets_crud_api_and_planner_and_compare_and_benchmark(client):
     deleted = client.delete(f"/api/pets/{pet_id}")
     assert deleted.status_code == 200
     assert client.get(f"/api/pets/{pet_id}").status_code == 404
+
+
+def test_api_error_handling_and_custom_planner_presets(client):
+    # Entradas invalidas retornam 400
+    assert client.post("/api/algorithms/weighted-interval", json={"activities": [{"start": 600, "end": 500, "weight": 10}]}).status_code == 400
+    assert client.post("/api/algorithms/knapsack", json={"items": [{"weight": -5, "value": 10}], "capacity": 100}).status_code == 400
+    assert client.post("/api/algorithms/stamps", json={"target": -10, "portions": [5]}).status_code == 400
+    assert client.post("/api/algorithms/sequence-alignment", json={"expected": ["sentar"], "executed": ["sentar"], "gap_cost": -1}).status_code == 400
+    assert client.post("/api/algorithms/bellman-ford", json={"nodes": [], "edges": [], "source": "a"}).status_code == 400
+    assert client.post("/api/benchmark", json={"algorithm": "desconhecido"}).status_code == 400
+    assert client.post("/api/pets", json={"name": ""}).status_code == 400
+    assert client.get("/api/pets/nao-existe").status_code == 404
+    assert client.put("/api/pets/nao-existe", json={"name": "X"}).status_code == 404
+    assert client.delete("/api/pets/nao-existe").status_code == 404
+
+    # Planejador com presets customizados e registro de sessao com detalhes
+    plan = client.post(
+        "/api/planner/run",
+        json={
+            "pet_id": "pet-rex",
+            "park_id": "park-bosque",
+            "park_metric": "distance_m",
+            "activity_preset_id": "contraexemplo-guloso",
+            "exercise_preset_id": "competicao-agilidade",
+            "equipment_preset_id": "contraexemplo-mochila",
+            "portion_preset_id": "porcoes-contraexemplo",
+            "bag_capacity_g": 500,
+            "treat_goal_g": 60,
+        },
+    )
+    assert plan.status_code == 200
+    pdata = plan.get_json()
+    assert pdata["schedule"]["optimal_weight"] == 130
+    assert pdata["bag"]["optimal_value"] == 220
+    assert pdata["treats"]["min_portions"] == 2
+
+    sess = client.post(
+        "/api/pets/pet-rex/session",
+        json={"accuracy_pct": 94.5, "alignment_cost": 2, "omitted_count": 0, "out_of_order_count": 0},
+    )
+    assert sess.status_code == 200
+    hist = sess.get_json()["pet"]["training_history"]
+    assert hist[-1]["accuracy_pct"] == 94.5
+    assert hist[-1]["alignment_cost"] == 2

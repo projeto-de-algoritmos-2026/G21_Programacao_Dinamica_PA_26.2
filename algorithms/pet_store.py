@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import date
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -71,6 +72,7 @@ class PetStore:
                 "streak_days": max(0, int(data.get("streak_days", 1))),
                 "mastered_commands": list(data.get("mastered_commands", ["sentar"])),
             },
+            "training_history": list(data.get("training_history", [])),
             "notes": str(data.get("notes", "")).strip(),
         }
         pets.append(new_pet)
@@ -107,6 +109,7 @@ class PetStore:
                 "avatar": str(data.get("avatar", pet.get("avatar", "🐶"))).strip() or "🐶",
                 "favorite_park": str(data.get("favorite_park", pet.get("favorite_park", "park-cidade"))).strip(),
                 "progress": progress,
+                "training_history": list(data["training_history"]) if "training_history" in data and isinstance(data["training_history"], list) else list(pet.get("training_history", [])),
                 "notes": str(data.get("notes", pet.get("notes", ""))).strip(),
             }
             pets[idx] = updated
@@ -122,22 +125,47 @@ class PetStore:
         self._write_json("pets.json", filtered)
         return True
 
-    def record_training_session(self, pet_id: str, accuracy_pct: float) -> Optional[Dict[str, Any]]:
-        """Atualiza o progresso do cao apos concluir uma sessao de treinamento."""
+    def record_training_session(
+        self,
+        pet_id: str,
+        accuracy_pct: float,
+        alignment_cost: float = 0.0,
+        omitted_count: int = 0,
+        out_of_order_count: int = 0,
+        session_date: Optional[str] = None,
+    ) -> Optional[Dict[str, Any]]:
+        """Atualiza o progresso e o historico evolutivo do cao apos concluir uma sessao."""
         pet = self.get_pet(pet_id)
         if not pet:
             return None
         prog = pet.get("progress", {})
         sessions = int(prog.get("sessions_completed", 0)) + 1
         old_score = float(prog.get("obedience_score", 75))
-        new_score = int(round((old_score * 0.7) + (accuracy_pct * 0.3)))
+        clamped_acc = max(0.0, min(100.0, round(float(accuracy_pct), 1)))
+        new_score = int(round((old_score * 0.7) + (clamped_acc * 0.3)))
         streak = int(prog.get("streak_days", 0)) + 1
+
+        history = list(pet.get("training_history", []))
+        history.append(
+            {
+                "date": session_date or date.today().isoformat(),
+                "accuracy_pct": clamped_acc,
+                "alignment_cost": int(alignment_cost) if float(alignment_cost).is_integer() else round(float(alignment_cost), 2),
+                "omitted_count": max(0, int(omitted_count)),
+                "out_of_order_count": max(0, int(out_of_order_count)),
+            }
+        )
+        # Mantem as ultimas 20 sessoes registradas por cao
+        if len(history) > 20:
+            history = history[-20:]
+
         return self.update_pet(
             pet_id,
             {
                 "sessions_completed": sessions,
                 "obedience_score": new_score,
                 "streak_days": streak,
+                "training_history": history,
             },
         )
 

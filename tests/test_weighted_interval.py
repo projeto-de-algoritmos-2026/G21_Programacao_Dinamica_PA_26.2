@@ -92,3 +92,24 @@ def test_invalid_interval_raises_value_error():
         solve_weighted_interval_iterative([{"name": "Invalido", "start": 600, "end": 540, "weight": 10}])
     with pytest.raises(ValueError):
         solve_weighted_interval_iterative([{"name": "Negativo", "start": 540, "end": 600, "weight": -5}])
+
+
+@pytest.mark.parametrize("seed", [101, 202, 303, 404, 505])
+def test_additional_seeds_and_boundary_touching_intervals(seed):
+    activities = generate_activities(n=11, seed=seed)
+    expected = _brute_force_weighted_interval(activities)
+    res = solve_weighted_interval(activities, method="both", include_greedy=True)
+    assert res["equivalent"] is True
+    assert res["optimal_weight"] == expected
+    assert res["dp_gain_over_greedy"] >= 0
+
+
+def test_large_instance_iterative_matches_recursive():
+    activities = generate_activities(n=180, seed=777)
+    res = solve_weighted_interval(activities, method="both", include_greedy=True)
+    assert res["equivalent"] is True
+    assert res["iterative"]["optimal_weight"] == res["recursive"]["optimal_weight"]
+    assert res["recursive"]["metrics"]["cache_hits"] > 0
+    # Nenhuma sobreposicao na solucao reconstruida
+    sel = res["selected"]
+    assert all(sel[i]["end"] <= sel[i + 1]["start"] for i in range(len(sel) - 1))

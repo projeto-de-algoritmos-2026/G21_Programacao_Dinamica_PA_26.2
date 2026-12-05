@@ -92,3 +92,24 @@ def test_side_by_side_comparisons():
     assert comp["knapsack"]["iterative_value"] == comp["knapsack"]["recursive_value"]
     assert comp["lis"]["dp_length"] == comp["lis"]["patience_length"]
     assert comp["stamps"]["dp_portions"] < comp["stamps"]["greedy_portions"]
+
+
+def test_training_history_recording_and_cap(isolated_store: PetStore):
+    created = isolated_store.create_pet({"name": "Kira", "breed": "Husky"})
+    pet_id = created["id"]
+    for i in range(24):
+        updated = isolated_store.record_training_session(
+            pet_id,
+            accuracy_pct=70 + (i % 25),
+            alignment_cost=3,
+            omitted_count=1,
+            out_of_order_count=0,
+            session_date=f"2026-11-{(i % 20) + 1:02d}",
+        )
+        assert updated is not None
+
+    final_pet = isolated_store.get_pet(pet_id)
+    assert final_pet["progress"]["sessions_completed"] == 24
+    # Historico limitado as 20 sessoes mais recentes
+    assert len(final_pet["training_history"]) == 20
+    assert final_pet["training_history"][-1]["alignment_cost"] == 3

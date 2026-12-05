@@ -12,7 +12,11 @@
           Execute os 6 algoritmos de Programação Dinâmica integrados para montar o plano completo de um cão.
         </p>
       </div>
-      <button id="btnRunPlanner" class="btn btn-primary" type="button">🚀 Gerar Plano Completo</button>
+      <div class="row-wrap">
+        <button id="btnExportPlan" class="btn btn-secondary btn-sm" type="button" disabled>⬇️ Exportar JSON</button>
+        <button id="btnPrintPlan" class="btn btn-secondary btn-sm" type="button" onclick="window.print()">🖨️ Imprimir</button>
+        <button id="btnRunPlanner" class="btn btn-primary" type="button">🚀 Gerar Plano Completo</button>
+      </div>
     </div>
 
     <div class="form-grid">
@@ -51,6 +55,38 @@
       <div class="field">
         <label for="plannerTreat">Meta de Petiscos / Ração (g)</label>
         <input id="plannerTreat" type="number" min="10" max="500" step="5" value="{{ pets[0].daily_treat_goal_g if pets else 60 }}">
+      </div>
+      <div class="field">
+        <label for="plannerActivityPreset">Agenda de Atividades</label>
+        <select id="plannerActivityPreset">
+          {% for p in activity_presets %}
+          <option value="{{ p.id }}">{{ p.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="plannerExercisePreset">Trilha de Exercícios (LIS)</label>
+        <select id="plannerExercisePreset">
+          {% for p in exercise_presets %}
+          <option value="{{ p.id }}">{{ p.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="plannerEquipmentPreset">Kit da Bolsa (Mochila 0/1)</label>
+        <select id="plannerEquipmentPreset">
+          {% for p in equipment_presets %}
+          <option value="{{ p.id }}">{{ p.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="plannerPortionPreset">Catálogo de Porções (Selos)</label>
+        <select id="plannerPortionPreset">
+          {% for p in portion_presets %}
+          <option value="{{ p.id }}">{{ p.name }}</option>
+          {% endfor %}
+        </select>
       </div>
     </div>
   </section>

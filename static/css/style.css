@@ -797,3 +797,44 @@ tr:last-child td { border-bottom: none; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Chips clicaveis para construtor de sequencias de comandos */
+.cmd-chip {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.cmd-chip:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.cmd-chip:active {
+  transform: scale(0.96);
+}
+
+/* Impressao limpa do Planejador */
+@media print {
+  .sidebar, .topbar, .btn, .toast-container {
+    display: none !important;
+  }
+  .main-area {
+    margin-left: 0 !important;
+  }
+  .content {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
