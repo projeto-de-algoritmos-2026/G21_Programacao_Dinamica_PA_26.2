@@ -12,7 +12,6 @@
 ![Testes](https://img.shields.io/badge/testes-105%20passing-success)
 ![Banco%20de%20Dados](https://img.shields.io/badge/banco%20de%20dados-nenhum%20(JSON)-lightgrey)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-acad%C3%AAmica-informational)
-[![Repositório Upstream](https://img.shields.io/badge/upstream-G21__Programacao__Dinamica__PA__26.2-181717?logo=github)](https://github.com/projeto-de-algoritmos-2026/G21_Programacao_Dinamica_PA_26.2)
 
 Repositório: `projeto-de-algoritmos-2026/G21_Programacao_Dinamica_PA_26.2`
 
@@ -231,7 +230,7 @@ python -m pytest -v
 ## 🎥 Apresentação
 
 <div align="center">
-  <a href="" target="_blank">
+  <a href="https://youtu.be/6V9BZXQcUrA" target="_blank">
     <img src="https://img.shields.io/badge/YouTube-Apresenta%C3%A7%C3%A3o-red?style=for-the-badge&logo=youtube&logoColor=white" alt="Apresentação no YouTube">
   </a>
 </div>
